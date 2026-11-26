@@ -12,7 +12,7 @@ Riferimenti centrali: `docs/processo-di-sviluppo.md`, `docs/gestione-cr.md`, `do
 - Architettura e vincoli: [docs/architettura.md](docs/architettura.md).
 - Backlog: [docs/backlog.md](docs/backlog.md).
 - Stato e autorizzazioni: [docs/stato-progetto.md](docs/stato-progetto.md).
-- Piano: nessun piano di sviluppo registrato; i futuri piani seguiranno `docs/releases/x.y.z/piano.md`.
+- Piano: [0.1.0 approvato](docs/releases/0.1.0/piano.md), avvio da autorizzare. I piani sono registrati in `docs/releases/x.y.z/piano.md`.
 - Avvio, test, build e installazione: comandi non ancora definiti; nessuna implementazione presente.
 - Dipendenze: GPO Development per il processo, Python e PySide6 per l'applicazione; versioni da definire.
 

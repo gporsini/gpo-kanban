@@ -7,6 +7,10 @@
 | DEC-003 | 2026-11-26 | Perimetro funzionale e stack di GPO Kanban | Approvata | Approvazioni nel brainstorming, come riportate nell'estratto fornito dal Product Owner |
 | DEC-004 | 2026-11-26 | Richiesta del percorso di una board nuova alla prima modifica | Approvata | Chiarimento del Product Owner: «Alla prima modifica» |
 | DEC-005 | 2026-11-26 | Ripristino dall'archivio nella colonna Done | Approvata | Chiarimento del Product Owner: «L'attività torna in Done» |
+| DEC-006 | 2026-11-26 | Esiti dello scouting Linux | Approvata | «Approvo tutto. Aggiorna i documenti di progetto di conseguenza.» |
+| DEC-007 | 2026-11-26 | Formato Markdown delle board | Approvata | «Approvo il formato.» |
+| DEC-008 | 2026-11-26 | Sospensione dell'autosalvataggio in caso di modifiche esterne | Approvata | Accordo esplicito sulla sospensione e sulla proposta di salvataggio con altro nome |
+| DEC-009 | 2026-11-26 | Approvazione del piano 0.1.0 | Approvata | «Approvo il piano. Ci lavoreremo la prossima settimana.» |
 
 ## DEC-001 — Adozione di GPO Development
 - Contesto: repository remoto con il solo README iniziale.
@@ -32,3 +36,22 @@ L'applicazione chiede dove salvare una board nuova alla prima modifica.
 ## DEC-005 — Ripristino dall'archivio
 
 L'attività ripristinata dall'archivio torna nella colonna Done.
+
+## DEC-006 — Esiti dello scouting Linux
+
+- Il Product Owner approva inserimento rapido delle attività, apertura e spostamento da tastiera, conteggi nelle intestazioni e incolla elenco. Il [backlog](backlog.md) registra perimetro, dipendenze e verifiche previste delle quattro CR.
+- L'inserimento rapido è proposto per la 0.1.0. Le altre CR attendono assegnazione a una release, secondo le precedenze riportate nel backlog.
+- La leggibilità del diff Git dopo uno spostamento entra tra le verifiche da includere nel primo piano. Limiti configurabili alle attività in corso, metriche, viste alternative e importatori dedicati restano fuori dal perimetro iniziale.
+- Riferimenti consultati per lo scouting: [Planify](https://useplanify.com/), [Taskell](https://github.com/smallhadroncollider/taskell), [Kando](https://github.com/krfl/kando).
+
+## DEC-007 — Formato Markdown delle board
+
+Approvata la [specifica Markdown](formato-markdown.md) per la 0.1.0, inclusi la gerarchia delle intestazioni, il colore facoltativo, le checklist e la conservazione della sezione `## Archive` se presente.
+
+## DEC-008 — Modifiche esterne e autosalvataggio
+
+Quando rileva una modifica esterna, l'app avvisa l'utente, sospende l'autosalvataggio sul file originale e propone **Salva con nome** in un file distinto. Il [piano 0.1.0](releases/0.1.0/piano.md#decisioni-sulla-persistenza) descrive il comportamento e le verifiche previste.
+
+## DEC-009 — Approvazione del piano 0.1.0
+
+Il Product Owner ha approvato il [piano 0.1.0](releases/0.1.0/piano.md). La CR-001 è pianificata per la prima release. La ripresa è prevista nella settimana successiva, con autorizzazione all'avvio ancora da acquisire.

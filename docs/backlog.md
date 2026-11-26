@@ -2,9 +2,37 @@
 
 Aggiornato: 26 novembre 2026.
 
-Nessuna CR numerata registrata in questa inizializzazione. Le esigenze iniziali sono conservate in [requisiti.md](requisiti.md); la loro organizzazione in CR e in un piano di release resta da svolgere secondo il processo centrale.
+Le CR sotto derivano dallo scouting di applicazioni Kanban per Linux. L'approvazione è registrata in [DEC-006](registro-decisioni.md#dec-006--esiti-dello-scouting-linux). Il perimetro iniziale del prodotto è descritto nei [requisiti](requisiti.md).
 
 | CR | Titolo | Priorità | Stato | Release | Dipendenze |
 |---|---|---|---|---|---|
+| CR-001 | Inserimento rapido nella colonna | Prima release | PIANIFICATA | 0.1.0 | Creazione di un'attività, REQ-007 |
+| CR-002 | Apertura e spostamento da tastiera | Dopo il nucleo operativo | APERTA | Da assegnare | Spostamento tra colonne, REQ-004 |
+| CR-003 | Conteggio delle attività per colonna | Da definire | APERTA | Da assegnare | Colonne fisse, REQ-002 |
+| CR-004 | Incolla elenco come attività | Dopo aver provato l'inserimento rapido | APERTA | Da assegnare | CR-001 e Annulla, REQ-010 |
 
-Non dedurre CR, priorità o release dai soli requisiti. Registrare le future CR con identificativi stabili, esigenza, perimetro, criteri di accettazione, dipendenze e riferimento all'approvazione.
+## CR-001 — Inserimento rapido nella colonna
+
+Pianificazione approvata con il [piano 0.1.0](releases/0.1.0/piano.md). L'esecuzione attende l'autorizzazione all'avvio.
+
+Per annotare più attività di seguito, ogni colonna offre `+ Aggiungi attività`. Il comando apre un campo per il titolo nella colonna. `Invio` crea l'attività e lascia il campo pronto per la successiva. `Esc` chiude il campo. La finestra di modifica consente di aggiungere descrizione, colore e checklist.
+
+Verifica prevista: inserire due titoli consecutivi nella stessa colonna usando `Invio`, poi chiudere il campo con `Esc`. Nella colonna devono comparire le due attività create.
+
+## CR-002 — Apertura e spostamento da tastiera
+
+Con una scheda selezionata e il focus visibile, `Invio` apre la finestra di modifica. Due scorciatoie da definire spostano l'attività nella colonna adiacente a sinistra o a destra, usando la stessa operazione dello spostamento grafico.
+
+Verifica prevista: selezionare una scheda con la tastiera, aprirla e spostarla in entrambe le direzioni. Ai bordi della board, la scorciatoia verso l'esterno lascia l'attività nella colonna corrente.
+
+## CR-003 — Conteggio delle attività per colonna
+
+L'intestazione di ogni colonna mostra il numero delle attività che contiene, per esempio `In Progress (4)`. Il valore è ricavato dalle attività presenti.
+
+Verifica prevista: spostare un'attività e controllare che si aggiornino i conteggi delle due colonne interessate. Comprimere tutti i riquadri e verificare che i conteggi restino visibili.
+
+## CR-004 — Incolla elenco come attività
+
+Un comando esplicito incolla un elenco di testo nella colonna scelta. Ogni riga non vuota diventa il titolo di un'attività, nell'ordine di origine. L'operazione si annulla in un solo passaggio.
+
+Verifica prevista: incollare un elenco con tre titoli e una riga vuota. Devono comparire tre attività nella colonna scelta. Un solo Annulla deve rimuoverle tutte.

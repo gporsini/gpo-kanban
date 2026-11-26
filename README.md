@@ -5,7 +5,7 @@ Applicazione semplice e leggera per gestire graficamente board Kanban salvate co
 ## Stato
 Progetto in definizione: repository inizializzato con la metodologia GPO Development il 26 novembre 2026. Non è ancora disponibile un'applicazione eseguibile.
 
-I requisiti espliciti comprendono le colonne **To do**, **In progress** e **Done**, lo spostamento delle attività, il colore delle schede e sottoattività come checklist interne. L'apertura di più board in schede resta da definire.
+I requisiti approvati comprendono più board aperte in schede, una visibile alla volta, con le colonne **To Do**, **In Progress** e **Done**. Le attività si possono spostare, colorare e suddividere in checklist interne. Ogni board è conservata in un file Markdown.
 
 ## Documentazione
 - [Istruzioni operative](AGENTS.md)
@@ -23,4 +23,4 @@ Il progetto adotta [GPO Development](https://github.com/gporsini/gpo-development
 Un piano di release approvato e l'autorizzazione all'avvio precedono l'implementazione. I piani e i rapporti delle future candidate saranno registrati in `docs/releases/x.y.z/`.
 
 ## Avvio e installazione
-Stack, dipendenze e comandi di avvio, test, build e installazione devono ancora essere definiti. Guida utente e test applicativi saranno aggiunti con lo sviluppo delle funzionalità.
+Lo stack approvato è Python con PySide6. Versioni delle dipendenze e comandi di avvio, test, build e installazione devono ancora essere definiti. Guida utente e test applicativi saranno aggiunti con lo sviluppo delle funzionalità.

@@ -14,7 +14,7 @@ Riferimenti centrali: `docs/processo-di-sviluppo.md`, `docs/gestione-cr.md`, `do
 - Stato e autorizzazioni: [docs/stato-progetto.md](docs/stato-progetto.md).
 - Piano: nessun piano di sviluppo registrato; i futuri piani seguiranno `docs/releases/x.y.z/piano.md`.
 - Avvio, test, build e installazione: comandi non ancora definiti; nessuna implementazione presente.
-- Dipendenze: GPO Development per il processo; nessuna dipendenza applicativa ancora scelta.
+- Dipendenze: GPO Development per il processo, Python e PySide6 per l'applicazione; versioni da definire.
 
 ## Specificità
 Per «Situazione» verificare ramo, SHA, stato Git e allineamento effettivamente osservabile; indicare prossima attività e autorizzazioni pendenti. Distinguere remoto, clone di lavoro dell'agente e clone dell'utente: l'accesso a uno non prova l'accesso agli altri.

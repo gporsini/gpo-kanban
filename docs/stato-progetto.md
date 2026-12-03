@@ -4,7 +4,7 @@ Aggiornato il 3 dicembre 2026.
 
 ## Situazione
 
-- Versione in collaudo: 0.1.0, ramo locale `release/0.1`. Versione stabile: nessuna.
+- Versione in collaudo: 0.1.0, ramo locale `release/0.1`. SHA applicativo `2c11d179c4d95daa2fe03520617737a02d40ed8d`. Versione stabile: nessuna.
 - Base di sviluppo: `3da7d96b6b8d93ce878ed0f0384e97d6e11a74ce`. Il riferimento locale `origin/main` e `main` remoto risultavano allo stesso SHA alla verifica del 3 dicembre. `release/0.1` era presente nel solo clone di lavoro.
 - Applicazione desktop avviabile dal clone Fedora con la procedura del [README](../README.md).
 
@@ -26,5 +26,5 @@ Il piano 0.1.0 è approvato e include una verifica della leggibilità del diff M
 
 ## Verifiche e prossimo passo
 
-- Verificati modello, persistenza, cronologia e interfaccia con test automatici. Verificati su Fedora l'avvio offline, lettura e scrittura, e il diff Markdown dopo lo spostamento.
+- L1 e L2 positive, con 14 test automatici passati e verifiche su Fedora di avvio offline, lettura, scrittura e diff Markdown. Evidenze nel [rapporto di collaudo](releases/0.1.0/collaudo.md).
 - Da completare il collaudo interattivo su GNOME/Wayland, poi l'accettazione funzionale del Product Owner sullo SHA della candidata.

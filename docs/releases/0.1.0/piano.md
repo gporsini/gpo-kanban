@@ -44,7 +44,7 @@ Il ramo previsto per la candidata è `release/0.1`. Annotare lo SHA di base al m
 | L3 | Fedora GNOME/Wayland, prova interattiva su due board. Verificare schede, scorciatoie, dialoghi, inserimento consecutivo, indicatore di trascinamento, compressione, checklist, modifica esterna e guida. |
 | L4 | Il Product Owner prova la candidata dopo il collaudo tecnico e comunica un esito esplicito sulla base dello SHA. |
 
-Registrare ambiente, ramo, SHA ed esiti nel rapporto di collaudo. Durante L2 rilevare tempo di avvio e memoria a riposo con una board di prova per avere una base di confronto. Applicare la Definition of Done di GPO Development.
+Ambiente, ramo, SHA ed esiti della candidata sono registrati nel [rapporto di collaudo](collaudo.md). Durante L2 rilevare tempo di avvio e memoria a riposo con una board di prova per avere una base di confronto. Applicare la Definition of Done di GPO Development.
 
 ## Documentazione e consegna
 

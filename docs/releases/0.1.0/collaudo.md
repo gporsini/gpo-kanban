@@ -114,4 +114,4 @@ L’utente ha eseguito le prove interattive su Fedora GNOME/Wayland e ha comunic
 
 **Esito L4: OK.** Il 3 dicembre 2026 il Product Owner ha accettato esplicitamente la 0.1.0 nel ramo locale `release/0.1`, SHA applicativo `5c6caedf74776a77610d21b066c73fae3f4c7dc8`, con la conferma «Accetto la 0.1.0 allo SHA 5c6caed». Decisione registrata in [DEC-011](../../registro-decisioni.md#dec-011--accettazione-funzionale-della-010).
 
-La pubblicazione attende autorizzazione esplicita.
+La pubblicazione è autorizzata in [DEC-012](../../registro-decisioni.md#dec-012--pubblicazione-della-010).

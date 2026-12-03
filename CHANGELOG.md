@@ -1,12 +1,10 @@
 # Changelog
 
-## Non rilasciato
-
-### 0.1.0
+## 0.1.0 — 2026-12-03
 - Board Markdown in schede, inserimento rapido, modifica delle attività, colori e checklist, trascinamento e compressione.
 - Salvataggio automatico atomico, recupero dopo modifiche esterne, Annulla/Ripristina e guida in-app.
 
-### 2026-11-26
+## Inizializzazione — 2026-11-26
 - Inizializzazione documentale del repository e adozione del processo GPO Development.
 - Registrazione dei requisiti espliciti disponibili e delle decisioni ancora aperte.
 - Nessuna versione applicativa o release pubblicata con questa inizializzazione.

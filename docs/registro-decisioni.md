@@ -13,6 +13,7 @@
 | DEC-009 | 2026-11-26 | Approvazione del piano 0.1.0 | Approvata | «Approvo il piano. Ci lavoreremo la prossima settimana.» |
 | DEC-010 | 2026-12-03 | Avvio della 0.1.0 | Autorizzato | «Verifica ed esegui il piano per la release 0.1» |
 | DEC-011 | 2026-12-03 | Accettazione funzionale della 0.1.0 | Approvata | «Accetto la 0.1.0 allo SHA 5c6caed» |
+| DEC-012 | 2026-12-03 | Pubblicazione della 0.1.0 | Autorizzata | «Autorizzo la pubblicazione» |
 
 ## DEC-001 — Adozione di GPO Development
 - Contesto: repository remoto con il solo README iniziale.
@@ -65,3 +66,7 @@ Il Product Owner ha richiesto la verifica e l'esecuzione del piano approvato. Lo
 ## DEC-011 — Accettazione funzionale della 0.1.0
 
 Il Product Owner ha accettato la candidata `5c6caedf74776a77610d21b066c73fae3f4c7dc8` con esito L4 positivo. Le prove sono riportate nel [rapporto di collaudo](releases/0.1.0/collaudo.md#accettazione-funzionale-l4).
+
+## DEC-012 — Pubblicazione della 0.1.0
+
+Il Product Owner ha autorizzato la pubblicazione della candidata accettata in DEC-011, con integrazione su `main`, tag `v0.1.0` e GitHub Release.

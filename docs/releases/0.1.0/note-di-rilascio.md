@@ -1,7 +1,5 @@
 # Note di rilascio 0.1.0
 
-**Stato** Candidata locale accettata dal Product Owner. Pubblicazione in attesa di autorizzazione.
-
 - Board Markdown con tre colonne fisse, apertura in schede e titolo modificabile.
 - Inserimento consecutivo delle attività, modifica per doppio clic, eliminazione, colori e checklist con avanzamento.
 - Riordino e spostamento tra colonne tramite trascinamento, compressione individuale e globale.

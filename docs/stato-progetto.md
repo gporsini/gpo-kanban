@@ -7,6 +7,7 @@ Aggiornato il 3 dicembre 2026.
 - Versione stabile: [0.1.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.1.0), pubblicata il 3 dicembre 2026 sul ramo `main`. Il tag `v0.1.0` punta a `717ac56dc01b28a735ee00333bbfef28e7da2abc`. SHA applicativo accettato in L4: `5c6caedf74776a77610d21b066c73fae3f4c7dc8`.
 - Base di sviluppo: `3da7d96b6b8d93ce878ed0f0384e97d6e11a74ce`. Il ramo locale `release/0.1` è stato integrato in `main` con fast-forward. La pubblicazione è stata verificata sul remoto.
 - Applicazione desktop avviabile dal clone Fedora con la procedura del [README](../README.md).
+- Installazione personale su Fedora confermata dal Product Owner il `2026-12-03`. Verificati versione 0.1.0, corrispondenza del codice installato al tag `v0.1.0` e validità del file del lanciatore. Il Product Owner ha confermato il funzionamento del lanciatore GNOME con l'icona gialla e la K.
 
 ## Piano e autorizzazioni
 

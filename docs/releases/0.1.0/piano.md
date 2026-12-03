@@ -48,6 +48,8 @@ Ambiente, ramo, SHA ed esiti della candidata sono registrati nel [rapporto di co
 
 ## Documentazione e consegna
 
+La [seconda revisione indipendente](collaudo.md#seconda-revisione-indipendente) ha rilevato un difetto su REQ-003 e REQ-006. Il [rapporto](collaudo.md#verifica-del-difetto-residuo) documenta la correzione e la verifica che modificare una voce conservi il testo e lo stato delle altre anche in presenza di U+2029.
+
 - Documentare dipendenze, avvio e test nel README. Consegnare specifica Markdown, board d'esempio, guida in-app e note di rilascio.
 - Rendere la candidata avviabile dal clone su Fedora per il collaudo. L'integrazione con il menu di GNOME e il pacchetto di installazione restano nella roadmap.
 - L'approvazione del piano e il rinvio dell'avvio sono registrati in [DEC-009](../../registro-decisioni.md#dec-009--approvazione-del-piano-010). La CR-001 è pianificata nel [backlog](../../backlog.md). Registrare eventuali variazioni approvate nello [stato del progetto](../../stato-progetto.md) e nel registro delle decisioni.

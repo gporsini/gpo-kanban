@@ -39,25 +39,47 @@ Candidata aggiornata sul ramo locale `release/0.1`, SHA `e4223184177e55ce68e5c74
 | Titolo rapido su più righe | OK | Compare un avviso, il testo rimane disponibile per la correzione e la board sul disco resta integra. Un titolo valido si salva al tentativo successivo. |
 | L1, regressione | OK | Tutti i 17 test passano sia offscreen sia su GNOME/Wayland. Le tre nuove prove fallivano sulla prima candidata. |
 | L2, regressione | OK | Ripetuti l'avvio offline su Wayland e il trasferimento di una scheda con confronto byte per byte e diff Git. Prima esposizione a 259 ms e RSS di 119 604 KiB dopo un secondo con la board di esempio. |
-| Nuova revisione indipendente, L3 e L4 | Non eseguiti | Da svolgere sulla candidata aggiornata. |
+| L3 e L4 | Non eseguiti | Da svolgere dopo la verifica del difetto residuo. |
 
-## Definition of Done della candidata aggiornata
+## Seconda revisione indipendente
+
+Sul ramo locale `release/0.1`, HEAD documentale `8bd540a`, il codice e i test corrispondono alla candidata applicativa `e4223184177e55ce68e5c742c7e13859c8697c75`. Tutti i 17 test sono passati con Qt offscreen. Tre prove aggiuntive su file temporanei hanno confermato le correzioni.
+
+- Cambiare solo il titolo nel dialogo conserva gli altri byte del file, inclusi U+00A0, U+2029 e CRLF.
+- In presenza di un conflitto esterno, confermare **Salva con nome** sul secondo hard link conserva i byte dell’originale. La rinomina successiva viene salvata nel percorso scelto.
+- Incollare due righe dagli appunti e premere Invio mostra un avviso e conserva il testo nel campo. Il file rimane integro e il successivo titolo valido viene salvato.
+
+**Difetto residuo (REQ-003 e REQ-006).** Aprire una scheda con due voci, la prima spuntata con un separatore Unicode U+2029 tra A e B, la seconda con testo D. Cambiare soltanto D in Due nel dialogo di modifica e riaprire il file. La checklist contiene ora tre voci: A spuntata, B non spuntata e Due non spuntata. Quando cambia il contenuto del campo, `MarkdownField.markdown_text()` converte anche il separatore letterale della prima voce in un a capo. La verifica della correzione deve confrontare il blocco della prima voce prima e dopo l’autosalvataggio e confermare che il contatore resti a 1 su 2.
+
+## Definition of Done dopo la seconda revisione
 
 | Voce | Esito |
 |---|---|
-| Requisiti integralmente implementati | Verificate le tre correzioni richieste dalla revisione. |
-| Criteri di accettazione soddisfatti | Risolti i tre difetti riprodotti. Restano L3 e L4. |
+| Requisiti integralmente implementati | Aperto un difetto di integrità nella modifica della checklist. |
+| Criteri di accettazione soddisfatti | Risolti i tre casi originari. Restano la correzione del difetto residuo, L3 e L4. |
 | Test automatici superati | OK, 17 test. |
 | Regressioni superate | OK sulle prove automatiche eseguite. |
-| Revisione effettuata | Esito negativo sulla prima candidata. Nuova revisione indipendente da eseguire sullo SHA aggiornato. |
+| Revisione effettuata | Completata su entrambe le candidate. Il difetto residuo è riprodotto sullo SHA aggiornato. |
 | README aggiornato | OK, avvio, ambiente e test. |
 | Guida utente aggiornata | OK, guida in-app e nel repository. |
 | Documentazione tecnica aggiornata | OK, architettura, esempio Markdown e note di rilascio. |
 | Dipendenze verificate | OK nell'ambiente Fedora riportato sopra. |
 | Backlog aggiornato | CR-001 rientrata in collaudo dopo la verifica della validazione del titolo. |
 | Modifiche estranee escluse | OK, controllo del diff rispetto alla base `3da7d96b6b8d93ce878ed0f0384e97d6e11a74ce`. |
-| Difetti residui documentati | Nessuno dei tre difetti segnalati è stato riprodotto dopo le correzioni. |
+| Difetti residui documentati | Separatore U+2029 in una voce della checklist durante la modifica di un’altra voce. |
+
+## Verifica del difetto residuo
+
+Candidata locale sul ramo `release/0.1`, SHA `acb9e61673f90f1866c73835a1060c16023214af`.
+
+| Prova | Esito | Evidenza |
+|---|---|---|
+| Modifica isolata di una voce della checklist | OK | Cambiare D in Due lascia intatta byte per byte la voce spuntata con U+2029, inclusi il marcatore e il terminatore CRLF. Rileggendo il file si trovano due voci e il riquadro continua a mostrare 1 su 2. La stessa prova falliva su `e422318`. |
+| Testo Unicode nel dialogo | OK | Il separatore letterale è rappresentato come escape nel dialogo. La regressione verifica anche la conservazione di barre inverse, sequenze letterali e altri separatori quando il campo viene modificato. |
+| L1, regressione | OK | 19 test passati sia offscreen sia su GNOME/Wayland. |
+| L2, avvio offline | OK | Ripetuto su Fedora con la board di esempio e socket IP disabilitati per il processo. Prima esposizione a 249 ms, RSS di 133 732 KiB dopo un secondo. |
+| Revisione indipendente della correzione, L3 e L4 | Non eseguiti | Da svolgere sulla candidata indicata sopra. |
 
 ## Esito e passaggi pendenti
 
-Le correzioni e le regressioni L1 e L2 hanno esito positivo sul nuovo SHA. Restano la nuova revisione indipendente, il collaudo interattivo L3 e l’accettazione L4. La pubblicazione richiede autorizzazione.
+La verifica del difetto residuo è positiva. Restano la verifica indipendente della correzione, il collaudo interattivo L3 e l’accettazione L4. La pubblicazione richiede autorizzazione.

@@ -27,4 +27,4 @@ Il piano 0.1.0 è approvato e include una verifica della leggibilità del diff M
 ## Verifiche e prossimo passo
 
 - 19 test automatici passati e avvio offline verificato sulla nuova candidata. Le verifiche Fedora di lettura, scrittura e diff Markdown sono documentate nelle prove precedenti. Evidenze nel [rapporto di collaudo](releases/0.1.0/collaudo.md).
-- La seconda revisione indipendente ha confermato le tre correzioni su `e422318`. Il difetto residuo con U+2029 è stato corretto e la regressione passa sul nuovo SHA. Restano la verifica indipendente della correzione, il collaudo interattivo e l’accettazione funzionale.
+- La terza revisione indipendente ha confermato la correzione del difetto residuo con U+2029 su `acb9e61`, anche dopo Annulla, Ripristina e riapertura della board. Restano il collaudo interattivo L3 su GNOME/Wayland e l’accettazione funzionale L4 del Product Owner.

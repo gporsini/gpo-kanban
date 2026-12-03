@@ -78,8 +78,15 @@ Candidata locale sul ramo `release/0.1`, SHA `acb9e61673f90f1866c73835a1060c1602
 | Testo Unicode nel dialogo | OK | Il separatore letterale è rappresentato come escape nel dialogo. La regressione verifica anche la conservazione di barre inverse, sequenze letterali e altri separatori quando il campo viene modificato. |
 | L1, regressione | OK | 19 test passati sia offscreen sia su GNOME/Wayland. |
 | L2, avvio offline | OK | Ripetuto su Fedora con la board di esempio e socket IP disabilitati per il processo. Prima esposizione a 249 ms, RSS di 133 732 KiB dopo un secondo. |
-| Revisione indipendente della correzione, L3 e L4 | Non eseguiti | Da svolgere sulla candidata indicata sopra. |
+| Revisione indipendente della correzione | OK | Prova ripetuta nel dialogo e verificata alla riapertura, come riportato sotto. |
+| L3 e L4 | Non eseguiti | Restano il collaudo interattivo su GNOME/Wayland e l’accettazione funzionale. |
+
+## Terza revisione indipendente
+
+Ramo locale `release/0.1`, HEAD documentale `4b43a39`, candidata applicativa `acb9e61673f90f1866c73835a1060c16023214af`. Esaminato il diff della correzione rispetto a `e422318`. Tutti i 19 test sono passati con Qt offscreen.
+
+Su una board temporanea con terminatori CRLF, la prima voce spuntata conteneva sia U+2029 sia la sequenza letterale `\u2029`. Nel dialogo di modifica è stato aggiunto «ue» alla seconda voce «D». Il confronto byte per byte ha rilevato soltanto la modifica attesa. Annulla ha ripristinato il file originale e Ripristina ha salvato di nuovo la modifica. Dopo la chiusura e la riapertura della scheda, entrambe le voci avevano il testo e la spunta attesi e il contatore mostrava **1 su 2**.
 
 ## Esito e passaggi pendenti
 
-La verifica del difetto residuo è positiva. Restano la verifica indipendente della correzione, il collaudo interattivo L3 e l’accettazione L4. La pubblicazione richiede autorizzazione.
+La revisione indipendente conferma la correzione del difetto residuo. Il prossimo passo è il collaudo interattivo L3 sulla candidata indicata, seguito dall’accettazione L4. La pubblicazione richiede autorizzazione.

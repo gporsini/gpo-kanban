@@ -11,6 +11,7 @@ Le CR da CR-001 a CR-004 derivano dallo scouting di applicazioni Kanban per Linu
 | CR-003 | Conteggio delle attività per colonna | Piano approvato | PIANIFICATA | [0.2.0](releases/0.2.0/piano.md) | Colonne fisse, REQ-002 |
 | CR-004 | Incolla elenco come attività | Dopo aver provato l'inserimento rapido | APERTA | Da assegnare | CR-001 e Annulla, REQ-010 |
 | CR-005 | Menu Info | Piano approvato | PIANIFICATA | [0.2.0](releases/0.2.0/piano.md) | Versione applicativa |
+| CR-006 | Uniformare l’installazione utente su Fedora | Da assegnare | APERTA | Da assegnare | Nessuna |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -47,3 +48,11 @@ Verifica prevista: incollare un elenco con tre titoli e una riga vuota. Devono c
 Aggiungere il menu **Info** alla barra dei menu, dopo **Aiuto**, come in GPO MD Editor e GPO Web Editor. La voce **Informazioni su GPO Kanban…** apre una finestra con il nome dell’applicazione e la versione in esecuzione, ricavata dalla versione dichiarata dall’app. La guida rimane accessibile dal menu **Aiuto**.
 
 Verifica prevista. Aprire **Info → Informazioni su GPO Kanban…** e controllare che il nome e la versione visualizzati corrispondano all’app avviata. Aprire la guida da **Aiuto**.
+
+## CR-006 — Uniformare l’installazione utente su Fedora
+
+**Stato** — Aperta, da pianificare.
+
+Documentare e rendere ripetibile l’installazione per utente in `${XDG_DATA_HOME:-$HOME/.local/share}/gpo-software/gpo-kanban/`, con lanciatore GNOME in `${XDG_DATA_HOME:-$HOME/.local/share}/applications/`. Prima di migrare installazioni esistenti, verificare come sono state effettuate. Conservare le board, le preferenze e le copie precedenti.
+
+**Criteri di accettazione** — Verificare su Fedora GNOME una prima installazione e un aggiornamento. Il menu presenta una sola voce ordinaria e avvia la versione installata. Verificare l’avvio dal menu GNOME indipendentemente dal clone e l’apertura di una board dalla posizione originale.

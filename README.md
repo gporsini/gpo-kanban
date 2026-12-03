@@ -1,6 +1,6 @@
 # GPO Kanban
 
-Applicazione desktop per gestire board Kanban salvate come file Markdown. La candidata 0.1.0 gestisce più board in schede, ciascuna con le colonne **To Do**, **In Progress** e **Done**.
+Applicazione desktop per gestire board Kanban salvate come file Markdown. La [versione 0.1.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.1.0) gestisce più board in schede, ciascuna con le colonne **To Do**, **In Progress** e **Done**.
 
 ## Avvio dal clone
 

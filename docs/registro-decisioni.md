@@ -70,3 +70,5 @@ Il Product Owner ha accettato la candidata `5c6caedf74776a77610d21b066c73fae3f4c
 ## DEC-012 — Pubblicazione della 0.1.0
 
 Il Product Owner ha autorizzato la pubblicazione della candidata accettata in DEC-011, con integrazione su `main`, tag `v0.1.0` e GitHub Release.
+
+Il 3 dicembre sono stati verificati il [tag e la pagina Release](https://github.com/gporsini/gpo-kanban/releases/tag/v0.1.0). Il tag `v0.1.0` punta a `717ac56dc01b28a735ee00333bbfef28e7da2abc` e contiene il codice applicativo accettato in DEC-011.

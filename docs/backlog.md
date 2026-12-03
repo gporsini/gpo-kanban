@@ -6,12 +6,14 @@ Le CR sotto derivano dallo scouting di applicazioni Kanban per Linux. L'approvaz
 
 | CR | Titolo | Priorità | Stato | Release | Dipendenze |
 |---|---|---|---|---|---|
-| CR-001 | Inserimento rapido nella colonna | Prima release | ACCETTATA | 0.1.0 | Creazione di un'attività, REQ-007 |
+| CR-001 | Inserimento rapido nella colonna | Prima release | RILASCIATA | 0.1.0 | Creazione di un'attività, REQ-007 |
 | CR-002 | Apertura e spostamento da tastiera | Dopo il nucleo operativo | APERTA | Da assegnare | Spostamento tra colonne, REQ-004 |
 | CR-003 | Conteggio delle attività per colonna | Da definire | APERTA | Da assegnare | Colonne fisse, REQ-002 |
 | CR-004 | Incolla elenco come attività | Dopo aver provato l'inserimento rapido | APERTA | Da assegnare | CR-001 e Annulla, REQ-010 |
 
 ## CR-001 — Inserimento rapido nella colonna
+
+Inclusa nella [release pubblicata 0.1.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.1.0).
 
 Accettata con la 0.1.0 in L4 sullo SHA `5c6caedf74776a77610d21b066c73fae3f4c7dc8`. [Rapporto di collaudo](releases/0.1.0/collaudo.md#accettazione-funzionale-l4)
 

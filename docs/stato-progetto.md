@@ -11,6 +11,7 @@ Aggiornato il 3 dicembre 2026.
 
 ## Piano e autorizzazioni
 
+- [Piano 0.2.0](releases/0.2.0/piano.md) approvato il 3 dicembre in [DEC-013](registro-decisioni.md#dec-013--approvazione-del-piano-020). Avvio in attesa di autorizzazione.
 - [Piano 0.1.0](releases/0.1.0/piano.md) approvato il 26 novembre e avviato il 3 dicembre su richiesta del Product Owner. Riferimenti in [DEC-009 e DEC-010](registro-decisioni.md#dec-009--approvazione-del-piano-010).
 - Il mandato del 26 novembre riguardava l'inizializzazione documentale del remoto. Lo sviluppo e il collaudo di dicembre si sono svolti nel clone di lavoro.
 - Accettazione funzionale confermata dal Product Owner il 3 dicembre in [DEC-011](registro-decisioni.md#dec-011--accettazione-funzionale-della-010). Pubblicazione autorizzata in [DEC-012](registro-decisioni.md#dec-012--pubblicazione-della-010). L'installazione richiede autorizzazione separata.
@@ -20,10 +21,10 @@ Aggiornato il 3 dicembre 2026.
 | Versione | Contenuto |
 |---|---|
 | 0.1.0 | Modello dati e formato Markdown, tre colonne e schede multiple, creazione, modifica ed eliminazione delle attività, inserimento rapido in colonna (CR-001), colori e checklist, trascinamento con indicatore, compressione ed espansione, autosalvataggio sicuro, Annulla/Ripristina e guida operativa. |
-| 0.2.0 | Archivio, ricerca, duplicazione, completamento dei menu contestuali, file recenti e ripristino della sessione. |
+| 0.2.0 | Archivio, ricerca nella board attiva, conteggi per colonna (CR-003) e menu Info (CR-005). |
 | 1.0.0 | Requisiti residui, rifinitura dell'interfaccia, correzioni emerse dall'uso, collaudo complessivo, installazione e integrazione con Fedora GNOME. |
 
-Il piano 0.1.0 è approvato e include una verifica della leggibilità del diff Markdown. I contenuti delle versioni 0.2.0 e 1.0.0 restano proposte. Le CR-002, CR-003 e CR-004 restano da assegnare a una release.
+Duplicazione, ulteriori comandi contestuali, file recenti, ripristino della sessione, CR-002 e CR-004 restano da assegnare. I contenuti della 1.0.0 restano una proposta.
 
 ## Verifiche e prossimo passo
 

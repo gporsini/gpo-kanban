@@ -2,14 +2,15 @@
 
 Aggiornato: 3 dicembre 2026.
 
-Le CR sotto derivano dallo scouting di applicazioni Kanban per Linux. L'approvazione è registrata in [DEC-006](registro-decisioni.md#dec-006--esiti-dello-scouting-linux). Il perimetro iniziale del prodotto è descritto nei [requisiti](requisiti.md).
+Le CR da CR-001 a CR-004 derivano dallo scouting di applicazioni Kanban per Linux. L'approvazione è registrata in [DEC-006](registro-decisioni.md#dec-006--esiti-dello-scouting-linux). Il perimetro iniziale del prodotto è descritto nei [requisiti](requisiti.md).
 
 | CR | Titolo | Priorità | Stato | Release | Dipendenze |
 |---|---|---|---|---|---|
 | CR-001 | Inserimento rapido nella colonna | Prima release | RILASCIATA | 0.1.0 | Creazione di un'attività, REQ-007 |
 | CR-002 | Apertura e spostamento da tastiera | Dopo il nucleo operativo | APERTA | Da assegnare | Spostamento tra colonne, REQ-004 |
-| CR-003 | Conteggio delle attività per colonna | Da definire | APERTA | Da assegnare | Colonne fisse, REQ-002 |
+| CR-003 | Conteggio delle attività per colonna | Piano approvato | PIANIFICATA | [0.2.0](releases/0.2.0/piano.md) | Colonne fisse, REQ-002 |
 | CR-004 | Incolla elenco come attività | Dopo aver provato l'inserimento rapido | APERTA | Da assegnare | CR-001 e Annulla, REQ-010 |
+| CR-005 | Menu Info | Piano approvato | PIANIFICATA | [0.2.0](releases/0.2.0/piano.md) | Versione applicativa |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -40,3 +41,9 @@ Verifica prevista: spostare un'attività e controllare che si aggiornino i conte
 Un comando esplicito incolla un elenco di testo nella colonna scelta. Ogni riga non vuota diventa il titolo di un'attività, nell'ordine di origine. L'operazione si annulla in un solo passaggio.
 
 Verifica prevista: incollare un elenco con tre titoli e una riga vuota. Devono comparire tre attività nella colonna scelta. Un solo Annulla deve rimuoverle tutte.
+
+## CR-005 — Menu Info
+
+Aggiungere il menu **Info** alla barra dei menu, dopo **Aiuto**, come in GPO MD Editor e GPO Web Editor. La voce **Informazioni su GPO Kanban…** apre una finestra con il nome dell’applicazione e la versione in esecuzione, ricavata dalla versione dichiarata dall’app. La guida rimane accessibile dal menu **Aiuto**.
+
+Verifica prevista. Aprire **Info → Informazioni su GPO Kanban…** e controllare che il nome e la versione visualizzati corrispondano all’app avviata. Aprire la guida da **Aiuto**.

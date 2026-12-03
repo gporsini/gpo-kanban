@@ -90,3 +90,9 @@ Su una board temporanea con terminatori CRLF, la prima voce spuntata conteneva s
 ## Esito e passaggi pendenti
 
 La revisione indipendente conferma la correzione del difetto residuo. Il prossimo passo è il collaudo interattivo L3 sulla candidata indicata, seguito dall’accettazione L4. La pubblicazione richiede autorizzazione.
+
+## Collaudo interattivo L3 e correzione del colore
+
+- Candidata `acb9e61673f90f1866c73835a1060c16023214af`: l'utente ha confermato il passaggio tra schede e la riapertura di una board già aperta. Ha confermato inserimento rapido, dialogo e checklist. La prova del colore ha esito KO: il colore arancione `#FF7800` era presente nel file ma visibile solo sui bordi del riquadro.
+- Candidata corretta `5c6caedf74776a77610d21b066c73fae3f4c7dc8`: il test di regressione controlla il colore dei pixel interni a riquadro espanso e compresso. Passati 20 test offscreen e su Wayland. Sulla board di prova il controllo ha rilevato `#FF7800` nei punti interni che prima risultavano `#FAF9F8`.
+- Prossimo passo: confermare il riempimento del riquadro nella nuova sessione e completare L3 sulla candidata corretta. L4 resta da eseguire.

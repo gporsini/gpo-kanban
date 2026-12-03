@@ -11,6 +11,7 @@
 | DEC-007 | 2026-11-26 | Formato Markdown delle board | Approvata | «Approvo il formato.» |
 | DEC-008 | 2026-11-26 | Sospensione dell'autosalvataggio in caso di modifiche esterne | Approvata | Accordo esplicito sulla sospensione e sulla proposta di salvataggio con altro nome |
 | DEC-009 | 2026-11-26 | Approvazione del piano 0.1.0 | Approvata | «Approvo il piano. Ci lavoreremo la prossima settimana.» |
+| DEC-010 | 2026-12-03 | Avvio della 0.1.0 | Autorizzato | «Verifica ed esegui il piano per la release 0.1» |
 
 ## DEC-001 — Adozione di GPO Development
 - Contesto: repository remoto con il solo README iniziale.
@@ -54,4 +55,8 @@ Quando rileva una modifica esterna, l'app avvisa l'utente, sospende l'autosalvat
 
 ## DEC-009 — Approvazione del piano 0.1.0
 
-Il Product Owner ha approvato il [piano 0.1.0](releases/0.1.0/piano.md). La CR-001 è pianificata per la prima release. La ripresa è prevista nella settimana successiva, con autorizzazione all'avvio ancora da acquisire.
+Il Product Owner ha approvato il [piano 0.1.0](releases/0.1.0/piano.md). La CR-001 è pianificata per la prima release. La ripresa è prevista nella settimana successiva. L'avvio è registrato in DEC-010.
+
+## DEC-010 — Avvio della 0.1.0
+
+Il Product Owner ha richiesto la verifica e l'esecuzione del piano approvato. Lo sviluppo è partito sul ramo locale `release/0.1` dalla base `3da7d96b6b8d93ce878ed0f0384e97d6e11a74ce`.

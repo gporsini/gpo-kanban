@@ -1,0 +1,152 @@
+"""Exercise the window with Qt events and controlled file-dialog responses."""
+
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+from PySide6.QtCore import QMimeData, QPoint, QPointF, Qt, QTimer
+from PySide6.QtGui import QDragMoveEvent, QDropEvent
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QMessageBox, QProgressBar, QTextBrowser
+
+from gpo_kanban.cards import CARD_MIME, DragTitle, Editor
+from gpo_kanban.document import Document
+from gpo_kanban.window import Window
+
+EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "preparazione-prove.md"
+
+
+class WindowTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = QApplication.instance() or QApplication([])
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name) / "esempio.md"
+        self.path.write_bytes(EXAMPLE.read_bytes())
+        self.window = Window()
+        self.window.show()
+        self.window.activateWindow()
+        self.assertTrue(QTest.qWaitForWindowExposed(self.window))
+        self.assertTrue(QTest.qWaitForWindowActive(self.window))
+        self.addCleanup(self.window.deleteLater)
+        self.addCleanup(self.window.hide)
+
+    def shortcut(self, key, modifiers=Qt.KeyboardModifier.ControlModifier):
+        QTest.keyClick(self.window.focusWidget() or self.window, key, modifiers)
+        QApplication.processEvents()
+
+    def test_shortcuts_first_save_and_consecutive_input(self):
+        first = self.path.with_name("prima.md")
+        second = self.path.with_name("seconda.md")
+        self.shortcut(Qt.Key.Key_N)
+        column = self.window.active.columns[0]
+        QTest.mouseClick(column.add, Qt.MouseButton.LeftButton)
+        with patch.object(QFileDialog, "getSaveFileName", return_value=(str(first), "")) as dialog:
+            for title in ("Alfa", "Beta"):
+                QTest.keyClicks(column.input, title)
+                QTest.keyClick(column.input, Qt.Key.Key_Return)
+            dialog.assert_called_once()
+        QTest.keyClick(column.input, Qt.Key.Key_Escape)
+        self.assertTrue(column.input.isHidden())
+        self.assertEqual([card.title for card in Document(first).board.columns[0]], ["Alfa", "Beta"])
+        with patch.object(QFileDialog, "getOpenFileName", side_effect=[(str(self.path), ""), (str(first), "")]):
+            self.shortcut(Qt.Key.Key_O)
+            self.shortcut(Qt.Key.Key_O)
+        self.assertEqual(self.window.tabs.count(), 2)
+        self.assertEqual(self.window.active.document.path, first)
+        with patch.object(QFileDialog, "getSaveFileName", return_value=(str(second), "")):
+            self.shortcut(Qt.Key.Key_S, Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier)
+        self.assertEqual(second.read_bytes(), first.read_bytes())
+        self.shortcut(Qt.Key.Key_W)
+        self.assertEqual(self.window.tabs.count(), 1)
+        self.assertEqual(self.window.active.document.path, self.path)
+
+    def test_edit_checklist_collapse_delete_and_help(self):
+        self.window.open_path(self.path)
+        view = self.window.active
+        cards = view.columns[0].cards
+
+        def card_widget():
+            return cards.itemWidget(cards.item(0))
+
+        def edit(dialog):
+            dialog.title.setText("Titolo modificato")
+            dialog.description.setPlainText("Descrizione modificata")
+            dialog.accept()
+            return dialog.result()
+
+        with patch.object(Editor, "exec", edit):
+            QTest.mouseDClick(card_widget().findChild(DragTitle), Qt.MouseButton.LeftButton)
+        self.assertEqual(Document(self.path).board.columns[0][0].title, "Titolo modificato")
+        self.assertEqual(card_widget().findChild(QProgressBar).text(), "1 su 2")
+        checkbox = card_widget().findChildren(QCheckBox)[1]
+        QTest.mouseClick(checkbox, Qt.MouseButton.LeftButton, pos=QPoint(6, checkbox.height() // 2))
+        self.assertEqual(card_widget().findChild(QProgressBar).text(), "2 su 2")
+        view.toggle_collapsed(view.document.board.columns[0][0].key)
+        self.assertIsNone(card_widget().findChild(QProgressBar))
+        self.window.expand.trigger()
+        self.assertEqual(card_widget().findChild(QProgressBar).text(), "2 su 2")
+        self.window.collapse.trigger()
+        self.assertIsNone(card_widget().findChild(QProgressBar))
+        with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes):
+            view.delete_card(0, 0)
+        self.assertFalse(Document(self.path).board.columns[0])
+        self.window.undo.trigger()
+        self.assertEqual(len(Document(self.path).board.columns[0]), 1)
+
+        def inspect_guide():
+            dialog = self.app.activeModalWidget()
+            self.guide_text = dialog.findChild(QTextBrowser).toPlainText()
+            dialog.accept()
+
+        QTimer.singleShot(0, inspect_guide)
+        self.window.help()
+        self.assertIn("Ricarica dal disco", self.guide_text)
+
+    def test_drop_indicator_and_conflict_recovery(self):
+        self.window.open_path(self.path)
+        view = self.window.active
+        original = view.columns[0].cards
+        target = view.columns[2].cards
+        title = original.itemWidget(original.item(0)).findChild(DragTitle)
+        mime = QMimeData()
+        mime.setData(CARD_MIME, b"card")
+
+        class Move(QDragMoveEvent):
+            def source(self):
+                return title
+
+        class Drop(QDropEvent):
+            def source(self):
+                return title
+
+        args = (Qt.DropAction.MoveAction, mime, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+        target.dragMoveEvent(Move(QPoint(10, 12), *args))
+        self.assertTrue(target.line.isVisible())
+        target.dropEvent(Drop(QPointF(10, 12), *args))
+        QApplication.processEvents()
+        self.assertFalse(target.line.isVisible())
+        self.assertEqual(target.count(), 1)
+        self.assertFalse(Document(self.path).board.columns[0])
+        external = EXAMPLE.read_bytes()
+        self.path.write_bytes(external)
+        self.window.check_files()
+        self.assertTrue(view.notice.isVisible())
+        self.assertTrue(view.document.conflict)
+
+        with patch.object(QFileDialog, "getSaveFileName", return_value=("", "")):
+            QTest.mouseClick(view.save_copy, Qt.MouseButton.LeftButton)
+        self.assertTrue(view.document.conflict)
+        copy = self.path.with_name("recupero.md")
+        with patch.object(QFileDialog, "getSaveFileName", return_value=(str(copy), "")):
+            QTest.mouseClick(view.save_copy, Qt.MouseButton.LeftButton)
+        self.assertEqual(self.path.read_bytes(), external)
+        self.assertFalse(view.document.conflict)
+        self.assertEqual(len(Document(copy).board.columns[2]), 1)

@@ -1,19 +1,19 @@
 # Backlog — GPO Kanban
 
-Aggiornato: 26 novembre 2026.
+Aggiornato: 3 dicembre 2026.
 
 Le CR sotto derivano dallo scouting di applicazioni Kanban per Linux. L'approvazione è registrata in [DEC-006](registro-decisioni.md#dec-006--esiti-dello-scouting-linux). Il perimetro iniziale del prodotto è descritto nei [requisiti](requisiti.md).
 
 | CR | Titolo | Priorità | Stato | Release | Dipendenze |
 |---|---|---|---|---|---|
-| CR-001 | Inserimento rapido nella colonna | Prima release | PIANIFICATA | 0.1.0 | Creazione di un'attività, REQ-007 |
+| CR-001 | Inserimento rapido nella colonna | Prima release | IN COLLAUDO | 0.1.0 | Creazione di un'attività, REQ-007 |
 | CR-002 | Apertura e spostamento da tastiera | Dopo il nucleo operativo | APERTA | Da assegnare | Spostamento tra colonne, REQ-004 |
 | CR-003 | Conteggio delle attività per colonna | Da definire | APERTA | Da assegnare | Colonne fisse, REQ-002 |
 | CR-004 | Incolla elenco come attività | Dopo aver provato l'inserimento rapido | APERTA | Da assegnare | CR-001 e Annulla, REQ-010 |
 
 ## CR-001 — Inserimento rapido nella colonna
 
-Pianificazione approvata con il [piano 0.1.0](releases/0.1.0/piano.md). L'esecuzione attende l'autorizzazione all'avvio.
+Pianificazione approvata con il [piano 0.1.0](releases/0.1.0/piano.md). Implementata sulla candidata locale `release/0.1`. Le verifiche di inserimento consecutivo sono state automatizzate e l'accettazione funzionale resta da acquisire.
 
 Per annotare più attività di seguito, ogni colonna offre `+ Aggiungi attività`. Il comando apre un campo per il titolo nella colonna. `Invio` crea l'attività e lascia il campo pronto per la successiva. `Esc` chiude il campo. La finestra di modifica consente di aggiungere descrizione, colore e checklist.
 

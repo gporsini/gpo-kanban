@@ -12,9 +12,9 @@ Riferimenti centrali: `docs/processo-di-sviluppo.md`, `docs/gestione-cr.md`, `do
 - Architettura e vincoli: [docs/architettura.md](docs/architettura.md).
 - Backlog: [docs/backlog.md](docs/backlog.md).
 - Stato e autorizzazioni: [docs/stato-progetto.md](docs/stato-progetto.md).
-- Piano: [0.1.0 approvato](docs/releases/0.1.0/piano.md), avvio da autorizzare. I piani sono registrati in `docs/releases/x.y.z/piano.md`.
-- Avvio, test, build e installazione: comandi non ancora definiti; nessuna implementazione presente.
-- Dipendenze: GPO Development per il processo, Python e PySide6 per l'applicazione; versioni da definire.
+- Piano: [0.1.0](docs/releases/0.1.0/piano.md), candidata in collaudo. I piani sono registrati in `docs/releases/x.y.z/piano.md`.
+- Avvio e test: vedi [README](README.md). Il piano 0.1.0 prevede l'avvio dal clone.
+- Dipendenze: GPO Development per il processo, Python e PySide6 per l'applicazione, con versioni di riferimento nel README.
 
 ## Specificità
 Per «Situazione» verificare ramo, SHA, stato Git e allineamento effettivamente osservabile; indicare prossima attività e autorizzazioni pendenti. Distinguere remoto, clone di lavoro dell'agente e clone dell'utente: l'accesso a uno non prova l'accesso agli altri.

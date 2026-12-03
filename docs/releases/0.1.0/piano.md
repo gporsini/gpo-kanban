@@ -1,6 +1,6 @@
 # Piano release 0.1.0 — GPO Kanban
 
-**Stato** Approvato dal Product Owner il 26 novembre 2026. Avvio rinviato alla settimana successiva, con autorizzazione ancora da acquisire.
+**Stato** Approvato dal Product Owner il 26 novembre 2026. Avvio autorizzato il 3 dicembre 2026 con la richiesta «Verifica ed esegui il piano per la release 0.1». Base di sviluppo `3da7d96b6b8d93ce878ed0f0384e97d6e11a74ce`, ramo `release/0.1`.
 
 ## Obiettivo
 

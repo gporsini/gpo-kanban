@@ -1,5 +1,7 @@
 """Card editor and interactive columns."""
 
+import re
+
 from PySide6.QtCore import QMimeData, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QDrag, QPalette
 from PySide6.QtWidgets import (
@@ -11,20 +13,34 @@ from PySide6.QtWidgets import (
 from .markdown import COLUMNS, Card, MarkdownError
 
 CARD_MIME = "application/x-gpo-kanban-card"
+PARAGRAPH_SOURCE = re.compile(r"(\\*)(\u2029|u2029)")
+PARAGRAPH_ESCAPE = re.compile(r"(\\+)u2029")
 
 
 class MarkdownField(QPlainTextEdit):
     def __init__(self, source):
-        super().__init__(source)
+        # Qt uses U+2029 for actual paragraph breaks. Show a literal separator
+        # as an escape and double any backslashes that precede that escape.
+        display = PARAGRAPH_SOURCE.sub(
+            lambda match: match[1] * 2 + (r"\u2029" if match[2] == "\u2029" else "u2029"),
+            source,
+        )
+        super().__init__(display)
         self.source = source
         self.initial_text = self.document().toRawText()
+        self.setToolTip(
+            r"\u2029 indica un separatore Unicode nel testo. \\u2029 scrive la sequenza letterale \u2029."
+        )
 
     def markdown_text(self):
         text = self.document().toRawText()
         if text == self.initial_text:
             return self.source
-        # Qt represents line breaks between paragraphs as U+2029.
-        return text.replace("\u2029", "\n")
+        def decode(match):
+            count = len(match[1])
+            return "\\" * (count // 2) + ("\u2029" if count % 2 else "u2029")
+
+        return PARAGRAPH_ESCAPE.sub(decode, text.replace("\u2029", "\n"))
 
 
 class Editor(QDialog):

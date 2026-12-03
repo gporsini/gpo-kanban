@@ -12,6 +12,8 @@ Premi **+ Aggiungi attività** nella colonna, digita il titolo e premi `Invio`. 
 
 Fai doppio clic sul titolo per aprire la finestra di modifica. Puoi aggiungere una descrizione, scegliere un colore e inserire una voce di checklist per riga. Il prefisso `[x]` indica una voce completata. Puoi anche spuntare le voci direttamente dalla board. Il menu con i tre puntini apre i comandi **Modifica** ed **Elimina**.
 
+Il dialogo mostra il separatore Unicode U+2029 come `\u2029` all'interno di una riga. Per scrivere la sequenza letterale, usa `\\u2029`.
+
 Trascina il titolo per cambiare l'ordine o la colonna. Rilascia quando la linea blu indica il punto di inserimento. Usa la freccia per comprimere il riquadro di una singola attività e il menu **Visualizza** per comprimere o espandere tutti i riquadri. **Annulla** e **Ripristina** agiscono sulla board attiva.
 
 ## Recuperare una board

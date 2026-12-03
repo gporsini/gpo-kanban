@@ -9,11 +9,11 @@ from unittest.mock import patch
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtCore import QMimeData, QPoint, QPointF, Qt, QTimer
-from PySide6.QtGui import QDragMoveEvent, QDropEvent
+from PySide6.QtGui import QDragMoveEvent, QDropEvent, QTextCursor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QMessageBox, QProgressBar, QTextBrowser
 
-from gpo_kanban.cards import CARD_MIME, DragTitle, Editor
+from gpo_kanban.cards import CARD_MIME, DragTitle, Editor, MarkdownField
 from gpo_kanban.document import Document
 from gpo_kanban.window import Window
 
@@ -202,3 +202,35 @@ class WindowTests(unittest.TestCase):
         QTest.keyClick(column.input, Qt.Key.Key_Return)
         self.assertEqual(Document(self.path).board.columns[0][-1].title, "Titolo valido")
         self.assertEqual(column.input.text(), "")
+
+    def test_checklist_edit_preserves_paragraph_separator_in_other_item(self):
+        original = EXAMPLE.read_text().replace(
+            "- [x] Raccogliere le correzioni", "- [X] A\u2029B"
+        ).replace("- [ ] Preparare la copia per gli attori", "- [ ] D")
+        original = original.replace("\n", "\r\n").encode()
+        self.path.write_bytes(original)
+        self.window.open_path(self.path)
+        view = self.window.active
+
+        def edit(dialog):
+            dialog.checklist.moveCursor(QTextCursor.MoveOperation.End)
+            dialog.checklist.moveCursor(QTextCursor.MoveOperation.Left, QTextCursor.MoveMode.KeepAnchor)
+            dialog.checklist.insertPlainText("Due")
+            dialog.accept()
+            return dialog.result()
+
+        with patch.object(Editor, "exec", edit):
+            view.edit_card(0, 0)
+        self.assertEqual(self.path.read_bytes(), original.replace(b"- [ ] D\r\n", b"- [ ] Due\r\n"))
+        card = Document(self.path).board.columns[0][0]
+        self.assertEqual(card.checklist, ((True, "A\u2029B"), (False, "Due")))
+        cards = view.columns[0].cards
+        widget = cards.itemWidget(cards.item(0))
+        self.assertEqual(widget.findChild(QProgressBar).text(), "1 su 2")
+
+    def test_markdown_field_distinguishes_literal_escape_from_paragraph_separator(self):
+        source = r"\u2029 \\u2029 C:\tmp " + "\\\u2029\u2028\u00a0\nD"
+        field = MarkdownField(source)
+        field.moveCursor(QTextCursor.MoveOperation.End)
+        field.insertPlainText("ue")
+        self.assertEqual(field.markdown_text(), source + "ue")

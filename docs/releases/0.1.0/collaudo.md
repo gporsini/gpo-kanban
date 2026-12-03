@@ -95,4 +95,17 @@ La revisione indipendente conferma la correzione del difetto residuo. Il prossim
 
 - Candidata `acb9e61673f90f1866c73835a1060c16023214af`: l'utente ha confermato il passaggio tra schede e la riapertura di una board già aperta. Ha confermato inserimento rapido, dialogo e checklist. La prova del colore ha esito KO: il colore arancione `#FF7800` era presente nel file ma visibile solo sui bordi del riquadro.
 - Candidata corretta `5c6caedf74776a77610d21b066c73fae3f4c7dc8`: il test di regressione controlla il colore dei pixel interni a riquadro espanso e compresso. Passati 20 test offscreen e su Wayland. Sulla board di prova il controllo ha rilevato `#FF7800` nei punti interni che prima risultavano `#FAF9F8`.
-- Prossimo passo: confermare il riempimento del riquadro nella nuova sessione e completare L3 sulla candidata corretta. L4 resta da eseguire.
+- L2, avvio offline sulla candidata corretta: OK su Fedora GNOME/Wayland con socket IP disabilitati per il processo. Prima esposizione a 277 ms e RSS di 117 260 KiB dopo un secondo con la board di esempio.
+
+L’utente ha eseguito le prove interattive su Fedora GNOME/Wayland e ha comunicato gli esiti in sessione. Le prove 3–6 e la riconferma visiva del colore si riferiscono alla candidata corretta.
+
+| Prova | Esito | Evidenza |
+|---|---|---|
+| 1. Schede e apertura | OK | Passaggio tra due board e riattivazione della scheda già aperta con Ctrl+O sulla candidata precedente. Sulla candidata corretta, chiusura e riapertura di una scheda e uso di board distinte nelle prove 4 e 6. |
+| 2. Inserimento, modifica, checklist e colore | OK dopo correzione | Inserimento consecutivo e chiusura del campo con Esc, modifica nel dialogo e avanzamento della checklist verificati prima della correzione. L’utente ha poi confermato il riempimento arancione e la compressione individuale sulla candidata corretta. |
+| 3. Trascinamento | OK | Spostamento in Done inizialmente vuota e riordino in To Do con linea blu. |
+| 4. Compressione globale e riapertura | OK | Comprimi tutte ed Espandi tutte. Ctrl+Maiusc+S, Ctrl+W e Ctrl+O conservano ordine, colonna, colore e contatore 2 su 2 nella copia. |
+| 5. Modifica esterna | OK | Avviso, annullamento del selettore e sospensione dell’autosalvataggio durante la rinomina. Il confronto sul disco ha confermato la modifica esterna nell’originale e il nuovo titolo e lo stato locale nella copia. |
+| 6. Guida e primo salvataggio | OK | Guida in-app, board nuova con Ctrl+N, selettore alla prima modifica, Annulla e Ripristina. Verificati sul disco il contenuto della board nuova e l’integrità della checklist dell’altra board. |
+
+**Esito L3: OK** per la candidata corretta. L’accettazione funzionale L4 attende l’esito esplicito del Product Owner riferito a `5c6caedf74776a77610d21b066c73fae3f4c7dc8`.

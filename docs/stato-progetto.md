@@ -26,5 +26,5 @@ Il piano 0.1.0 è approvato e include una verifica della leggibilità del diff M
 
 ## Verifiche e prossimo passo
 
-- 20 test automatici passati sulla candidata con la correzione del colore. L'avvio offline è stato verificato sulla candidata precedente. Le verifiche Fedora di lettura, scrittura e diff Markdown sono documentate nelle prove precedenti. Evidenze nel [rapporto di collaudo](releases/0.1.0/collaudo.md).
-- La terza revisione indipendente ha confermato la correzione del difetto residuo con U+2029 su `acb9e61`, anche dopo Annulla, Ripristina e riapertura della board. Il collaudo L3 è iniziato su GNOME/Wayland. È stata corretta la visualizzazione del colore dei riquadri. Restano la riconferma visiva sulla nuova candidata, il completamento di L3 e l’accettazione L4.
+- 20 test automatici passati sulla candidata con la correzione del colore. Avvio offline verificato sulla stessa candidata. Le verifiche Fedora di lettura, scrittura e diff Markdown sono documentate nelle prove precedenti. Evidenze nel [rapporto di collaudo](releases/0.1.0/collaudo.md).
+- La terza revisione indipendente ha confermato la correzione del difetto residuo con U+2029 su `acb9e61`, anche dopo Annulla, Ripristina e riapertura della board. L3 concluso con esito positivo su GNOME/Wayland dopo la correzione del riempimento dei riquadri. Resta l’accettazione funzionale L4 del Product Owner sulla candidata `5c6caedf74776a77610d21b066c73fae3f4c7dc8`.

@@ -13,7 +13,7 @@ Le CR sotto derivano dallo scouting di applicazioni Kanban per Linux. L'approvaz
 
 ## CR-001 — Inserimento rapido nella colonna
 
-Pianificazione approvata con il [piano 0.1.0](releases/0.1.0/piano.md). Implementata sulla candidata locale `release/0.1`. Le verifiche di inserimento consecutivo sono state automatizzate e l'accettazione funzionale resta da acquisire.
+Pianificazione approvata con il [piano 0.1.0](releases/0.1.0/piano.md). Implementata sulla candidata locale `release/0.1`. Le verifiche di inserimento consecutivo sono passate. La [revisione indipendente](releases/0.1.0/collaudo.md#revisione-indipendente-del-3-dicembre-2026) ha rilevato un errore con il titolo incollato su più righe. La correzione è verificata sulla [candidata aggiornata](releases/0.1.0/collaudo.md#verifica-delle-correzioni).
 
 Per annotare più attività di seguito, ogni colonna offre `+ Aggiungi attività`. Il comando apre un campo per il titolo nella colonna. `Invio` crea l'attività e lascia il campo pronto per la successiva. `Esc` chiude il campo. La finestra di modifica consente di aggiungere descrizione, colore e checklist.
 

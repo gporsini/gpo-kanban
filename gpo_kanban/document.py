@@ -106,13 +106,7 @@ class Document:
 
     def save_as(self, path, expected):
         path = Path(path).resolve()
-        same = self.path == path
-        if not same and self.path is not None:
-            try:
-                same = self.path.samefile(path)
-            except FileNotFoundError:
-                pass
-        if same:
+        if self.path == path:
             self.save()
             return
         atomic_write(path, self.data, expected)

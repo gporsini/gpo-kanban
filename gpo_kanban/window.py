@@ -305,7 +305,7 @@ class Window(QMainWindow):
                 QMessageBox.warning(self, "File già aperto", "Scegli un file diverso dalla board già aperta.")
                 return False
             expected = read(path)
-            if expected is not None and other is None:
+            if expected is not None and path != doc.path:
                 answer = QMessageBox.question(self, "Sostituisci file", f"Sostituire «{path.name}»?")
                 if answer != QMessageBox.StandardButton.Yes:
                     return False

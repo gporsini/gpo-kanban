@@ -13,6 +13,20 @@ from .markdown import COLUMNS, Card, MarkdownError
 CARD_MIME = "application/x-gpo-kanban-card"
 
 
+class MarkdownField(QPlainTextEdit):
+    def __init__(self, source):
+        super().__init__(source)
+        self.source = source
+        self.initial_text = self.document().toRawText()
+
+    def markdown_text(self):
+        text = self.document().toRawText()
+        if text == self.initial_text:
+            return self.source
+        # Qt represents line breaks between paragraphs as U+2029.
+        return text.replace("\u2029", "\n")
+
+
 class Editor(QDialog):
     def __init__(self, card, ending, parent):
         super().__init__(parent)
@@ -23,8 +37,8 @@ class Editor(QDialog):
         self.color = card.color
         self.result_card = card
         self.title = QLineEdit(card.title)
-        self.description = QPlainTextEdit(card.description)
-        self.checklist = QPlainTextEdit("\n".join(
+        self.description = MarkdownField(card.description)
+        self.checklist = MarkdownField("\n".join(
             f"[{'x' if checked else ' '}] {label}" for checked, label in card.checklist
         ))
         self.checklist.setPlaceholderText("Una voce per riga. Prefisso [x] per una voce completata.")
@@ -61,7 +75,7 @@ class Editor(QDialog):
 
     def accept(self):
         checklist = []
-        for line in self.checklist.toPlainText().split("\n"):
+        for line in self.checklist.markdown_text().split("\n"):
             if not line.strip():
                 continue
             prefix = line[:4].lower()
@@ -72,7 +86,7 @@ class Editor(QDialog):
             checklist.append((prefix == "[x] ", label))
         try:
             self.result_card = self.card.edit(self.title.text(), self.ending,
-                                              self.description.toPlainText(), self.color, tuple(checklist))
+                                              self.description.markdown_text(), self.color, tuple(checklist))
         except MarkdownError as error:
             QMessageBox.warning(self, "Attività", str(error))
             return
@@ -246,7 +260,12 @@ class Column(QWidget):
         if not title:
             return
         board = self.board.document.board
-        card = Card.create(title, board.ending)
+        try:
+            card = Card.create(title, board.ending)
+        except MarkdownError as error:
+            QMessageBox.warning(self, "Titolo attività", str(error))
+            self.input.setFocus()
+            return
         self.input.clear()
         self.board.apply(board.set_card(self.index, len(board.columns[self.index]), card))
         self.cards.scrollToBottom()

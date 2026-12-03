@@ -150,3 +150,55 @@ class WindowTests(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), external)
         self.assertFalse(view.document.conflict)
         self.assertEqual(len(Document(copy).board.columns[2]), 1)
+
+    def test_title_edit_preserves_unicode_and_original_line_endings(self):
+        original = EXAMPLE.read_text().replace(
+            "Usare il copione", "Usare il\u00a0copione\u2029aggiornato"
+        ).replace("Raccogliere le correzioni", "Raccogliere le\u00a0correzioni")
+        original = original.replace("\n", "\r\n").encode()
+        self.path.write_bytes(original)
+        self.window.open_path(self.path)
+
+        def edit(dialog):
+            dialog.title.setText("Titolo aggiornato")
+            dialog.accept()
+            return dialog.result()
+
+        with patch.object(Editor, "exec", edit):
+            self.window.active.edit_card(0, 0)
+        expected = original.replace(b"Preparare il materiale per gli attori", b"Titolo aggiornato")
+        self.assertEqual(self.path.read_bytes(), expected)
+
+    def test_save_as_rebinds_autosave_to_selected_hard_link(self):
+        original = self.path.read_bytes()
+        destination = self.path.with_name("destinazione.md")
+        os.link(self.path, destination)
+        self.window.open_path(self.path)
+        view = self.window.active
+        with patch.object(QFileDialog, "getSaveFileName", return_value=(str(destination), "")):
+            with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.No):
+                self.assertFalse(self.window.save_as(view))
+                self.assertTrue(self.path.samefile(destination))
+            with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes):
+                self.assertTrue(self.window.save_as(view))
+        self.assertEqual(view.document.path, destination)
+        view.apply(view.document.board.rename("Titolo nella destinazione"))
+        self.assertEqual(self.path.read_bytes(), original)
+        self.assertEqual(Document(destination).board.title, "Titolo nella destinazione")
+
+    def test_quick_input_reports_multiline_paste_and_can_retry(self):
+        self.window.open_path(self.path)
+        column = self.window.active.columns[0]
+        original = self.path.read_bytes()
+        column.begin()
+        column.input.insert("Prima\nSeconda")
+        with patch.object(QMessageBox, "warning") as warning:
+            QTest.keyClick(column.input, Qt.Key.Key_Return)
+        warning.assert_called_once()
+        self.assertIn("una sola riga", warning.call_args.args[2])
+        self.assertEqual(column.input.text(), "Prima\nSeconda")
+        self.assertEqual(self.path.read_bytes(), original)
+        column.input.setText("Titolo valido")
+        QTest.keyClick(column.input, Qt.Key.Key_Return)
+        self.assertEqual(Document(self.path).board.columns[0][-1].title, "Titolo valido")
+        self.assertEqual(column.input.text(), "")

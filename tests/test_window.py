@@ -9,7 +9,7 @@ from unittest.mock import patch
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtCore import QMimeData, QPoint, QPointF, Qt, QTimer
-from PySide6.QtGui import QDragMoveEvent, QDropEvent, QTextCursor
+from PySide6.QtGui import QColor, QDragMoveEvent, QDropEvent, QTextCursor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QMessageBox, QProgressBar, QTextBrowser
 
@@ -109,6 +109,20 @@ class WindowTests(unittest.TestCase):
         QTimer.singleShot(0, inspect_guide)
         self.window.help()
         self.assertIn("Ricarica dal disco", self.guide_text)
+
+    def test_card_color_fills_the_card_interior(self):
+        self.window.open_path(self.path)
+        view = self.window.active
+        cards = view.columns[0].cards
+        for collapsed in (False, True):
+            with self.subTest(collapsed=collapsed):
+                view.collapse_all(collapsed)
+                QApplication.processEvents()
+                card = cards.itemWidget(cards.item(0))
+                image = card.grab().toImage()
+                margin = round(5 * image.devicePixelRatio())
+                for x in (margin, image.width() - margin - 1):
+                    self.assertEqual(image.pixelColor(x, image.height() // 2), QColor("#4A90E2"))
 
     def test_drop_indicator_and_conflict_recovery(self):
         self.window.open_path(self.path)

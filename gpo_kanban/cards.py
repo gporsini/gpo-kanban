@@ -310,10 +310,13 @@ class Column(QWidget):
             luminance = sum(weight * (value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4)
                             for weight, value in zip((.2126, .7152, .0722),
                                                      (background.redF(), background.greenF(), background.blueF())))
-            palette.setColor(QPalette.ColorRole.Window, background)
             palette.setColor(QPalette.ColorRole.WindowText, QColor("white" if luminance < .179 else "black"))
             widget.setPalette(palette)
-            widget.setAutoFillBackground(True)
+            # The styled panel can paint over the palette's background.
+            widget.setObjectName("kanbanCard")
+            widget.setStyleSheet(
+                f"QFrame#kanbanCard {{ background-color: {background.name()}; border: 1px solid palette(mid); }}"
+            )
 
         layout = QVBoxLayout(widget)
         row = QHBoxLayout()

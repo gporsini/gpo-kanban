@@ -2,6 +2,8 @@
 
 **Stato** Approvato dal Product Owner il 26 novembre 2026. Avvio autorizzato il 3 dicembre 2026 con la richiesta «Verifica ed esegui il piano per la release 0.1». Base di sviluppo `3da7d96b6b8d93ce878ed0f0384e97d6e11a74ce`, ramo `release/0.1`.
 
+Il collaudo L3 è concluso e il Product Owner ha accettato in L4 la candidata il 3 dicembre 2026. SHA ed esito sono nel [rapporto di collaudo](collaudo.md#accettazione-funzionale-l4).
+
 ## Obiettivo
 
 Usare su Fedora una board Kanban personale, dalla creazione di una scheda alla riapertura del file, con tre colonne fisse, salvataggio affidabile e operazioni principali accessibili dalla board. L'applicazione desktop usa Python e PySide6 e funziona offline.

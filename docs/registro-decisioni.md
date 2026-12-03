@@ -12,6 +12,7 @@
 | DEC-008 | 2026-11-26 | Sospensione dell'autosalvataggio in caso di modifiche esterne | Approvata | Accordo esplicito sulla sospensione e sulla proposta di salvataggio con altro nome |
 | DEC-009 | 2026-11-26 | Approvazione del piano 0.1.0 | Approvata | «Approvo il piano. Ci lavoreremo la prossima settimana.» |
 | DEC-010 | 2026-12-03 | Avvio della 0.1.0 | Autorizzato | «Verifica ed esegui il piano per la release 0.1» |
+| DEC-011 | 2026-12-03 | Accettazione funzionale della 0.1.0 | Approvata | «Accetto la 0.1.0 allo SHA 5c6caed» |
 
 ## DEC-001 — Adozione di GPO Development
 - Contesto: repository remoto con il solo README iniziale.
@@ -60,3 +61,7 @@ Il Product Owner ha approvato il [piano 0.1.0](releases/0.1.0/piano.md). La CR-0
 ## DEC-010 — Avvio della 0.1.0
 
 Il Product Owner ha richiesto la verifica e l'esecuzione del piano approvato. Lo sviluppo è partito sul ramo locale `release/0.1` dalla base `3da7d96b6b8d93ce878ed0f0384e97d6e11a74ce`.
+
+## DEC-011 — Accettazione funzionale della 0.1.0
+
+Il Product Owner ha accettato la candidata `5c6caedf74776a77610d21b066c73fae3f4c7dc8` con esito L4 positivo. Le prove sono riportate nel [rapporto di collaudo](releases/0.1.0/collaudo.md#accettazione-funzionale-l4).

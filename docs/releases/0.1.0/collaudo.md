@@ -108,4 +108,10 @@ L’utente ha eseguito le prove interattive su Fedora GNOME/Wayland e ha comunic
 | 5. Modifica esterna | OK | Avviso, annullamento del selettore e sospensione dell’autosalvataggio durante la rinomina. Il confronto sul disco ha confermato la modifica esterna nell’originale e il nuovo titolo e lo stato locale nella copia. |
 | 6. Guida e primo salvataggio | OK | Guida in-app, board nuova con Ctrl+N, selettore alla prima modifica, Annulla e Ripristina. Verificati sul disco il contenuto della board nuova e l’integrità della checklist dell’altra board. |
 
-**Esito L3: OK** per la candidata corretta. L’accettazione funzionale L4 attende l’esito esplicito del Product Owner riferito a `5c6caedf74776a77610d21b066c73fae3f4c7dc8`.
+**Esito L3: OK** per la candidata corretta.
+
+## Accettazione funzionale L4
+
+**Esito L4: OK.** Il 3 dicembre 2026 il Product Owner ha accettato esplicitamente la 0.1.0 nel ramo locale `release/0.1`, SHA applicativo `5c6caedf74776a77610d21b066c73fae3f4c7dc8`, con la conferma «Accetto la 0.1.0 allo SHA 5c6caed». Decisione registrata in [DEC-011](../../registro-decisioni.md#dec-011--accettazione-funzionale-della-010).
+
+La pubblicazione attende autorizzazione esplicita.

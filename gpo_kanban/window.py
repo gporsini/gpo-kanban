@@ -44,6 +44,7 @@ consultare e ripristinare quelle archiviate.</p>
 class CardBrowser(QDialog):
     def __init__(self, parent, title):
         super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         self.setWindowTitle(title)
         self.resize(600, 450)
         self.layout = QVBoxLayout(self)

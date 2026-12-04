@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import QMimeData, QPoint, QPointF, Qt, QTimer
+from PySide6.QtCore import QCoreApplication, QEvent, QMimeData, QPoint, QPointF, Qt, QTimer
 from PySide6.QtGui import QColor, QDragMoveEvent, QDropEvent, QTextCursor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QLineEdit, QMessageBox, QProgressBar, QTextBrowser
@@ -109,6 +109,25 @@ class WindowTests(unittest.TestCase):
         QTimer.singleShot(0, inspect_guide)
         self.window.help()
         self.assertIn("Ricarica dal disco", self.guide_text)
+
+    def test_closed_search_and_archive_dialogs_are_destroyed(self):
+        self.window.open_path(self.path)
+        view = self.window.active
+        opened = []
+
+        def dismiss():
+            dialog = self.app.activeModalWidget()
+            opened.append(dialog.windowTitle())
+            dialog.reject()
+
+        for action in (self.window.search_action, self.window.open_archive):
+            for _ in range(10):
+                QTimer.singleShot(0, dismiss)
+                action.trigger()
+                QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+
+        self.assertEqual(opened, ["Cerca nella board"] * 10 + ["Archivio"] * 10)
+        self.assertEqual(view.findChildren(CardBrowser), [])
 
     def test_card_color_fills_the_card_interior(self):
         self.window.open_path(self.path)

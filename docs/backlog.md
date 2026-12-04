@@ -1,6 +1,6 @@
 # Backlog — GPO Kanban
 
-Aggiornato: 3 dicembre 2026.
+Aggiornato: 4 dicembre 2026.
 
 Le CR da CR-001 a CR-004 derivano dallo scouting di applicazioni Kanban per Linux. L'approvazione è registrata in [DEC-006](registro-decisioni.md#dec-006--esiti-dello-scouting-linux). Il perimetro iniziale del prodotto è descritto nei [requisiti](requisiti.md).
 
@@ -12,6 +12,7 @@ Le CR da CR-001 a CR-004 derivano dallo scouting di applicazioni Kanban per Linu
 | CR-004 | Incolla elenco come attività | Dopo aver provato l'inserimento rapido | APERTA | Da assegnare | CR-001 e Annulla, REQ-010 |
 | CR-005 | Menu Info | Piano approvato | PIANIFICATA | [0.2.0](releases/0.2.0/piano.md) | Versione applicativa |
 | CR-006 | Uniformare l’installazione utente su Fedora | Da assegnare | APERTA | Da assegnare | Nessuna |
+| CR-007 | App Android per GPO Kanban | Da assegnare | APERTA | Da assegnare | [Formato Markdown delle board](formato-markdown.md) |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -56,3 +57,13 @@ Verifica prevista. Aprire **Info → Informazioni su GPO Kanban…** e controlla
 Documentare e rendere ripetibile l’installazione per utente in `${XDG_DATA_HOME:-$HOME/.local/share}/gpo-software/gpo-kanban/`, con lanciatore GNOME in `${XDG_DATA_HOME:-$HOME/.local/share}/applications/`. Prima di migrare installazioni esistenti, verificare come sono state effettuate. Conservare le board, le preferenze e le copie precedenti.
 
 **Criteri di accettazione** — Verificare su Fedora GNOME una prima installazione e un aggiornamento. Il menu presenta una sola voce ordinaria e avvia la versione installata. Verificare l’avvio dal menu GNOME indipendentemente dal clone e l’apertura di una board dalla posizione originale.
+
+## CR-007 — App Android per GPO Kanban
+
+Sviluppare un’app Android per consultare e aggiornare le board in mobilità, anche offline. L’utente apre il file `.md` dalla cartella scelta sul telefono e salva le modifiche direttamente nello stesso file. Android e Fedora condividono il [formato Markdown delle board](formato-markdown.md). La sincronizzazione della cartella tra dispositivi è gestita separatamente nel progetto GPO Sync.
+
+**Criteri di accettazione**
+
+- Aprire su Android, in modalità aereo, una board creata su Fedora. Creare un’attività, spostarla da **To Do** a **In Progress** e spuntare una voce della checklist. Chiudere e riaprire il file sul telefono e ritrovare le modifiche.
+- Riaprire su Fedora il file salvato da Android. Verificare colonna, ordine delle attività e spunte, oltre alla conservazione di descrizioni, colori ed eventuale archivio.
+- Con modifiche locali in corso, modificare esternamente il file aperto sul telefono. Verificare che l’app sospenda l’autosalvataggio e proponga **Salva con nome**, permettendo di conservare entrambe le versioni.

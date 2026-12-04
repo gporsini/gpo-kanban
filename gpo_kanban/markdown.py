@@ -188,11 +188,42 @@ class Card:
 
 
 @dataclass(frozen=True)
+class Archive:
+    header: tuple[str, ...] = ()
+    cards: tuple[Card, ...] = ()
+    error: str = ""
+
+    @classmethod
+    def parse(cls, raw, start):
+        header_end = 1
+        while header_end < len(raw) and not raw[header_end].strip():
+            header_end += 1
+        card_start = header_end
+        cards = []
+        fence = ""
+        try:
+            for index in range(header_end, len(raw)):
+                line = line_text(raw[index])
+                if not fence and CARD.fullmatch(line):
+                    if index > card_start:
+                        cards.append(Card.parse(raw[card_start:index], start + card_start))
+                    card_start = index
+                else:
+                    fence = fence_state(line, fence)
+            if card_start < len(raw):
+                cards.append(Card.parse(raw[card_start:], start + card_start))
+        except MarkdownError as error:
+            # Version 0.1 preserved arbitrary archive text. Keep it intact.
+            return cls(tuple(raw), error=str(error))
+        return cls(tuple(raw[:header_end]), tuple(cards))
+
+
+@dataclass(frozen=True)
 class Board:
     prefix: tuple[str, ...]
     headers: tuple[tuple[str, ...], ...]
     columns: tuple[tuple[Card, ...], ...]
-    archive: tuple[str, ...]
+    archive: Archive
     ending: str
 
     @property
@@ -218,7 +249,7 @@ class Board:
         separator = []
         headers = []
         columns = []
-        archive = []
+        archive = Archive()
         card_start = None
         fence = ""
 
@@ -232,7 +263,7 @@ class Board:
                 finish_card(index)
                 card_start = None
                 if column[1] == "Archive" and len(columns) == len(COLUMNS):
-                    archive = raw[index:]
+                    archive = Archive.parse(raw[index:], index + 1)
                     break
                 if len(columns) == len(COLUMNS) or column[1] != COLUMNS[len(columns)]:
                     fail(index + 1, "colonna sconosciuta, ripetuta o fuori ordine.")
@@ -258,15 +289,16 @@ class Board:
             fail(len(raw) + 1, "mancano una o più colonne obbligatorie.")
         headers[0][:0] = separator
         ending = "\r\n" if re.search(r"\r?\n", source).group() == "\r\n" else "\n"
-        return cls(tuple(prefix), tuple(map(tuple, headers)), tuple(map(tuple, columns)), tuple(archive), ending)
+        return cls(tuple(prefix), tuple(map(tuple, headers)), tuple(map(tuple, columns)), archive, ending)
 
     def render(self):
         blocks = [self.prefix]
         for header, column in zip(self.headers, self.columns):
             blocks.append(header)
             blocks.extend(card.raw for card in column)
-        if self.archive:
-            blocks.append(self.archive)
+        if self.archive.header:
+            blocks.append(self.archive.header)
+            blocks.extend(card.raw for card in self.archive.cards)
         # A block from EOF may need a terminator at its new position.
         result = []
         for index, block in enumerate(blocks):
@@ -274,6 +306,23 @@ class Board:
             if index < len(blocks) - 1 and not result[-1].endswith("\n"):
                 result[-1] += self.ending
         return "".join(result)
+
+    def archive_done(self, index=None):
+        done = self.columns[-1]
+        if (error := self.archive.error):
+            raise MarkdownError(error)
+        if not done:
+            return self
+        archived = done if index is None else (done[index],)
+        remaining = () if index is None else done[:index] + done[index + 1:]
+        header = self.archive.header or ("## Archive" + self.ending, self.ending)
+        return replace(self, columns=(*self.columns[:-1], remaining),
+                       archive=Archive(header, self.archive.cards + archived))
+
+    def restore_archived(self, index):
+        cards = self.archive.cards
+        return replace(self, columns=(*self.columns[:-1], (*self.columns[-1], cards[index])),
+                       archive=replace(self.archive, cards=cards[:index] + cards[index + 1:]))
 
     def set_card(self, column, index, card):
         columns = [list(cards) for cards in self.columns]

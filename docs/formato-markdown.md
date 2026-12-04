@@ -1,6 +1,6 @@
 # Formato Markdown delle board — GPO Kanban
 
-**Stato** Approvato per la release 0.1.0 il 26 novembre 2026.
+**Stato** Formato della 0.1.0, esteso nella 0.2.0 per gestire l'archivio.
 
 Una board occupa un file `.md` in UTF-8. Il titolo nel file è indipendente dal nome del file. Questo è un esempio completo:
 
@@ -43,7 +43,9 @@ Lo stato dell'attività deriva dalla colonna. Le spunte descrivono soltanto le s
 
 ## Archivio
 
-`## Archive` è riservato dopo `## Done`. La 0.1.0 omette la sezione quando crea una board. Se la trova in un file aperto, conserva l'intera sezione invariata quando salva le colonne. La gestione delle schede archiviate è prevista dalla release che introdurrà l'archivio.
+`## Archive` è una sezione facoltativa dopo `## Done`. Usa gli stessi blocchi `### Titolo` delle colonne. La prima archiviazione crea la sezione se manca. La 0.2.0 sposta i blocchi in fondo all'archivio e li ripristina in fondo a `## Done`. La sezione può restare vuota dopo un ripristino.
+
+La 0.1.0 conservava qualsiasi contenuto dopo `## Archive`. Se la 0.2.0 trova un archivio che non segue la sintassi delle attività, lo conserva integralmente, mostra il testo e la diagnosi nella finestra **Archivio** e sospende le modifiche alla sezione. Le tre colonne restano modificabili.
 
 ## Riscrittura e file non conformi
 
@@ -56,5 +58,5 @@ Lo stato dell'attività deriva dalla colonna. Le spunte descrivono soltanto le s
 
 - Riaprire l'esempio e ritrovare titolo, colonne, schede, colore e spunte. Verificare anche attività con lo stesso titolo e descrizioni con blocchi di codice.
 - Spostare soltanto la prima attività in `In Progress`. Il diff Git mostra lo spostamento del blocco e conserva il testo delle altre attività.
-- Aprire una board con `## Archive`, modificare una scheda attiva e confrontare il testo dell'archivio prima e dopo il salvataggio.
+- Aprire una board con `## Archive`, modificare una scheda attiva e confrontare il testo dell'archivio prima e dopo il salvataggio. Archiviare e ripristinare un blocco con colore, descrizione e checklist.
 - Provare un file con una colonna duplicata e uno con un colore malformato. Verificare la segnalazione e l'assenza di scrittura sul file originale.

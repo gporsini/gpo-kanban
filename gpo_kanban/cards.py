@@ -251,11 +251,11 @@ class Column(QWidget):
         self.input.returnPressed.connect(self.create)
         self.input.dismiss.connect(self.end)
         layout = QVBoxLayout(self)
-        heading = QLabel(COLUMNS[index])
-        font = heading.font()
+        self.heading = QLabel()
+        font = self.heading.font()
         font.setBold(True)
-        heading.setFont(font)
-        layout.addWidget(heading)
+        self.heading.setFont(font)
+        layout.addWidget(self.heading)
         layout.addWidget(self.cards, 1)
         layout.addWidget(self.add)
         layout.addWidget(self.input)
@@ -288,6 +288,7 @@ class Column(QWidget):
         self.input.setFocus()
 
     def populate(self, cards):
+        self.heading.setText(f"{COLUMNS[self.index]} ({len(cards)})")
         scroll = self.cards.verticalScrollBar().value()
         self.cards.clear()
         for index, card in enumerate(cards):
@@ -335,6 +336,8 @@ class Column(QWidget):
         menu.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         actions = QMenu(menu)
         actions.addAction("Modifica…", lambda: self.board.edit_card(*loc))
+        if self.index == len(COLUMNS) - 1:
+            actions.addAction("Archivia attività", lambda: self.board.archive_done(index))
         actions.addAction("Elimina…", lambda: self.board.delete_card(*loc))
         menu.setMenu(actions)
         row.addWidget(toggle)

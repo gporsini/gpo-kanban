@@ -1,6 +1,6 @@
 # Stato progetto — GPO Kanban
 
-Aggiornato il 3 dicembre 2026.
+Aggiornato il 4 dicembre 2026.
 
 ## Situazione
 
@@ -11,7 +11,7 @@ Aggiornato il 3 dicembre 2026.
 
 ## Piano e autorizzazioni
 
-- [Piano 0.2.0](releases/0.2.0/piano.md) approvato il 3 dicembre in [DEC-013](registro-decisioni.md#dec-013--approvazione-del-piano-020). Avvio in attesa di autorizzazione.
+- [Piano 0.2.0](releases/0.2.0/piano.md) approvato il 3 dicembre in [DEC-013](registro-decisioni.md#dec-013--approvazione-del-piano-020) ed esteso il 4 dicembre alla CR-006 in [DEC-014](registro-decisioni.md#dec-014--inclusione-della-cr-006-nella-020). Avvio autorizzato il 4 dicembre in [DEC-015](registro-decisioni.md#dec-015--avvio-della-020).
 - [Piano 0.1.0](releases/0.1.0/piano.md) approvato il 26 novembre e avviato il 3 dicembre su richiesta del Product Owner. Riferimenti in [DEC-009 e DEC-010](registro-decisioni.md#dec-009--approvazione-del-piano-010).
 - Il mandato del 26 novembre riguardava l'inizializzazione documentale del remoto. Lo sviluppo e il collaudo di dicembre si sono svolti nel clone di lavoro.
 - Accettazione funzionale confermata dal Product Owner il 3 dicembre in [DEC-011](registro-decisioni.md#dec-011--accettazione-funzionale-della-010). Pubblicazione autorizzata in [DEC-012](registro-decisioni.md#dec-012--pubblicazione-della-010). L'installazione richiede autorizzazione separata.
@@ -21,8 +21,8 @@ Aggiornato il 3 dicembre 2026.
 | Versione | Contenuto |
 |---|---|
 | 0.1.0 | Modello dati e formato Markdown, tre colonne e schede multiple, creazione, modifica ed eliminazione delle attività, inserimento rapido in colonna (CR-001), colori e checklist, trascinamento con indicatore, compressione ed espansione, autosalvataggio sicuro, Annulla/Ripristina e guida operativa. |
-| 0.2.0 | Archivio, ricerca nella board attiva, conteggi per colonna (CR-003) e menu Info (CR-005). |
-| 1.0.0 | Requisiti residui, rifinitura dell'interfaccia, correzioni emerse dall'uso, collaudo complessivo, installazione e integrazione con Fedora GNOME. |
+| 0.2.0 | Archivio, ricerca nella board attiva, conteggi per colonna (CR-003), menu Info (CR-005) e installazione standard per utente su Fedora GNOME (CR-006). |
+| 1.0.0 | Requisiti residui, rifinitura dell'interfaccia, correzioni emerse dall'uso e collaudo complessivo. |
 
 Duplicazione, ulteriori comandi contestuali, file recenti, ripristino della sessione, CR-002 e CR-004 restano da assegnare. I contenuti della 1.0.0 restano una proposta.
 
@@ -30,3 +30,7 @@ Duplicazione, ulteriori comandi contestuali, file recenti, ripristino della sess
 
 - 20 test automatici passati sulla candidata con la correzione del colore. Avvio offline verificato sulla stessa candidata. Le verifiche Fedora di lettura, scrittura e diff Markdown sono documentate nelle prove precedenti. Evidenze nel [rapporto di collaudo](releases/0.1.0/collaudo.md).
 - La terza revisione indipendente ha confermato la correzione del difetto residuo con U+2029 su `acb9e61`, anche dopo Annulla, Ripristina e riapertura della board. L3 concluso con esito positivo su GNOME/Wayland dopo la correzione del riempimento dei riquadri. Il Product Owner ha accettato in L4 la candidata `5c6caedf74776a77610d21b066c73fae3f4c7dc8`. La release è disponibile su GitHub e l'archivio sorgente è stato scaricato e verificato.
+
+- 0.2.0 implementata su `release/0.2`, dalla base locale `dcc6e3f0ad0937302a9a1f7e035f27557a2be5e4`. Il `main` remoto verificato il 4 dicembre è `d58f9d04b8b033753b3b5b1ff4ba1a939bf62cb2` e include la CR-007 Android, fuori dal piano 0.2.0.
+- Su Fedora 45 sono passati 23 test sia offscreen sia su Wayland. Prima installazione e aggiornamento dalla 0.1.0 verificati in profili temporanei. Evidenze e identificazione della candidata nel [rapporto di collaudo](releases/0.2.0/collaudo.md).
+- Prossimo passo: revisione indipendente e completamento del collaudo grafico nel menu GNOME, poi esito L4 del Product Owner. Pubblicazione e installazione nel profilo personale richiedono le rispettive autorizzazioni.

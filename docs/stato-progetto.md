@@ -9,6 +9,7 @@ Aggiornato il 4 dicembre 2026.
 - Base di sviluppo: `3da7d96b6b8d93ce878ed0f0384e97d6e11a74ce`. Il ramo locale `release/0.1` è stato integrato in `main` con fast-forward. La pubblicazione è stata verificata sul remoto.
 - Applicazione desktop avviabile dal clone Fedora con la procedura del [README](../README.md).
 - Installazione personale su Fedora confermata dal Product Owner il `2026-12-03`. Verificati versione 0.1.0, corrispondenza del codice installato al tag `v0.1.0` e validità del file del lanciatore. Il Product Owner ha confermato il funzionamento del lanciatore GNOME con l'icona gialla e la K.
+- Il 4 dicembre 2026 il Product Owner ha autorizzato l’allineamento e l’installazione della 0.2.0. Il clone era già allineato al `main` remoto (`b68074341598396982920364c741f84c8b87a2e8`). Aggiornato il profilo Fedora personale dal tag `v0.2.0` (`755b8f325fc455259498dfd5e3b909d35a6eb516`). Verificati i file installati, la versione 0.2.0, l’unica voce GNOME e l’avvio su Wayland tramite il lanciatore. Conservati la copia della 0.1.0 e il suo lanciatore di riserva.
 
 ## Piano e autorizzazioni
 

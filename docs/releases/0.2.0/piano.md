@@ -29,7 +29,7 @@ Duplicazione, ulteriori comandi contestuali, file recenti, ripristino della sess
 3. Aggiungere il menu **Info** e aggiornare la guida.
 4. Verificare l’installazione della 0.1.0, predisporre e documentare la procedura di installazione e aggiornamento, quindi completare revisione e collaudo.
 
-Ramo previsto `release/0.2`. Registrare lo SHA di base all’avvio autorizzato e quello della candidata alla consegna.
+Candidata accettata in L4 sul ramo `release/0.2`: `d34734b1f28379a8b145171dcdf820c0a823041e`. Pubblicazione in attesa di autorizzazione. [Rapporto di collaudo](collaudo.md#accettazione-funzionale-l4)
 
 ## Collaudo
 

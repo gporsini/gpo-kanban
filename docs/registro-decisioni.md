@@ -17,6 +17,7 @@
 | DEC-013 | 2026-12-03 | Approvazione del piano 0.2.0 | Approvata | «Approvo il piano, ma non avviarlo» |
 | DEC-014 | 2026-12-04 | Inclusione della CR-006 nella 0.2.0 | Approvata | «Includi la CR-006 nel piano.» |
 | DEC-015 | 2026-12-04 | Avvio della 0.2.0 | Autorizzata | «Esegui il piano» |
+| DEC-016 | 2026-12-04 | Accettazione funzionale della 0.2.0 | Approvata | «Accetto la candidata, consolida» |
 
 ## DEC-001 — Adozione di GPO Development
 - Contesto: repository remoto con il solo README iniziale.
@@ -87,3 +88,7 @@ Il Product Owner ha incluso nel [piano 0.2.0](releases/0.2.0/piano.md) l’insta
 ## DEC-015 — Avvio della 0.2.0
 
 Il Product Owner ha richiesto l’esecuzione del piano approvato. Lo sviluppo è partito sul ramo locale `release/0.2` dalla base `dcc6e3f0ad0937302a9a1f7e035f27557a2be5e4`, con il perimetro di DEC-013 e DEC-014.
+
+## DEC-016 — Accettazione funzionale della 0.2.0
+
+Il Product Owner ha accettato in L4 la candidata `d34734b1f28379a8b145171dcdf820c0a823041e` del ramo `release/0.2`. La pubblicazione richiede un’autorizzazione separata. [Rapporto di collaudo](releases/0.2.0/collaudo.md#accettazione-funzionale-l4)

@@ -2,16 +2,16 @@
 
 Aggiornato: 4 dicembre 2026.
 
-Le CR da CR-001 a CR-004 derivano dallo scouting di applicazioni Kanban per Linux. L'approvazione è registrata in [DEC-006](registro-decisioni.md#dec-006--esiti-dello-scouting-linux). Il perimetro iniziale del prodotto è descritto nei [requisiti](requisiti.md).
+Le CR da CR-001 a CR-004 derivano dallo scouting di applicazioni Kanban per Linux. L'approvazione è registrata in [DEC-006](registro-decisioni.md#dec-006--esiti-dello-scouting-linux). Il perimetro iniziale del prodotto è descritto nei [requisiti](requisiti.md). Le CR-003, CR-005 e CR-006 sono accettate in L4 sulla candidata `d34734b1f28379a8b145171dcdf820c0a823041e`. [Rapporto di collaudo](releases/0.2.0/collaudo.md#accettazione-funzionale-l4)
 
 | CR | Titolo | Priorità | Stato | Release | Dipendenze |
 |---|---|---|---|---|---|
 | CR-001 | Inserimento rapido nella colonna | Prima release | RILASCIATA | 0.1.0 | Creazione di un'attività, REQ-007 |
 | CR-002 | Apertura e spostamento da tastiera | Dopo il nucleo operativo | APERTA | Da assegnare | Spostamento tra colonne, REQ-004 |
-| CR-003 | Conteggio delle attività per colonna | Piano approvato | PIANIFICATA | [0.2.0](releases/0.2.0/piano.md) | Colonne fisse, REQ-002 |
+| CR-003 | Conteggio delle attività per colonna | Piano approvato | ACCETTATA | [0.2.0](releases/0.2.0/piano.md) | Colonne fisse, REQ-002 |
 | CR-004 | Incolla elenco come attività | Dopo aver provato l'inserimento rapido | APERTA | Da assegnare | CR-001 e Annulla, REQ-010 |
-| CR-005 | Menu Info | Piano approvato | PIANIFICATA | [0.2.0](releases/0.2.0/piano.md) | Versione applicativa |
-| CR-006 | Uniformare l’installazione utente su Fedora | Da assegnare | APERTA | Da assegnare | Nessuna |
+| CR-005 | Menu Info | Piano approvato | ACCETTATA | [0.2.0](releases/0.2.0/piano.md) | Versione applicativa |
+| CR-006 | Uniformare l’installazione utente su Fedora | Piano approvato | ACCETTATA | [0.2.0](releases/0.2.0/piano.md) | Nessuna |
 | CR-007 | App Android per GPO Kanban | Da assegnare | APERTA | Da assegnare | [Formato Markdown delle board](formato-markdown.md) |
 
 ## CR-001 — Inserimento rapido nella colonna
@@ -52,7 +52,7 @@ Verifica prevista. Aprire **Info → Informazioni su GPO Kanban…** e controlla
 
 ## CR-006 — Uniformare l’installazione utente su Fedora
 
-**Stato** — Aperta, da pianificare.
+**Stato** — Accettata per la [0.2.0](releases/0.2.0/piano.md) con [DEC-014](registro-decisioni.md#dec-014--inclusione-della-cr-006-nella-020).
 
 Documentare e rendere ripetibile l’installazione per utente in `${XDG_DATA_HOME:-$HOME/.local/share}/gpo-software/gpo-kanban/`, con lanciatore GNOME in `${XDG_DATA_HOME:-$HOME/.local/share}/applications/`. Prima di migrare installazioni esistenti, verificare come sono state effettuate. Conservare le board, le preferenze e le copie precedenti.
 

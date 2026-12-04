@@ -29,7 +29,16 @@ class MarkdownTests(unittest.TestCase):
         self.assertEqual(first.checklist, ((True, "Fatto"), (False, "Da fare")))
         moved = Board.parse(board.move(0, 0, 1, 0).render())
         self.assertEqual(moved.columns, ((second,), (first,), ()))
-        self.assertEqual("".join(moved.archive), ARCHIVE)
+        self.assertEqual(moved.render().split("## Archive")[1], ARCHIVE.split("## Archive")[1])
+        self.assertEqual(moved.archive.cards[0].title, "Storico")
+
+    def test_legacy_unstructured_archive_is_preserved(self):
+        source = SAMPLE.replace("### Storico", "Storico della board")
+        board = Board.parse(source)
+        self.assertTrue(board.archive.error)
+        self.assertEqual(board.rename("Nuovo").render(), source.replace(r"Prove \#2", "Nuovo"))
+        with self.assertRaises(MarkdownError):
+            board.archive_done()
 
     def test_reorder_and_move_from_eof(self):
         board = Board.parse("# Board\n## To Do\n## In Progress\n### A\n### B\n## Done\n### C")
@@ -107,6 +116,38 @@ class DocumentTests(unittest.TestCase):
             self.assertEqual(Document(self.path).board, change)
         self.assertEqual(other.board, Board.new())
         self.assertFalse(other.past)
+
+    def test_archive_round_trip_history_and_external_change(self):
+        original = Board.parse(SAMPLE).move(0, 0, 2, 0).move(0, 0, 2, 1)
+        self.path.write_bytes(original.render().encode())
+        doc = Document(self.path)
+        before = doc.data
+        first, second = doc.board.columns[-1]
+        for operation, done, archive in (
+            (lambda board: board.archive_done(0), (second,), ("Storico", first.title)),
+            (lambda board: board.archive_done(), (), ("Storico", first.title, second.title)),
+            (lambda board: board.restore_archived(1), (first,), ("Storico", second.title)),
+        ):
+            doc.apply(operation(doc.board))
+            doc.save()
+            after = doc.data
+            reopened = Document(self.path).board
+            self.assertEqual(reopened.columns[-1], done)
+            self.assertEqual(tuple(card.title for card in reopened.archive.cards), archive)
+            doc.undo()
+            doc.save()
+            self.assertEqual(self.path.read_bytes(), before)
+            doc.redo()
+            doc.save()
+            self.assertEqual(self.path.read_bytes(), after)
+            before = after
+        self.assertEqual(doc.board.columns[-1][0].raw, first.raw)
+        external = before + b"\n"
+        self.path.write_bytes(external)
+        doc.apply(doc.board.archive_done())
+        with self.assertRaises(ExternalChange):
+            doc.save()
+        self.assertEqual(self.path.read_bytes(), external)
 
     def test_atomic_failure_retains_original_and_can_retry(self):
         original = self.path.read_bytes()

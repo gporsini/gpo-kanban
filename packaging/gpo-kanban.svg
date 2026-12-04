@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>GPO Kanban</title>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#FFD43B" stroke="#E8AE19" stroke-width="2"/>
+  <path fill="#292213" d="M37 33h14v26l24-26h19L67 62l28 33H76L51 66v29H37z"/>
+</svg>

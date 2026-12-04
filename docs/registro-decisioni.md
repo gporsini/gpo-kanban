@@ -15,6 +15,10 @@
 | DEC-011 | 2026-12-03 | Accettazione funzionale della 0.1.0 | Approvata | «Accetto la 0.1.0 allo SHA 5c6caed» |
 | DEC-012 | 2026-12-03 | Pubblicazione della 0.1.0 | Autorizzata | «Autorizzo la pubblicazione» |
 | DEC-013 | 2026-12-03 | Approvazione del piano 0.2.0 | Approvata | «Approvo il piano, ma non avviarlo» |
+| DEC-014 | 2026-12-04 | Inclusione della CR-006 nella 0.2.0 | Approvata | «Includi la CR-006 nel piano.» |
+| DEC-015 | 2026-12-04 | Avvio della 0.2.0 | Autorizzata | «Esegui il piano» |
+| DEC-016 | 2026-12-04 | Accettazione funzionale della 0.2.0 | Approvata | «Accetto la candidata, consolida» |
+| DEC-017 | 2026-12-04 | Pubblicazione della 0.2.0 | Autorizzata | «Autorizzo la pubblicazione» |
 
 ## DEC-001 — Adozione di GPO Development
 - Contesto: repository remoto con il solo README iniziale.
@@ -77,3 +81,19 @@ Il 3 dicembre sono stati verificati il [tag e la pagina Release](https://github.
 ## DEC-013 — Approvazione del piano 0.2.0
 
 Il Product Owner ha approvato il [piano 0.2.0](releases/0.2.0/piano.md) con archivio, ricerca nella board attiva, conteggio per colonna (CR-003) e menu Info (CR-005). L’avvio dello sviluppo attende un’autorizzazione esplicita.
+
+## DEC-014 — Inclusione della CR-006 nella 0.2.0
+
+Il Product Owner ha incluso nel [piano 0.2.0](releases/0.2.0/piano.md) l’installazione per utente su Fedora e il lanciatore GNOME previsti dalla [CR-006](backlog.md#cr-006--uniformare-linstallazione-utente-su-fedora). L’avvio dello sviluppo attende un’autorizzazione esplicita.
+
+## DEC-015 — Avvio della 0.2.0
+
+Il Product Owner ha richiesto l’esecuzione del piano approvato. Lo sviluppo è partito sul ramo locale `release/0.2` dalla base `dcc6e3f0ad0937302a9a1f7e035f27557a2be5e4`, con il perimetro di DEC-013 e DEC-014.
+
+## DEC-016 — Accettazione funzionale della 0.2.0
+
+Il Product Owner ha accettato in L4 la candidata `d34734b1f28379a8b145171dcdf820c0a823041e` del ramo `release/0.2`. La pubblicazione richiede un’autorizzazione separata. [Rapporto di collaudo](releases/0.2.0/collaudo.md#accettazione-funzionale-l4)
+
+## DEC-017 — Pubblicazione della 0.2.0
+
+Il Product Owner ha autorizzato la pubblicazione della candidata accettata in DEC-016, con integrazione su `main`, tag `v0.2.0` e GitHub Release.

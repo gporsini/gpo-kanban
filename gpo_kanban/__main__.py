@@ -7,9 +7,13 @@ from .window import Window
 
 
 def main():
+    if sys.argv[1:] == ["--version"]:
+        print(f"GPO Kanban {__version__}")
+        return 0
     app = QApplication(sys.argv[:1])
     app.setApplicationName("GPO Kanban")
     app.setApplicationVersion(__version__)
+    app.setDesktopFileName("io.github.gporsini.GpoKanban")
     window = Window()
     for path in sys.argv[1:]:
         window.open_path(path)

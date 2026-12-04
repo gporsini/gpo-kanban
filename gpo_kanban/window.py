@@ -5,13 +5,14 @@ from pathlib import Path
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import (
-    QDialog, QFileDialog, QHBoxLayout, QInputDialog, QLabel, QMainWindow, QMessageBox,
-    QPushButton, QTabWidget, QTextBrowser, QVBoxLayout, QWidget,
+    QDialog, QFileDialog, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QListWidget,
+    QMainWindow, QMessageBox, QPushButton, QTabWidget, QTextBrowser, QVBoxLayout, QWidget,
 )
 
 from .cards import Column, Editor
 from .document import Document, ExternalChange, read
-from .markdown import MarkdownError
+from . import __version__
+from .markdown import COLUMNS, MarkdownError
 
 
 GUIDE = """
@@ -33,7 +34,56 @@ conferma se ci sono modifiche da scartare.</li>
 </ol>
 <p><b>Annulla</b> e <b>Ripristina</b> agiscono sulla board attiva. Le frecce sui
 riquadri e i comandi del menu <b>Visualizza</b> mostrano o nascondono i dettagli.</p>
+<p>Premi <b>Ctrl+F</b> per cercare in titoli, descrizioni e checklist della board
+attiva. In <b>Done</b>, il menu della scheda permette di archiviare l’attività.
+Il menu <b>Archivio</b> permette di archiviare tutte le attività in Done o
+consultare e ripristinare quelle archiviate.</p>
 """
+
+
+class CardBrowser(QDialog):
+    def __init__(self, parent, title):
+        super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.setWindowTitle(title)
+        self.resize(600, 450)
+        self.layout = QVBoxLayout(self)
+        self.status = QLabel()
+        self.status.setTextFormat(Qt.TextFormat.PlainText)
+        self.status.setWordWrap(True)
+        self.results = QListWidget()
+        self.details = QTextBrowser()
+        self.results.currentRowChanged.connect(self.show_card)
+        self.buttons = QHBoxLayout()
+        close = QPushButton("Chiudi")
+        close.setAutoDefault(False)
+        close.clicked.connect(self.accept)
+        self.buttons.addStretch()
+        self.buttons.addWidget(close)
+        self.layout.addWidget(self.status)
+        self.layout.addWidget(self.results)
+        self.layout.addWidget(self.details)
+        self.layout.addLayout(self.buttons)
+        self.entries = []
+
+    def populate(self, entries, message, row=0):
+        self.results.clear()
+        self.entries = list(entries)
+        self.results.addItems([label for label, _ in self.entries])
+        self.status.setText(message)
+        if self.entries:
+            self.results.setCurrentRow(min(row, len(self.entries) - 1))
+
+    def show_card(self, row):
+        if row < 0:
+            self.details.clear()
+            return
+        card = self.entries[row][1]
+        parts = [card.title, card.description]
+        if card.color:
+            parts.append(f"Colore: {card.color}")
+        parts.extend(f"{'☑' if checked else '☐'} {label}" for checked, label in card.checklist)
+        self.details.setPlainText("\n".join(part for part in parts if part))
 
 
 class BoardView(QWidget):
@@ -140,6 +190,61 @@ class BoardView(QWidget):
         card = board.columns[column][index].toggle(item, state)
         self.apply(board.set_card(column, index, card))
 
+    def archive_done(self, index=None):
+        try:
+            self.apply(self.document.board.archive_done(index))
+        except MarkdownError as error:
+            QMessageBox.warning(self, "Archivio non modificabile", str(error))
+
+    def browse_archive(self):
+        dialog = CardBrowser(self, "Archivio")
+        restore = QPushButton("Ripristina in Done")
+        restore.setAutoDefault(False)
+        dialog.buttons.insertWidget(0, restore)
+        dialog.results.currentRowChanged.connect(lambda row: restore.setEnabled(row >= 0))
+
+        def populate(row=0):
+            archive = self.document.board.archive
+            message = (f"Archivio non modificabile. {archive.error}" if archive.error else
+                       f"Attività archiviate: {len(archive.cards)}")
+            dialog.populate(((card.title, card) for card in archive.cards), message, row)
+            restore.setEnabled(dialog.results.currentRow() >= 0)
+            if archive.error:
+                dialog.details.setPlainText("".join(archive.header))
+
+        def restore_selected():
+            row = dialog.results.currentRow()
+            if row >= 0:
+                self.apply(self.document.board.restore_archived(row))
+                populate(row)
+
+        restore.clicked.connect(restore_selected)
+        populate()
+        dialog.exec()
+
+    def find_cards(self):
+        dialog = CardBrowser(self, "Cerca nella board")
+        search = QLineEdit()
+        search.setPlaceholderText("Titolo, descrizione o voce della checklist")
+        search.setAccessibleName("Cerca nella board")
+        dialog.layout.insertWidget(0, search)
+
+        def find(query):
+            query = query.strip().casefold()
+            matches = []
+            if query:
+                for column, cards in zip(COLUMNS, self.document.board.columns):
+                    for card in cards:
+                        fields = (card.title, card.description, *(label for _, label in card.checklist))
+                        if any(query in field.casefold() for field in fields):
+                            matches.append((f"{column} — {card.title}", card))
+            dialog.populate(matches, f"Risultati: {len(matches)}" if query else "Scrivi il testo da cercare.")
+
+        search.textChanged.connect(find)
+        find("")
+        search.setFocus()
+        dialog.exec()
+
     def toggle_collapsed(self, key):
         self.collapsed.symmetric_difference_update({key})
         self.refresh()
@@ -185,11 +290,17 @@ class Window(QMainWindow):
         edit = self.menuBar().addMenu("&Modifica")
         self.undo = self.action(edit, "Annulla", lambda: self.active.history(), QKeySequence.StandardKey.Undo)
         self.redo = self.action(edit, "Ripristina", lambda: self.active.history(True), QKeySequence.StandardKey.Redo)
+        self.search_action = self.action(edit, "Cerca nella board…", lambda: self.active.find_cards(), "Ctrl+F")
         view = self.menuBar().addMenu("&Visualizza")
         self.expand = self.action(view, "Espandi tutte", lambda: self.active.collapse_all(False))
         self.collapse = self.action(view, "Comprimi tutte", lambda: self.active.collapse_all(True))
+        archive = self.menuBar().addMenu("A&rchivio")
+        self.archive_all = self.action(archive, "Archivia tutte le attività in Done", lambda: self.active.archive_done())
+        self.open_archive = self.action(archive, "Apri archivio…", lambda: self.active.browse_archive())
         help_menu = self.menuBar().addMenu("&Aiuto")
         self.action(help_menu, "Guida", self.help, "F1")
+        info = self.menuBar().addMenu("&Info")
+        self.action(info, "Informazioni su GPO Kanban…", self.about)
         self.tabs.currentChanged.connect(self.update_actions)
         self.update_actions()
         self.monitor = QTimer(self)
@@ -212,8 +323,10 @@ class Window(QMainWindow):
 
     def update_actions(self):
         view = self.active
-        for action in (self.save_action, self.close_action, self.expand, self.collapse):
+        for action in (self.save_action, self.close_action, self.expand, self.collapse,
+                       self.search_action, self.open_archive):
             action.setEnabled(view is not None)
+        self.archive_all.setEnabled(view is not None and bool(view.document.board.columns[-1]))
         self.undo.setEnabled(view is not None and bool(view.document.past))
         self.redo.setEnabled(view is not None and bool(view.document.future))
 
@@ -359,3 +472,6 @@ class Window(QMainWindow):
         close.clicked.connect(dialog.accept)
         layout.addWidget(close)
         dialog.exec()
+
+    def about(self):
+        QMessageBox.about(self, "Informazioni su GPO Kanban", f"GPO Kanban\nVersione {__version__}")

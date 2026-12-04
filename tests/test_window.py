@@ -8,14 +8,14 @@ from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import QMimeData, QPoint, QPointF, Qt, QTimer
+from PySide6.QtCore import QCoreApplication, QEvent, QMimeData, QPoint, QPointF, Qt, QTimer
 from PySide6.QtGui import QColor, QDragMoveEvent, QDropEvent, QTextCursor
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QMessageBox, QProgressBar, QTextBrowser
+from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QLineEdit, QMessageBox, QProgressBar, QTextBrowser
 
 from gpo_kanban.cards import CARD_MIME, DragTitle, Editor, MarkdownField
 from gpo_kanban.document import Document
-from gpo_kanban.window import Window
+from gpo_kanban.window import CardBrowser, Window
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "preparazione-prove.md"
 
@@ -110,6 +110,25 @@ class WindowTests(unittest.TestCase):
         self.window.help()
         self.assertIn("Ricarica dal disco", self.guide_text)
 
+    def test_closed_search_and_archive_dialogs_are_destroyed(self):
+        self.window.open_path(self.path)
+        view = self.window.active
+        opened = []
+
+        def dismiss():
+            dialog = self.app.activeModalWidget()
+            opened.append(dialog.windowTitle())
+            dialog.reject()
+
+        for action in (self.window.search_action, self.window.open_archive):
+            for _ in range(10):
+                QTimer.singleShot(0, dismiss)
+                action.trigger()
+                QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+
+        self.assertEqual(opened, ["Cerca nella board"] * 10 + ["Archivio"] * 10)
+        self.assertEqual(view.findChildren(CardBrowser), [])
+
     def test_card_color_fills_the_card_interior(self):
         self.window.open_path(self.path)
         view = self.window.active
@@ -123,6 +142,50 @@ class WindowTests(unittest.TestCase):
                 margin = round(5 * image.devicePixelRatio())
                 for x in (margin, image.width() - margin - 1):
                     self.assertEqual(image.pixelColor(x, image.height() // 2), QColor("#4A90E2"))
+
+    def test_search_archive_counts_and_about(self):
+        other = self.path.with_name("altra.md")
+        other.write_text("# Altra\n## To Do\n### Ago altrove\n## In Progress\n## Done\n")
+        self.path.write_text(
+            "# Prove\n## To Do\n### Ago nel titolo\n## In Progress\n"
+            "### Seconda\nL’ago è qui.\n## Done\n### Terza\n"
+            "<!-- gpo-color: #4A90E2 -->\n- [x] Cercare l’ago\n### Quarta"
+        )
+        self.window.open_path(other)
+        self.window.open_path(self.path)
+        view = self.window.active
+        view.collapse_all(True)
+
+        found = []
+
+        def find(dialog):
+            dialog.findChild(QLineEdit).setText("AGO")
+            found.extend(dialog.results.item(i).text() for i in range(dialog.results.count()))
+
+        with patch.object(CardBrowser, "exec", find):
+            self.shortcut(Qt.Key.Key_F)
+        self.assertEqual(found, ["To Do — Ago nel titolo", "In Progress — Seconda", "Done — Terza"])
+
+        view.archive_done(0)
+        self.assertEqual(view.columns[-1].heading.text(), "Done (1)")
+        self.window.archive_all.trigger()
+        self.assertEqual(view.columns[-1].heading.text(), "Done (0)")
+
+        def restore(dialog):
+            details = dialog.details.toPlainText()
+            self.assertIn("#4A90E2", details)
+            self.assertIn("☑ Cercare l’ago", details)
+            dialog.buttons.itemAt(0).widget().click()
+
+        with patch.object(CardBrowser, "exec", restore):
+            self.window.open_archive.trigger()
+        self.assertEqual(view.columns[-1].heading.text(), "Done (1)")
+        self.assertEqual(Document(self.path).board.columns[-1][0].title, "Terza")
+        with patch.object(QMessageBox, "about") as about:
+            menus = self.window.menuBar().actions()
+            self.assertEqual([menu.text() for menu in menus[-2:]], ["&Aiuto", "&Info"])
+            menus[-1].menu().actions()[0].trigger()
+            self.assertIn("GPO Kanban\nVersione 0.2.0", about.call_args.args[2])
 
     def test_drop_indicator_and_conflict_recovery(self):
         self.window.open_path(self.path)

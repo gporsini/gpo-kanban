@@ -16,6 +16,16 @@ Il dialogo mostra il separatore Unicode U+2029 come `\u2029` all'interno di una 
 
 Trascina il titolo per cambiare l'ordine o la colonna. Rilascia quando la linea blu indica il punto di inserimento. Usa la freccia per comprimere il riquadro di una singola attività e il menu **Visualizza** per comprimere o espandere tutti i riquadri. **Annulla** e **Ripristina** agiscono sulla board attiva.
 
+L'intestazione di ogni colonna mostra quante attività contiene, anche quando i riquadri sono compressi.
+
+## Cercare e archiviare
+
+Premi `Ctrl+F` per cercare nei titoli, nelle descrizioni e nelle checklist delle tre colonne della scheda attiva. I risultati indicano la colonna e mostrano i dettagli dell'attività selezionata. Puoi trovare anche le attività compresse.
+
+In **Done**, apri il menu con i tre puntini e scegli **Archivia attività**. Dal menu **Archivio** puoi anche archiviare tutte le attività in **Done** insieme. Per consultarne una, scegli **Archivio → Apri archivio…**. Selezionala e premi **Ripristina in Done** per riportarla in fondo alla colonna. La cronologia della board registra ciascuna archiviazione e ciascun ripristino.
+
+In **Info → Informazioni su GPO Kanban…** trovi la versione in esecuzione. La guida si apre da **Aiuto → Guida**.
+
 ## Recuperare una board
 
 Quando il file associato viene modificato o eliminato all'esterno, compare un avviso e l'autosalvataggio si sospende. Scegli **Salva con nome** e indica un altro percorso per conservare la board corrente e riprendere l'autosalvataggio. Se vuoi usare la copia su disco, premi **Ricarica dal disco** e conferma l'eventuale scarto delle modifiche locali.

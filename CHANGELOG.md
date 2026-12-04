@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 — 2026-12-04
+- Archivio nello stesso Markdown, con archiviazione da Done, ripristino e cronologia.
+- Ricerca nella board attiva, conteggi per colonna e menu Info.
+- Installazione per utente e lanciatore GNOME su Fedora.
+
 ## 0.1.0 — 2026-12-03
 - Board Markdown in schede, inserimento rapido, modifica delle attività, colori e checklist, trascinamento e compressione.
 - Salvataggio automatico atomico, recupero dopo modifiche esterne, Annulla/Ripristina e guida in-app.

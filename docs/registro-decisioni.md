@@ -19,6 +19,7 @@
 | DEC-015 | 2026-12-04 | Avvio della 0.2.0 | Autorizzata | «Esegui il piano» |
 | DEC-016 | 2026-12-04 | Accettazione funzionale della 0.2.0 | Approvata | «Accetto la candidata, consolida» |
 | DEC-017 | 2026-12-04 | Pubblicazione della 0.2.0 | Autorizzata | «Autorizzo la pubblicazione» |
+| DEC-018 | 2026-12-04 | Approvazione del piano 0.3.0 | Approvata | «Approvo il piano» |
 
 ## DEC-001 — Adozione di GPO Development
 - Contesto: repository remoto con il solo README iniziale.
@@ -99,3 +100,7 @@ Il Product Owner ha accettato in L4 la candidata `d34734b1f28379a8b145171dcdf820
 Il Product Owner ha autorizzato la pubblicazione della candidata accettata in DEC-016, con integrazione su `main`, tag `v0.2.0` e GitHub Release.
 
 Il 4 dicembre 2026 sono stati verificati il [tag e la pagina GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/v0.2.0). Il tag `v0.2.0` punta a `755b8f325fc455259498dfd5e3b909d35a6eb516` e contiene il codice della candidata accettata in L4. L’archivio sorgente scaricato da GitHub corrisponde al tag.
+
+## DEC-018 — Approvazione del piano 0.3.0
+
+Il Product Owner ha approvato il perimetro del [piano 0.3.0](releases/0.3.0/piano.md) con le scadenze per attività (CR-008) e l’apertura e lo spostamento da tastiera (CR-002). L’avvio dello sviluppo attende un’autorizzazione esplicita.

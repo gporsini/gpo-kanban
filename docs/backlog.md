@@ -7,12 +7,13 @@ Le CR da CR-001 a CR-004 derivano dallo scouting di applicazioni Kanban per Linu
 | CR | Titolo | Priorità | Stato | Release | Dipendenze |
 |---|---|---|---|---|---|
 | CR-001 | Inserimento rapido nella colonna | Prima release | RILASCIATA | 0.1.0 | Creazione di un'attività, REQ-007 |
-| CR-002 | Apertura e spostamento da tastiera | Dopo il nucleo operativo | APERTA | Da assegnare | Spostamento tra colonne, REQ-004 |
+| CR-002 | Apertura e spostamento da tastiera | Piano approvato | PIANIFICATA | [0.3.0](releases/0.3.0/piano.md) | Spostamento tra colonne, REQ-004 |
 | CR-003 | Conteggio delle attività per colonna | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Colonne fisse, REQ-002 |
 | CR-004 | Incolla elenco come attività | Dopo aver provato l'inserimento rapido | APERTA | Da assegnare | CR-001 e Annulla, REQ-010 |
 | CR-005 | Menu Info | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Versione applicativa |
 | CR-006 | Uniformare l’installazione utente su Fedora | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Nessuna |
 | CR-007 | App Android per GPO Kanban | Da assegnare | APERTA | Da assegnare | [Formato Markdown delle board](formato-markdown.md) |
+| CR-008 | Data di scadenza per attività | Piano approvato | PIANIFICATA | [0.3.0](releases/0.3.0/piano.md) | Modifica attività (REQ-007), compressione (REQ-008), archivio (REQ-011) e [formato Markdown delle board](formato-markdown.md) |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -67,3 +68,17 @@ Sviluppare un’app Android per consultare e aggiornare le board in mobilità, a
 - Aprire su Android, in modalità aereo, una board creata su Fedora. Creare un’attività, spostarla da **To Do** a **In Progress** e spuntare una voce della checklist. Chiudere e riaprire il file sul telefono e ritrovare le modifiche.
 - Riaprire su Fedora il file salvato da Android. Verificare colonna, ordine delle attività e spunte, oltre alla conservazione di descrizioni, colori ed eventuale archivio.
 - Con modifiche locali in corso, modificare esternamente il file aperto sul telefono. Verificare che l’app sospenda l’autosalvataggio e proponga **Salva con nome**, permettendo di conservare entrambe le versioni.
+
+## CR-008 — Data di scadenza per attività
+
+Aggiungere in **Modifica attività**, subito dopo **Titolo**, un campo facoltativo **Scadenza** con calendario e un comando per cancellare la data. Mostrare la scadenza su una riga subito sotto il titolo e prima della descrizione, anche quando il riquadro è compresso. Le attività senza scadenza mantengono l’aspetto attuale.
+
+In **To Do** e **In Progress**, mostrare **Scade il 12 dicembre** per una scadenza odierna o futura e **Scaduta il 12 dicembre** per una data già trascorsa. In **Done** e nella finestra **Archivio**, mostrare la data senza indicazione di ritardo. Il testo rende lo stato leggibile con i colori personalizzati delle schede.
+
+Salvare la data nel file della board in formato `AAAA-MM-GG`, con il commento `<!-- gpo-due: 2026-12-12 -->` nel blocco dei metadati subito sotto il titolo, accanto all’eventuale colore. Le board esistenti si aprono con le scadenze vuote per le attività prive del metadato.
+
+**Criteri di accettazione**
+
+- Aprire una board esistente. Impostare, modificare e cancellare una scadenza. Dopo il salvataggio e la riapertura, verificare sia la persistenza della data sia l’assenza del metadato quando la scadenza è stata rimossa.
+- Verificare scadenze passate, odierne e future in **To Do** e **In Progress**, con riquadri espansi e compressi e almeno un colore personalizzato. Una scheda senza scadenza non aggiunge una riga vuota.
+- Spostare una scheda scaduta in **Done**, archiviarla e ripristinarla. Verificare che la data si conservi in tutti i passaggi e che in **Done** e in **Archivio** compaia senza indicazione di ritardo.

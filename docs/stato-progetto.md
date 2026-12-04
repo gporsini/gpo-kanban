@@ -13,6 +13,7 @@ Aggiornato il 4 dicembre 2026.
 
 ## Piano e autorizzazioni
 
+- [Piano 0.3.0](releases/0.3.0/piano.md) approvato il 4 dicembre in [DEC-018](registro-decisioni.md#dec-018--approvazione-del-piano-030). Avvio in attesa di autorizzazione.
 - [Piano 0.2.0](releases/0.2.0/piano.md) approvato il 3 dicembre in [DEC-013](registro-decisioni.md#dec-013--approvazione-del-piano-020) ed esteso il 4 dicembre alla CR-006 in [DEC-014](registro-decisioni.md#dec-014--inclusione-della-cr-006-nella-020). Avvio autorizzato il 4 dicembre in [DEC-015](registro-decisioni.md#dec-015--avvio-della-020).
 - [Piano 0.1.0](releases/0.1.0/piano.md) approvato il 26 novembre e avviato il 3 dicembre su richiesta del Product Owner. Riferimenti in [DEC-009 e DEC-010](registro-decisioni.md#dec-009--approvazione-del-piano-010).
 - Il mandato del 26 novembre riguardava l'inizializzazione documentale del remoto. Lo sviluppo e il collaudo di dicembre si sono svolti nel clone di lavoro.
@@ -24,9 +25,10 @@ Aggiornato il 4 dicembre 2026.
 |---|---|
 | 0.1.0 | Modello dati e formato Markdown, tre colonne e schede multiple, creazione, modifica ed eliminazione delle attività, inserimento rapido in colonna (CR-001), colori e checklist, trascinamento con indicatore, compressione ed espansione, autosalvataggio sicuro, Annulla/Ripristina e guida operativa. |
 | 0.2.0 | Archivio, ricerca nella board attiva, conteggi per colonna (CR-003), menu Info (CR-005) e installazione standard per utente su Fedora GNOME (CR-006). |
+| 0.3.0 | Data di scadenza per attività (CR-008) e apertura e spostamento da tastiera (CR-002). |
 | 1.0.0 | Requisiti residui, rifinitura dell'interfaccia, correzioni emerse dall'uso e collaudo complessivo. |
 
-Duplicazione, ulteriori comandi contestuali, file recenti, ripristino della sessione, CR-002 e CR-004 restano da assegnare. I contenuti della 1.0.0 restano una proposta.
+Duplicazione, ulteriori comandi contestuali, file recenti, ripristino della sessione e CR-004 restano da assegnare. La CR-007 Android è prevista in un piano dedicato. I contenuti della 1.0.0 restano una proposta.
 
 ## Verifiche e prossimo passo
 

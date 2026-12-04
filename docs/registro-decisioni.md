@@ -97,3 +97,5 @@ Il Product Owner ha accettato in L4 la candidata `d34734b1f28379a8b145171dcdf820
 ## DEC-017 — Pubblicazione della 0.2.0
 
 Il Product Owner ha autorizzato la pubblicazione della candidata accettata in DEC-016, con integrazione su `main`, tag `v0.2.0` e GitHub Release.
+
+Il 4 dicembre 2026 sono stati verificati il [tag e la pagina GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/v0.2.0). Il tag `v0.2.0` punta a `755b8f325fc455259498dfd5e3b909d35a6eb516` e contiene il codice della candidata accettata in L4. L’archivio sorgente scaricato da GitHub corrisponde al tag.

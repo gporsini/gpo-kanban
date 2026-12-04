@@ -29,7 +29,7 @@ Duplicazione, ulteriori comandi contestuali, file recenti, ripristino della sess
 3. Aggiungere il menu **Info** e aggiornare la guida.
 4. Verificare l’installazione della 0.1.0, predisporre e documentare la procedura di installazione e aggiornamento, quindi completare revisione e collaudo.
 
-Candidata accettata in L4 sul ramo `release/0.2`: `d34734b1f28379a8b145171dcdf820c0a823041e`. Pubblicazione autorizzata in [DEC-017](../../registro-decisioni.md#dec-017--pubblicazione-della-020). [Rapporto di collaudo](collaudo.md#accettazione-funzionale-l4)
+Candidata accettata in L4 sul ramo `release/0.2`: `d34734b1f28379a8b145171dcdf820c0a823041e`. [Pubblicata il 4 dicembre 2026](https://github.com/gporsini/gpo-kanban/releases/tag/v0.2.0), come autorizzato in [DEC-017](../../registro-decisioni.md#dec-017--pubblicazione-della-020). [Rapporto di collaudo](collaudo.md#accettazione-funzionale-l4)
 
 ## Collaudo
 

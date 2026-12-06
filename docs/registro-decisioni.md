@@ -145,3 +145,7 @@ Il 6 dicembre 2026 il Product Owner ha accettato in L4 la candidata `b2fafd4fafb
 Il 6 dicembre 2026 il Product Owner ha autorizzato il consolidamento e la pubblicazione della candidata accettata in DEC-026. Il mandato comprende l’integrazione su `main`, il tag `v0.3.1` e la GitHub Release.
 
 Pubblicazione verificata il 6 dicembre 2026. Il tag remoto `v0.3.1` punta a `e8cd4a00e227bd5016d04b737155f3acd8429ca6` e contiene il codice accettato in DEC-026. Verificate la [GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.1) e la corrispondenza dell’archivio sorgente al tag.
+
+## DEC-028 — Approvazione del piano 0.4.0
+
+Il 6 dicembre 2026 il Product Owner ha approvato il perimetro del [piano 0.4.0](releases/0.4.0/piano.md) con l’incolla elenco come attività (CR-004) e la duplicazione delle schede (CR-012). Il ripristino della sessione resta da pianificare. L’avvio dello sviluppo attende autorizzazione.

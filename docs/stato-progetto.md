@@ -17,6 +17,7 @@ Aggiornato il 6 dicembre 2026.
 
 ## Piano e autorizzazioni
 
+- [Piano 0.4.0](releases/0.4.0/piano.md) approvato il 6 dicembre in [DEC-028](registro-decisioni.md#dec-028--approvazione-del-piano-040). Avvio in attesa di autorizzazione.
 - [Piano 0.3.1](releases/0.3.1/piano.md) approvato il 6 dicembre in [DEC-024](registro-decisioni.md#dec-024--approvazione-del-piano-031). Avvio autorizzato in [DEC-025](registro-decisioni.md#dec-025--avvio-della-031).
 - [Piano 0.3.0](releases/0.3.0/piano.md) approvato il 4 dicembre in [DEC-018](registro-decisioni.md#dec-018--approvazione-del-piano-030) ed esteso il 5 dicembre alla CR-009 in [DEC-019](registro-decisioni.md#dec-019--inclusione-della-cr-009-nella-030). Avvio autorizzato il 6 dicembre in [DEC-020](registro-decisioni.md#dec-020--avvio-della-030).
 - [Piano 0.2.0](releases/0.2.0/piano.md) approvato il 3 dicembre in [DEC-013](registro-decisioni.md#dec-013--approvazione-del-piano-020) ed esteso il 4 dicembre alla CR-006 in [DEC-014](registro-decisioni.md#dec-014--inclusione-della-cr-006-nella-020). Avvio autorizzato il 4 dicembre in [DEC-015](registro-decisioni.md#dec-015--avvio-della-020).
@@ -35,9 +36,10 @@ Aggiornato il 6 dicembre 2026.
 | 0.2.0 | Archivio, ricerca nella board attiva, conteggi per colonna (CR-003), menu Info (CR-005) e installazione standard per utente su Fedora GNOME (CR-006). |
 | 0.3.0 | Data di scadenza per attività (CR-008), apertura e spostamento da tastiera (CR-002) e **File → Recenti** (CR-009). |
 | 0.3.1 | Verifica del trascinamento e correzione se il rallentamento si riproduce (CR-011). Ripristino dello sfondo bianco della board (CR-010). |
+| 0.4.0 | Incolla elenco come attività (CR-004) e duplicazione delle schede (CR-012). |
 | 1.0.0 | Requisiti residui, rifinitura dell'interfaccia, correzioni emerse dall'uso e collaudo complessivo. |
 
-Duplicazione, ulteriori comandi contestuali, ripristino della sessione e CR-004 restano da assegnare. La CR-007 Android è prevista in un piano dedicato. I contenuti della 1.0.0 restano una proposta.
+Ulteriori comandi contestuali e ripristino della sessione restano da assegnare. La CR-007 Android è prevista in un piano dedicato. I contenuti della 1.0.0 restano una proposta.
 
 ## Verifiche e prossimo passo
 

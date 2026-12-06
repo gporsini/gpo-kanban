@@ -13,7 +13,7 @@ Le CR-002, CR-008 e CR-009 sono incluse nella [0.3.0 pubblicata](https://github.
 | CR-001 | Inserimento rapido nella colonna | Prima release | RILASCIATA | 0.1.0 | Creazione di un'attività, REQ-007 |
 | CR-002 | Apertura e spostamento da tastiera | Piano approvato | RILASCIATA | [0.3.0](releases/0.3.0/piano.md) | Spostamento tra colonne, REQ-004 |
 | CR-003 | Conteggio delle attività per colonna | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Colonne fisse, REQ-002 |
-| CR-004 | Incolla elenco come attività | Dopo aver provato l'inserimento rapido | APERTA | Da assegnare | CR-001 e Annulla, REQ-010 |
+| CR-004 | Incolla elenco come attività | Piano approvato | PIANIFICATA | [0.4.0](releases/0.4.0/piano.md) | CR-001 e Annulla, REQ-010 |
 | CR-005 | Menu Info | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Versione applicativa |
 | CR-006 | Uniformare l’installazione utente su Fedora | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Nessuna |
 | CR-007 | App Android per GPO Kanban | Da assegnare | APERTA | Da assegnare | [Formato Markdown delle board](formato-markdown.md) |
@@ -21,6 +21,7 @@ Le CR-002, CR-008 e CR-009 sono incluse nella [0.3.0 pubblicata](https://github.
 | CR-009 | Recenti nel menu File | Piano approvato | RILASCIATA | [0.3.0](releases/0.3.0/piano.md) | Apertura delle board (REQ-009), elenco dei file recenti (REQ-013) |
 | CR-010 | Ripristinare lo sfondo bianco della board | Piano approvato | RILASCIATA | [0.3.1](releases/0.3.1/piano.md) | Vista della board (REQ-002) |
 | CR-011 | Verificare la fluidità del trascinamento | Prima verifica della 0.3.1 | RILASCIATA | [0.3.1](releases/0.3.1/piano.md), correzione se riproducibile | Trascinamento e indicatore di inserimento (REQ-004) |
+| CR-012 | Duplicare una scheda | Piano approvato | PIANIFICATA | [0.4.0](releases/0.4.0/piano.md) | Menu contestuale (REQ-007), Annulla/Ripristina (REQ-010), scadenze (CR-008) |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -112,3 +113,9 @@ Il Product Owner segnala un rallentamento del trascinamento nella 0.3.0. Riprodu
 
 - Ripetere le prove su una board con poche attività e su una popolata. Se il rallentamento è riprodotto, verificare sulla candidata che l’indicatore blu segua il puntatore durante il trascinamento senza il ritardo osservato e che il rilascio posizioni la scheda nel punto indicato.
 - Registrare versioni, ambiente ed esito del confronto, anche se il rallentamento non si riproduce.
+
+## CR-012 — Duplicare una scheda
+
+Il comando **Duplica** nel menu contestuale crea una copia indipendente subito sotto l’originale, nella stessa colonna. La copia conserva titolo, descrizione, colore, checklist con le spunte e scadenza. L’operazione si annulla in un solo passaggio.
+
+Verificare che la copia conservi tutti i campi, che si possa modificare senza alterare l’originale e che Annulla/Ripristina e la riapertura della board conservino il risultato atteso. [Piano 0.4.0](releases/0.4.0/piano.md)

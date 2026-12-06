@@ -1,6 +1,6 @@
 # Formato Markdown delle board — GPO Kanban
 
-**Stato** Formato della 0.1.0, esteso nella 0.2.0 per gestire l'archivio.
+**Stato** Formato della 0.1.0, esteso nella 0.2.0 per l'archivio e nella candidata 0.3.0 per la scadenza.
 
 Una board occupa un file `.md` in UTF-8. Il titolo nel file è indipendente dal nome del file. Questo è un esempio completo:
 
@@ -11,6 +11,7 @@ Una board occupa un file `.md` in UTF-8. Il titolo nel file è indipendente dal 
 
 ### Preparare il materiale per gli attori
 <!-- gpo-color: #4A90E2 -->
+<!-- gpo-due: 2026-12-12 -->
 
 Usare il copione aggiornato e allegare le note di regia.
 
@@ -31,9 +32,12 @@ Usare il copione aggiornato e allegare le note di regia.
 | `# Titolo` | Titolo della board. È la prima riga non vuota. |
 | `## To Do`, `## In Progress`, `## Done` | Le tre colonne obbligatorie, una volta ciascuna e in quest'ordine. Una colonna vuota contiene solo l'intestazione. |
 | `### Titolo` | Inizio di un'attività nella colonna corrente. L'ordine dei blocchi è l'ordine delle schede. Titoli uguali sono ammessi. |
-| `<!-- gpo-color: #RRGGBB -->` | Colore facoltativo, sulla riga subito dopo il titolo dell'attività. Sei cifre esadecimali. In assenza del commento si usa il colore predefinito. |
-| Testo su una o più righe | Descrizione facoltativa, dopo il titolo o il colore. Può contenere paragrafi, collegamenti, elenchi normali e titoli dal livello `####` in poi. |
+| `<!-- gpo-color: #RRGGBB -->` | Colore facoltativo in sei cifre esadecimali. In assenza del commento si usa il colore predefinito. |
+| `<!-- gpo-due: AAAA-MM-GG -->` | Scadenza facoltativa come data di calendario. In assenza del commento la scadenza è vuota. |
+| Testo su una o più righe | Descrizione facoltativa, dopo il titolo e gli eventuali metadati. Può contenere paragrafi, collegamenti, elenchi normali e titoli dal livello `####` in poi. |
 | `- [ ] Voce`, `- [x] Voce` | Checklist facoltativa, in coda all'attività. Una voce per riga, con testo non vuoto e un solo livello. |
+
+Colore e scadenza formano un blocco facoltativo subito sotto il titolo, senza righe vuote tra i metadati. I due commenti possono comparire in entrambi gli ordini. La stessa sintassi vale per le attività archiviate.
 
 Le righe strutturali partono dal margine sinistro. I titoli di board e attività sono testi non vuoti su una sola riga. Nel titolo l'app scrive `\#` per un cancelletto letterale e `\\` per una barra inversa. Una riga della descrizione che deve mostrare letteralmente un marcatore riservato si può precedere con una barra inversa, per esempio `\### Nota` o `\- [ ] Esempio`.
 

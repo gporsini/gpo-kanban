@@ -3,16 +3,18 @@
 import os
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import QCoreApplication, QEvent, QMimeData, QPoint, QPointF, Qt, QTimer
+from PySide6.QtCore import QCoreApplication, QEvent, QMimeData, QPoint, QPointF, QSettings, Qt, QTimer
 from PySide6.QtGui import QColor, QDragMoveEvent, QDropEvent, QTextCursor
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QLineEdit, QMessageBox, QProgressBar, QTextBrowser
+from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QLabel, QLineEdit, QMessageBox, QProgressBar, QTextBrowser
 
+from gpo_kanban import __version__
 from gpo_kanban.cards import CARD_MIME, DragTitle, Editor, MarkdownField
 from gpo_kanban.document import Document
 from gpo_kanban.window import CardBrowser, Window
@@ -30,6 +32,11 @@ class WindowTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.path = Path(temp.name) / "esempio.md"
         self.path.write_bytes(EXAMPLE.read_bytes())
+        settings = self.path.with_suffix(".ini")
+        factory = patch("gpo_kanban.window.QSettings",
+                        side_effect=lambda *_: QSettings(str(settings), QSettings.Format.IniFormat))
+        factory.start()
+        self.addCleanup(factory.stop)
         self.window = Window()
         self.window.show()
         self.window.activateWindow()
@@ -41,6 +48,142 @@ class WindowTests(unittest.TestCase):
     def shortcut(self, key, modifiers=Qt.KeyboardModifier.ControlModifier):
         QTest.keyClick(self.window.focusWidget() or self.window, key, modifiers)
         QApplication.processEvents()
+
+    def test_due_editor_persistence_and_keyboard_scope(self):
+        other = self.path.with_name("altra.md")
+        other.write_bytes(self.path.read_bytes())
+        self.window.open_path(other)
+        self.window.open_path(self.path)
+        view = self.window.active
+        todo, ongoing, done = (column.cards for column in view.columns)
+        todo.setFocus()
+        self.shortcut(Qt.Key.Key_Home, Qt.KeyboardModifier.NoModifier)
+        self.assertEqual(todo.currentRow(), 0)
+        past = date.today() - timedelta(days=1)
+
+        def date_card():
+            dialog = self.app.activeModalWidget()
+            if dialog is None:
+                return
+            dialog.add_due.click()
+            QTest.mouseClick(dialog.due, Qt.MouseButton.LeftButton,
+                             pos=QPoint(dialog.due.width() - 8, dialog.due.height() // 2))
+            calendar = dialog.due.calendarWidget()
+            self.calendar_popup = calendar.isVisible()
+            calendar.window().hide()
+            dialog.due.setDate(past)
+            dialog.accept()
+
+        self.calendar_popup = False
+        QTimer.singleShot(0, date_card)
+        self.shortcut(Qt.Key.Key_Return, Qt.KeyboardModifier.NoModifier)
+        self.assertTrue(self.calendar_popup)
+        self.window.activateWindow()
+        self.assertTrue(QTest.qWaitForWindowActive(self.window))
+        self.assertEqual(Document(self.path).board.columns[0][0].due, past)
+        original = self.path.read_bytes()
+        modifiers = Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier
+        check = todo.itemWidget(todo.item(0)).findChild(QCheckBox)
+        check.setFocus()
+        self.shortcut(Qt.Key.Key_Right, modifiers)
+        self.assertEqual(self.path.read_bytes(), original)
+        view.columns[0].begin()
+        self.shortcut(Qt.Key.Key_Right, modifiers)
+        self.assertEqual(self.path.read_bytes(), original)
+        view.columns[0].end()
+        todo.setFocus()
+        self.shortcut(Qt.Key.Key_Left, modifiers)
+        self.assertEqual(self.path.read_bytes(), original)
+        self.shortcut(Qt.Key.Key_Right, modifiers)
+        self.assertTrue(ongoing.hasFocus())
+        self.assertEqual(view.columns[0].heading.text(), "To Do (0)")
+        view.collapse_all(True)
+        labels = ongoing.itemWidget(ongoing.currentItem()).findChildren(QLabel)
+        self.assertEqual(len(labels), 2)
+        self.assertTrue(labels[1].text().startswith("Scaduta il "))
+        self.shortcut(Qt.Key.Key_Left, modifiers)
+        self.assertTrue(todo.hasFocus())
+        self.shortcut(Qt.Key.Key_Right, modifiers)
+        self.shortcut(Qt.Key.Key_Right, modifiers)
+        self.shortcut(Qt.Key.Key_Right, modifiers)
+        self.assertTrue(done.hasFocus())
+        self.assertEqual(Document(self.path).board.columns[2][-1].due, past)
+        self.assertNotIn(b"gpo-due", other.read_bytes())
+        self.window.undo.trigger()
+        self.assertEqual(Document(self.path).board.columns[1][-1].due, past)
+        self.window.redo.trigger()
+        view.archive_done()
+
+        def restore(dialog):
+            self.assertIn("Scadenza:", dialog.details.toPlainText())
+            self.assertNotIn("Scaduta", dialog.details.toPlainText())
+            dialog.buttons.itemAt(0).widget().click()
+
+        with patch.object(CardBrowser, "exec", restore):
+            view.browse_archive()
+
+        def change_date(dialog):
+            dialog.due.setDate(date.today() + timedelta(days=1))
+            dialog.accept()
+            return dialog.result()
+
+        with patch.object(Editor, "exec", change_date):
+            view.edit_card(2, 0)
+        self.assertEqual(Document(self.path).board.columns[2][0].due, date.today() + timedelta(days=1))
+
+        def remove_date(dialog):
+            dialog.clear_due.click()
+            dialog.accept()
+            return dialog.result()
+
+        with patch.object(Editor, "exec", remove_date):
+            view.edit_card(2, 0)
+        self.assertNotIn(b"gpo-due", self.path.read_bytes())
+
+    def test_due_labels_for_today_future_and_undated_cards(self):
+        today = date.today()
+        future = today + timedelta(days=1)
+        self.path.write_text(
+            f"# Prove\n## To Do\n### Oggi\n<!-- gpo-due: {today} -->\n"
+            f"### Domani\n<!-- gpo-due: {future} -->\n### Nessuna\n## In Progress\n## Done\n"
+        )
+        self.window.open_path(self.path)
+        view = self.window.active
+        cards = view.columns[0].cards
+        for collapsed in (False, True):
+            view.collapse_all(collapsed)
+            for index in range(3):
+                labels = cards.itemWidget(cards.item(index)).findChildren(QLabel)
+                self.assertEqual(len(labels), 2 if index < 2 else 1)
+                if index < 2:
+                    self.assertTrue(labels[1].text().startswith("Scade il "))
+
+    def test_recent_menu_reopens_switches_tabs_and_reports_missing_files(self):
+        other = self.path.with_name("altra & A.md")
+        other.write_bytes(self.path.read_bytes())
+        alias = self.path.with_name("alias.md")
+        alias.symlink_to(self.path)
+        for path in (self.path, other, alias):
+            self.window.open_path(path)
+        self.assertEqual(self.window.tabs.count(), 2)
+        self.assertEqual(self.window.active.document.path, self.path)
+        restarted = Window()
+        self.addCleanup(restarted.deleteLater)
+        restarted.populate_recent()
+        first, second = restarted.recent_menu.actions()
+        self.assertEqual(first.text(), str(self.path))
+        self.assertEqual(second.text(), str(other).replace("&", "&&"))
+        first.trigger()
+        second.trigger()
+        first.trigger()
+        self.assertEqual(restarted.tabs.count(), 2)
+        self.assertEqual(restarted.active.document.path, self.path)
+        other.rename(other.with_suffix(".spostata"))
+        with patch.object(QMessageBox, "warning") as warning:
+            second.trigger()
+        warning.assert_called_once()
+        self.assertEqual(restarted.active.document.path, self.path)
+        self.assertEqual(restarted.recent_paths(), [str(self.path), str(other)])
 
     def test_shortcuts_first_save_and_consecutive_input(self):
         first = self.path.with_name("prima.md")
@@ -185,7 +328,7 @@ class WindowTests(unittest.TestCase):
             menus = self.window.menuBar().actions()
             self.assertEqual([menu.text() for menu in menus[-2:]], ["&Aiuto", "&Info"])
             menus[-1].menu().actions()[0].trigger()
-            self.assertIn("GPO Kanban\nVersione 0.2.0", about.call_args.args[2])
+            self.assertEqual(f"GPO Kanban\nVersione {__version__}", about.call_args.args[2])
 
     def test_drop_indicator_and_conflict_recovery(self):
         self.window.open_path(self.path)

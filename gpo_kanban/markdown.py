@@ -2,6 +2,7 @@
 
 import re
 from dataclasses import dataclass, field, replace
+from datetime import date
 from difflib import SequenceMatcher
 from uuid import uuid4
 
@@ -10,6 +11,7 @@ TITLE = re.compile(r"# (.+)")
 COLUMN = re.compile(r"## (.*)")
 CARD = re.compile(r"### (.+)")
 COLOR = re.compile(r"<!-- gpo-color: (#[0-9a-fA-F]{6}) -->")
+DUE = re.compile(r"<!-- gpo-due: ([0-9]{4}-[0-9]{2}-[0-9]{2}) -->")
 ITEM = re.compile(r"- \[([ xX])\] (.*)")
 FENCE = re.compile(r"(`{3,}|~{3,})(.*)")
 RESERVED = re.compile(r"(?:#{1,3}(?: |$)|<!--\s*gpo-color\b|- \[[ xX]\](?: |$))")
@@ -72,6 +74,7 @@ class Card:
     color: str
     checklist: tuple[tuple[bool, str], ...]
     item_lines: tuple[int, ...]
+    due: date | None = None
     key: str = field(default_factory=lambda: uuid4().hex, compare=False)
 
     @classmethod
@@ -80,6 +83,7 @@ class Card:
         if not title or not title[1].strip():
             fail(start, "titolo dell’attività mancante.")
         color = ""
+        due = None
         description = []
         checklist = []
         item_lines = []
@@ -88,9 +92,17 @@ class Card:
             line = line_text(source)
             if not fence and re.match(r"<!--\s*gpo-color\b", line):
                 match = COLOR.fullmatch(line)
-                if index != 1 or not match:
+                if index != 1 + (due is not None) or color or not match:
                     fail(start + index, "colore malformato o fuori posizione.")
                 color = match[1]
+                continue
+            if not fence and index == 1 + bool(color) + (due is not None) and (match := DUE.fullmatch(line)):
+                if due is not None:
+                    fail(start + index, "scadenza ripetuta.")
+                try:
+                    due = date.fromisoformat(match[1])
+                except ValueError:
+                    fail(start + index, "data di scadenza non valida.")
                 continue
             item = ITEM.fullmatch(line) if not fence else None
             if item:
@@ -117,7 +129,7 @@ class Card:
         while description and not description[-1].strip():
             description.pop()
         return cls(tuple(raw), unescape_title(title[1]), "\n".join(description), color,
-                   tuple(checklist), tuple(item_lines))
+                   tuple(checklist), tuple(item_lines), due)
 
     @classmethod
     def create(cls, title, ending, description="", color="", checklist=()):
@@ -161,7 +173,7 @@ class Card:
                 raw.extend(self.item_source(item, ending) for item in checklist)
                 raw.append(ending)
         if description != self.description:
-            start = 2 if self.color else 1
+            start = 1 + bool(self.color) + (self.due is not None)
             end = len(raw)
             if self.item_lines:
                 end = self.item_lines[0]
@@ -179,6 +191,22 @@ class Card:
         for index in range(len(raw) - 1):
             if not raw[index].endswith("\n"):
                 raw[index] += ending
+        return replace(self.parse(raw, 1), key=self.key)
+
+    def with_due(self, due, ending):
+        if due == self.due:
+            return self
+        raw = list(self.raw)
+        if self.due is not None:
+            index = 1 if DUE.fullmatch(line_text(raw[1])) else 2
+            old = raw.pop(index)
+            ending = old[len(line_text(old)):]
+        else:
+            index = 1 + bool(self.color)
+            if not raw[index - 1].endswith("\n"):
+                raw[index - 1] += ending
+        if due is not None:
+            raw.insert(index, f"<!-- gpo-due: {due.isoformat()} -->{ending}")
         return replace(self.parse(raw, 1), key=self.key)
 
     @staticmethod

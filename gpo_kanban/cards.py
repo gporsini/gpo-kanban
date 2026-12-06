@@ -1,11 +1,12 @@
 """Card editor and interactive columns."""
 
 import re
+from datetime import date
 
-from PySide6.QtCore import QMimeData, QSize, Qt, QTimer, Signal
+from PySide6.QtCore import QDate, QLocale, QMimeData, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QDrag, QPalette
 from PySide6.QtWidgets import (
-    QApplication, QCheckBox, QColorDialog, QDialog, QDialogButtonBox, QFrame,
+    QApplication, QCheckBox, QColorDialog, QDateEdit, QDialog, QDialogButtonBox, QFrame,
     QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem,
     QMenu, QMessageBox, QPlainTextEdit, QProgressBar, QPushButton, QToolButton, QVBoxLayout, QWidget,
 )
@@ -15,6 +16,16 @@ from .markdown import COLUMNS, Card, MarkdownError
 CARD_MIME = "application/x-gpo-kanban-card"
 PARAGRAPH_SOURCE = re.compile(r"(\\*)(\u2029|u2029)")
 PARAGRAPH_ESCAPE = re.compile(r"(\\+)u2029")
+ITALIAN = QLocale(QLocale.Language.Italian)
+
+
+def due_text(due, track_overdue=False):
+    today = date.today()
+    pattern = "d MMMM" if due.year == today.year else "d MMMM yyyy"
+    formatted = ITALIAN.toString(QDate(due.year, due.month, due.day), pattern)
+    if not track_overdue:
+        return f"Scadenza: {formatted}"
+    return f"{'Scaduta' if due < today else 'Scade'} il {formatted}"
 
 
 class MarkdownField(QPlainTextEdit):
@@ -53,6 +64,24 @@ class Editor(QDialog):
         self.color = card.color
         self.result_card = card
         self.title = QLineEdit(card.title)
+        self.due = QDateEdit()
+        self.due.setAccessibleName("Scadenza")
+        self.due.setLocale(ITALIAN)
+        self.due.setDisplayFormat("dd/MM/yyyy")
+        self.due.setDateRange(QDate(1, 1, 1), QDate(9999, 12, 31))
+        self.due.setCalendarPopup(True)
+        self.due.setDate(card.due or date.today())
+        self.add_due = QPushButton("Imposta scadenza…")
+        self.clear_due = QPushButton("Cancella scadenza")
+        self.add_due.setAutoDefault(False)
+        self.clear_due.setAutoDefault(False)
+        self.add_due.clicked.connect(self.set_due)
+        self.clear_due.clicked.connect(self.remove_due)
+        dates = QHBoxLayout()
+        dates.addWidget(self.add_due)
+        dates.addWidget(self.due)
+        dates.addWidget(self.clear_due)
+        self.show_due(card.due is not None)
         self.description = MarkdownField(card.description)
         self.checklist = MarkdownField("\n".join(
             f"[{'x' if checked else ' '}] {label}" for checked, label in card.checklist
@@ -71,10 +100,25 @@ class Editor(QDialog):
         buttons.rejected.connect(self.reject)
         form = QFormLayout(self)
         form.addRow("Titolo", self.title)
+        form.addRow("Scadenza", dates)
         form.addRow("Descrizione", self.description)
         form.addRow("Colore", colors)
         form.addRow("Checklist", self.checklist)
         form.addRow(buttons)
+
+    def show_due(self, enabled):
+        self.due.setVisible(enabled)
+        self.clear_due.setVisible(enabled)
+        self.add_due.setVisible(not enabled)
+
+    def set_due(self):
+        self.due.setDate(date.today())
+        self.show_due(True)
+        self.due.setFocus()
+
+    def remove_due(self):
+        self.show_due(False)
+        self.add_due.setFocus()
 
     def update_color(self):
         self.color_button.setText(self.color or "Scegli colore")
@@ -103,6 +147,8 @@ class Editor(QDialog):
         try:
             self.result_card = self.card.edit(self.title.text(), self.ending,
                                               self.description.markdown_text(), self.color, tuple(checklist))
+            due = None if self.due.isHidden() else self.due.date().toPython()
+            self.result_card = self.result_card.with_due(due, self.ending)
         except MarkdownError as error:
             QMessageBox.warning(self, "Attività", str(error))
             return
@@ -154,12 +200,38 @@ class CardList(QListWidget):
         self.setAcceptDrops(True)
         self.viewport().setAcceptDrops(True)
         self.setSpacing(4)
+        self.setStyleSheet("QListWidget:focus::item:selected { background: palette(highlight); }")
         self.setVerticalScrollMode(QListWidget.ScrollMode.ScrollPerPixel)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.line = QFrame(self.viewport())
         self.line.setStyleSheet("background: #2681ff;")
         self.line.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         self.line.hide()
+
+    def focusInEvent(self, event):
+        super().focusInEvent(event)
+        if self.count() and not self.selectedItems():
+            self.setCurrentRow(max(0, self.currentRow()))
+
+    def keyPressEvent(self, event):
+        index = self.currentRow()
+        modifiers = event.modifiers()
+        key = event.key()
+        move_modifiers = Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier
+        if (index >= 0 and self.currentItem().isSelected() and self.hasFocus()
+                and self.board.window.active is self.board):
+            if modifiers == Qt.KeyboardModifier.NoModifier and key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+                if not event.isAutoRepeat():
+                    self.board.edit_card(self.column, index)
+                event.accept()
+                return
+            if modifiers == move_modifiers and key in (Qt.Key.Key_Left, Qt.Key.Key_Right):
+                if not event.isAutoRepeat():
+                    target = self.column + (-1 if key == Qt.Key.Key_Left else 1)
+                    self.board.move_card_from_keyboard(self.column, index, target)
+                event.accept()
+                return
+        super().keyPressEvent(event)
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
@@ -290,13 +362,22 @@ class Column(QWidget):
     def populate(self, cards):
         self.heading.setText(f"{COLUMNS[self.index]} ({len(cards)})")
         scroll = self.cards.verticalScrollBar().value()
+        current = self.cards.currentItem()
+        selected = current.data(Qt.ItemDataRole.UserRole) if current and current.isSelected() else None
         self.cards.clear()
         for index, card in enumerate(cards):
             item = QListWidgetItem()
-            widget = self.card_widget(index, card)
+            item.setData(Qt.ItemDataRole.UserRole, card.key)
+            item.setData(Qt.ItemDataRole.AccessibleTextRole, card.title)
+            widget = QWidget()
+            layout = QVBoxLayout(widget)
+            layout.setContentsMargins(3, 3, 3, 3)
+            layout.addWidget(self.card_widget(index, card))
             item.setSizeHint(widget.sizeHint())
             self.cards.addItem(item)
             self.cards.setItemWidget(item, widget)
+            if card.key == selected:
+                self.cards.setCurrentItem(item)
         self.cards.resize_cards()
         self.cards.doItemsLayout()
         self.cards.verticalScrollBar().setValue(scroll)
@@ -344,6 +425,10 @@ class Column(QWidget):
         row.addWidget(title, 1)
         row.addWidget(menu)
         layout.addLayout(row)
+        if card.due is not None:
+            label = QLabel(due_text(card.due, track_overdue=self.index < len(COLUMNS) - 1))
+            label.setWordWrap(True)
+            layout.addWidget(label)
         if collapsed:
             return widget
 

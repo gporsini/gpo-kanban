@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
@@ -18,6 +19,23 @@ SAMPLE = (
 
 
 class MarkdownTests(unittest.TestCase):
+    def test_due_metadata_changes_only_the_affected_line(self):
+        board = Board.parse(SAMPLE)
+        card = board.columns[0][0]
+        due = date(2028, 2, 29)
+        dated = card.with_due(due, board.ending)
+        self.assertIsNone(card.due)
+        self.assertEqual(dated.raw[:2], card.raw[:2])
+        self.assertEqual(dated.raw[2], "<!-- gpo-due: 2028-02-29 -->" + board.ending)
+        self.assertEqual(dated.raw[3:], card.raw[2:])
+        self.assertEqual(dated.with_due(None, board.ending), card)
+        reordered = Card.parse([dated.raw[0], dated.raw[2], dated.raw[1], *dated.raw[3:]], 1)
+        edited = reordered.edit("Nuovo", board.ending, "Descrizione nuova", card.color, card.checklist)
+        self.assertEqual(edited.raw[1:3], reordered.raw[1:3])
+        self.assertEqual(edited.due, due)
+        with self.assertRaisesRegex(MarkdownError, "scadenza"):
+            Card.parse(["### A\n", "<!-- gpo-due: 2026-02-29 -->\n"], 1)
+
     def test_round_trip_and_move_preserve_raw_blocks(self):
         board = Board.parse(SAMPLE)
         first, second = board.columns[0]
@@ -119,6 +137,8 @@ class DocumentTests(unittest.TestCase):
 
     def test_archive_round_trip_history_and_external_change(self):
         original = Board.parse(SAMPLE).move(0, 0, 2, 0).move(0, 0, 2, 1)
+        dated = original.columns[-1][0].with_due(date(2026, 12, 12), original.ending)
+        original = original.set_card(2, 0, dated)
         self.path.write_bytes(original.render().encode())
         doc = Document(self.path)
         before = doc.data
@@ -134,6 +154,8 @@ class DocumentTests(unittest.TestCase):
             reopened = Document(self.path).board
             self.assertEqual(reopened.columns[-1], done)
             self.assertEqual(tuple(card.title for card in reopened.archive.cards), archive)
+            saved_card = next(card for card in (*reopened.columns[-1], *reopened.archive.cards) if card.due)
+            self.assertEqual(saved_card.due, dated.due)
             doc.undo()
             doc.save()
             self.assertEqual(self.path.read_bytes(), before)

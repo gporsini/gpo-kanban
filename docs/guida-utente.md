@@ -6,15 +6,21 @@ Usa **File → Nuova board** (`Ctrl+N`) oppure **Apri** (`Ctrl+O`). Alla prima m
 
 **Rinomina board** modifica il titolo nel Markdown. Per cambiare file, usa **Salva con nome**. Puoi tenere aperte più board e passare dall'una all'altra con le schede. Riaprendo un file già aperto si attiva la scheda corrispondente. **Chiudi scheda** (`Ctrl+W`) chiude quella corrente.
 
+**File → Recenti** conserva tra gli avvii le board che hai aperto, a partire dalla più recente. Se un file è già aperto, selezionarlo attiva la sua scheda. Se lo hai spostato, aprilo dalla nuova posizione con **Apri**.
+
 ## Gestire le attività
 
 Premi **+ Aggiungi attività** nella colonna, digita il titolo e premi `Invio`. Il campo è pronto per il titolo successivo. Premi `Esc` per chiuderlo.
 
 Fai doppio clic sul titolo per aprire la finestra di modifica. Puoi aggiungere una descrizione, scegliere un colore e inserire una voce di checklist per riga. Il prefisso `[x]` indica una voce completata. Puoi anche spuntare le voci direttamente dalla board. Il menu con i tre puntini apre i comandi **Modifica** ed **Elimina**.
 
+In **Modifica attività**, usa **Imposta scadenza…** e scegli la data dal calendario. Puoi cambiarla oppure rimuoverla con **Cancella scadenza**. La data resta visibile sotto il titolo anche a riquadro compresso. In **To Do** e **In Progress**, le scadenze trascorse mostrano **Scaduta il**. In **Done** e in **Archivio** compare la data.
+
 Il dialogo mostra il separatore Unicode U+2029 come `\u2029` all'interno di una riga. Per scrivere la sequenza letterale, usa `\\u2029`.
 
 Trascina il titolo per cambiare l'ordine o la colonna. Rilascia quando la linea blu indica il punto di inserimento. Usa la freccia per comprimere il riquadro di una singola attività e il menu **Visualizza** per comprimere o espandere tutti i riquadri. **Annulla** e **Ripristina** agiscono sulla board attiva.
+
+Da tastiera, usa `Tab` per raggiungere la lista delle schede, `↑` e `↓` per selezionare un’attività e `Invio` per aprirla. Con il focus sulla lista, `Ctrl+Maiusc+←` e `Ctrl+Maiusc+→` spostano l’attività in fondo alla colonna adiacente.
 
 L'intestazione di ogni colonna mostra quante attività contiene, anche quando i riquadri sono compressi.
 

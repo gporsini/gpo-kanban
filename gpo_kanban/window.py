@@ -2,14 +2,14 @@
 
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import QSettings, Qt, QTimer
 from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import (
     QDialog, QFileDialog, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QListWidget,
     QMainWindow, QMessageBox, QPushButton, QTabWidget, QTextBrowser, QVBoxLayout, QWidget,
 )
 
-from .cards import Column, Editor
+from .cards import Column, Editor, due_text
 from .document import Document, ExternalChange, read
 from . import __version__
 from .markdown import COLUMNS, MarkdownError
@@ -22,11 +22,13 @@ GUIDE = """
 titolo. Alla prima modifica scegli il percorso del file Markdown.</li>
 <li>Premi <b>+ Aggiungi attività</b> nella colonna. Scrivi il titolo e premi Invio.
 Ripeti per le attività successive e premi Esc per chiudere il campo.</li>
-<li>Fai doppio clic sul titolo per cambiare descrizione, colore e checklist.
-Per spostare una scheda, trascina il titolo e rilascialo sulla linea blu.</li>
+<li>Fai doppio clic sul titolo o seleziona la scheda nella lista e premi Invio.
+In <b>Modifica attività</b> puoi impostare o cancellare la scadenza, visibile
+anche a scheda compressa. Per spostare la scheda trascina il titolo sulla linea
+blu oppure premi <b>Ctrl+Maiusc+←</b> o <b>Ctrl+Maiusc+→</b> dalla lista.</li>
 <li>Le modifiche vengono salvate automaticamente. Con <b>Salva con nome</b>
 (Ctrl+Shift+S) puoi scegliere un altro file. Chiudi la scheda (Ctrl+W) e riaprila
-da <b>File → Apri</b> (Ctrl+O).</li>
+da <b>File → Apri</b> (Ctrl+O) o <b>File → Recenti</b>.</li>
 <li>Se il file cambia sul disco, il salvataggio automatico si sospende.
 Scegli <b>Salva con nome</b> per conservare la board corrente in un altro file.
 Con <b>Ricarica dal disco</b> puoi aprire la versione esterna. Ti verrà chiesta
@@ -79,7 +81,10 @@ class CardBrowser(QDialog):
             self.details.clear()
             return
         card = self.entries[row][1]
-        parts = [card.title, card.description]
+        parts = [card.title]
+        if card.due is not None:
+            parts.append(due_text(card.due))
+        parts.append(card.description)
         if card.color:
             parts.append(f"Colore: {card.color}")
         parts.extend(f"{'☑' if checked else '☐'} {label}" for checked, label in card.checklist)
@@ -163,6 +168,17 @@ class BoardView(QWidget):
             self.document.undo()
         self.refresh()
         self.window.autosave(self)
+
+    def move_card_from_keyboard(self, source, index, target):
+        if not 0 <= target < len(self.columns):
+            return
+        board = self.document.board
+        insertion = len(board.columns[target])
+        self.apply(board.move(source, index, target, insertion))
+        cards = self.columns[target].cards
+        cards.setCurrentRow(insertion)
+        cards.setFocus()
+        cards.scrollToItem(cards.currentItem())
 
     def rename(self):
         board = self.document.board
@@ -282,6 +298,9 @@ class Window(QMainWindow):
         file = self.menuBar().addMenu("&File")
         self.action(file, "Nuova board", self.new, "Ctrl+N")
         self.action(file, "Apri…", self.open_dialog, "Ctrl+O")
+        self.settings = QSettings("GPO", "GPO Kanban")
+        self.recent_menu = file.addMenu("Recenti")
+        self.recent_menu.aboutToShow.connect(self.populate_recent)
         self.save_action = self.action(file, "Salva con nome…", lambda: self.save_as(self.active), "Ctrl+Shift+S")
         self.close_action = self.action(file, "Chiudi scheda", lambda: self.close_tab(self.tabs.currentIndex()), "Ctrl+W")
         file.addSeparator()
@@ -367,9 +386,35 @@ class Window(QMainWindow):
                 continue
         return None
 
+    def recent_paths(self):
+        return self.settings.value("recentBoards", [], type=list)
+
+    def populate_recent(self):
+        self.recent_menu.clear()
+        for path in self.recent_paths():
+            action = self.recent_menu.addAction(path.replace("&", "&&"))
+            action.triggered.connect(lambda checked=False, path=path: self.open_path(path))
+        if not self.recent_menu.actions():
+            self.recent_menu.addAction("Nessuna board recente").setEnabled(False)
+
+    def remember_path(self, path):
+        recent = [str(path)]
+        for previous in self.recent_paths():
+            if previous == str(path):
+                continue
+            try:
+                if path.samefile(previous):
+                    continue
+            except OSError:
+                pass
+            recent.append(previous)
+        self.settings.setValue("recentBoards", recent)
+        self.settings.sync()
+
     def open_path(self, path):
         try:
             path = Path(path).resolve()
+            path.stat()
             existing = self.matching_view(path)
             if existing is not None:
                 self.tabs.setCurrentWidget(existing)
@@ -377,6 +422,8 @@ class Window(QMainWindow):
                 self.attach(Document(path))
         except (OSError, MarkdownError, RuntimeError) as error:
             QMessageBox.warning(self, "Impossibile aprire la board", str(error))
+        else:
+            self.remember_path(path)
 
     def autosave(self, view):
         doc = view.document

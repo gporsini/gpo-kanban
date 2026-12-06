@@ -40,6 +40,7 @@ I test Qt usano il backend offscreen per impostazione predefinita. In una sessio
 - [Formato Markdown](docs/formato-markdown.md)
 - [Piano 0.1.0](docs/releases/0.1.0/piano.md)
 - [Piano 0.2.0](docs/releases/0.2.0/piano.md)
+- [Piano 0.3.0](docs/releases/0.3.0/piano.md)
 - [Note di rilascio 0.1.0](docs/releases/0.1.0/note-di-rilascio.md)
 - [Architettura](docs/architettura.md)
 - [Stato del progetto](docs/stato-progetto.md)

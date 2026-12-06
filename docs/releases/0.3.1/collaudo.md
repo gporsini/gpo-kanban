@@ -60,3 +60,6 @@ Tutti i 32 test sono passati sia offscreen sia su Wayland. La regressione grafic
 ## Accettazione funzionale L4
 
 Il 6 dicembre 2026 il Product Owner ha accettato esplicitamente in L4 la candidata `b2fafd4fafbfe4901cd3d024f2caeb4959a25415` sul ramo locale `hotfix/0.3.1`, per le CR-010 e CR-011. [DEC-026](../../registro-decisioni.md#dec-026--accettazione-funzionale-della-031)
+## Verifica della pubblicazione
+
+La [GitHub Release 0.3.1](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.1) è pubblica dal 6 dicembre 2026. Il tag remoto `v0.3.1` risolve a `e8cd4a00e227bd5016d04b737155f3acd8429ca6`, che contiene il codice della candidata accettata in DEC-026. L’archivio sorgente scaricato da GitHub corrisponde al tag. Dall’archivio l’app dichiara la versione 0.3.1 e passano tutti i 32 test offscreen.

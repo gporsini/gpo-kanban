@@ -38,3 +38,5 @@ La seconda revisione indipendente ha confermato il ripristino del contrasto con 
 | L4 | Accettazione funzionale del Product Owner sulla candidata identificata dallo SHA, dopo il collaudo tecnico. |
 
 Registrare ramo, SHA, ambiente ed esiti nel rapporto di collaudo. [Consolidamento e pubblicazione](../../registro-decisioni.md#dec-027--consolidamento-e-pubblicazione-della-031) autorizzati il 6 dicembre.
+
+[Release 0.3.1](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.1) pubblicata il 6 dicembre 2026. Tag `v0.3.1` su `e8cd4a00e227bd5016d04b737155f3acd8429ca6`. L’archivio sorgente scaricato corrisponde al tag; i 32 test passano dall’archivio.

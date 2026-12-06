@@ -4,7 +4,8 @@ Aggiornato il 6 dicembre 2026.
 
 ## Situazione
 
-- Versione stabile: [0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.0), pubblicata il 6 dicembre 2026 su `main`. Il tag `v0.3.0` punta a `b9aa3bcc66273e994f5141070d3fe55375d65cfb`. Verificati pagina Release, archivio sorgente e corrispondenza al codice accettato in L4.
+- Versione stabile: [0.3.1](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.1), pubblicata il 6 dicembre 2026 su `main`. Il tag `v0.3.1` punta a `e8cd4a00e227bd5016d04b737155f3acd8429ca6`. Verificati pagina Release, archivio sorgente e corrispondenza al codice accettato in L4.
+- Versione precedente: [0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.0), pubblicata il 6 dicembre 2026 su `main`. Il tag `v0.3.0` punta a `b9aa3bcc66273e994f5141070d3fe55375d65cfb`.
 - Versione precedente: [0.2.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.2.0), pubblicata il 4 dicembre 2026 su `main`. Il tag `v0.2.0` punta a `755b8f325fc455259498dfd5e3b909d35a6eb516` e contiene il codice applicativo accettato in L4. L’archivio sorgente è stato scaricato e verificato.
 - Versione precedente: [0.1.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.1.0), pubblicata il 3 dicembre 2026 sul ramo `main`. Il tag `v0.1.0` punta a `717ac56dc01b28a735ee00333bbfef28e7da2abc`. SHA applicativo accettato in L4: `5c6caedf74776a77610d21b066c73fae3f4c7dc8`.
 - Base di sviluppo: `3da7d96b6b8d93ce878ed0f0384e97d6e11a74ce`. Il ramo locale `release/0.1` è stato integrato in `main` con fast-forward. La pubblicazione è stata verificata sul remoto.
@@ -23,6 +24,7 @@ Aggiornato il 6 dicembre 2026.
 - Il mandato del 26 novembre riguardava l'inizializzazione documentale del remoto. Lo sviluppo e il collaudo di dicembre si sono svolti nel clone di lavoro.
 - Accettazione funzionale confermata dal Product Owner il 3 dicembre in [DEC-011](registro-decisioni.md#dec-011--accettazione-funzionale-della-010). Pubblicazione autorizzata in [DEC-012](registro-decisioni.md#dec-012--pubblicazione-della-010). L'installazione richiede autorizzazione separata.
 
+- Consolidamento e pubblicazione della 0.3.1 autorizzati e verificati il 6 dicembre in [DEC-027](registro-decisioni.md#dec-027--consolidamento-e-pubblicazione-della-031).
 - Consolidamento e pubblicazione della 0.3.0 autorizzati e verificati il 6 dicembre in [DEC-022](registro-decisioni.md#dec-022--consolidamento-e-pubblicazione-della-030).
 
 ## Roadmap
@@ -39,7 +41,7 @@ Duplicazione, ulteriori comandi contestuali, ripristino della sessione e CR-004 
 
 ## Verifiche e prossimo passo
 
-- Candidata 0.3.1 sul ramo locale `hotfix/0.3.1`, SHA `b2fafd4fafbfe4901cd3d024f2caeb4959a25415`. Verificati il miglioramento del trascinamento, lo sfondo bianco e la correzione della leggibilità con palette scura. La seconda revisione indipendente ha chiuso il rilievo CR-010. La seconda revisione indipendente è superata e il Product Owner ha accettato la candidata in L4. Consolidamento e pubblicazione autorizzati in [DEC-027](registro-decisioni.md#dec-027--consolidamento-e-pubblicazione-della-031). [Rapporto di collaudo 0.3.1](releases/0.3.1/collaudo.md)
+- La 0.3.1 è pubblicata su GitHub e il profilo Fedora personale richiede autorizzazione separata per l’installazione. Candidata accettata: `b2fafd4fafbfe4901cd3d024f2caeb4959a25415`. Il tag `v0.3.1` punta a `e8cd4a00e227bd5016d04b737155f3acd8429ca6`. [Rapporto di collaudo 0.3.1](releases/0.3.1/collaudo.md)
 
 - Candidata 0.3.0 sul ramo locale `release/0.3`, SHA `5b534e5d202b16fc29b81c4744ed1e5ba287f751`. Base allineata al `main` verificato su GitHub all’avvio. La seconda revisione indipendente ha confermato la chiusura di entrambi i rilievi della CR-008. I 30 test passano offscreen e su Wayland. Integrazione Fedora verificata con board 0.2.0 e profilo temporaneo. [Rapporto di collaudo 0.3.0](releases/0.3.0/collaudo.md)
 - Collaudo grafico L3 superato con automazione Qt su GNOME/Wayland. Prova con dispositivi fisici non eseguita. Il Product Owner ha accettato in L4 la stessa candidata il 6 dicembre 2026. [Accettazione L4](registro-decisioni.md#dec-021--accettazione-funzionale-della-030).

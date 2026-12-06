@@ -1,5 +1,6 @@
 """Tabbed application window and document recovery workflow."""
 
+from datetime import date
 from pathlib import Path
 
 from PySide6.QtCore import QSettings, Qt, QTimer
@@ -9,7 +10,7 @@ from PySide6.QtWidgets import (
     QMainWindow, QMessageBox, QPushButton, QTabWidget, QTextBrowser, QVBoxLayout, QWidget,
 )
 
-from .cards import Column, Editor, due_text
+from .cards import Column, DueLabel, Editor, due_text
 from .document import Document, ExternalChange, read
 from . import __version__
 from .markdown import COLUMNS, MarkdownError
@@ -83,7 +84,7 @@ class CardBrowser(QDialog):
         card = self.entries[row][1]
         parts = [card.title]
         if card.due is not None:
-            parts.append(due_text(card.due))
+            parts.append(due_text(card.due, date.today()))
         parts.append(card.description)
         if card.color:
             parts.append(f"Colore: {card.color}")
@@ -322,8 +323,10 @@ class Window(QMainWindow):
         self.action(info, "Informazioni su GPO Kanban…", self.about)
         self.tabs.currentChanged.connect(self.update_actions)
         self.update_actions()
+        self.display_day = date.today()
         self.monitor = QTimer(self)
         self.monitor.timeout.connect(self.check_files)
+        self.monitor.timeout.connect(self.check_day)
         self.monitor.start(1000)
 
     @staticmethod
@@ -481,6 +484,20 @@ class Window(QMainWindow):
         for view in self.views():
             if not view.document.conflict and view.document.check_external():
                 view.update_status()
+
+    def check_day(self):
+        today = date.today()
+        if today == self.display_day:
+            return
+        self.display_day = today
+        for view in self.views():
+            for column in view.columns:
+                cards = column.cards
+                labels = cards.findChildren(DueLabel)
+                for label in labels:
+                    label.update_day(today)
+                if labels:
+                    cards.resize_cards()
 
     def can_close(self, view):
         if not view.document.dirty:

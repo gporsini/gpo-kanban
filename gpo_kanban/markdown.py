@@ -184,10 +184,14 @@ class Card:
         if title != self.title:
             raw[0] = "### " + escape_title(title) + raw[0][len(line_text(raw[0])):]
         if color != self.color:
+            index = 1
+            color_ending = ending
             if self.color:
-                del raw[1]
+                index = 2 if DUE.fullmatch(line_text(raw[1])) else 1
+                old = raw.pop(index)
+                color_ending = old[len(line_text(old)):]
             if color:
-                raw.insert(1, f"<!-- gpo-color: {color} -->{ending}")
+                raw.insert(index, f"<!-- gpo-color: {color} -->{color_ending}")
         for index in range(len(raw) - 1):
             if not raw[index].endswith("\n"):
                 raw[index] += ending

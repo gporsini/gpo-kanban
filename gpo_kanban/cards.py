@@ -19,13 +19,24 @@ PARAGRAPH_ESCAPE = re.compile(r"(\\+)u2029")
 ITALIAN = QLocale(QLocale.Language.Italian)
 
 
-def due_text(due, track_overdue=False):
-    today = date.today()
+def due_text(due, today, track_overdue=False):
     pattern = "d MMMM" if due.year == today.year else "d MMMM yyyy"
     formatted = ITALIAN.toString(QDate(due.year, due.month, due.day), pattern)
     if not track_overdue:
         return f"Scadenza: {formatted}"
     return f"{'Scaduta' if due < today else 'Scade'} il {formatted}"
+
+
+class DueLabel(QLabel):
+    def __init__(self, due, track_overdue):
+        super().__init__()
+        self.due = due
+        self.track_overdue = track_overdue
+        self.setWordWrap(True)
+        self.update_day(date.today())
+
+    def update_day(self, today):
+        self.setText(due_text(self.due, today, self.track_overdue))
 
 
 class MarkdownField(QPlainTextEdit):
@@ -426,9 +437,7 @@ class Column(QWidget):
         row.addWidget(menu)
         layout.addLayout(row)
         if card.due is not None:
-            label = QLabel(due_text(card.due, track_overdue=self.index < len(COLUMNS) - 1))
-            label.setWordWrap(True)
-            layout.addWidget(label)
+            layout.addWidget(DueLabel(card.due, track_overdue=self.index < len(COLUMNS) - 1))
         if collapsed:
             return widget
 

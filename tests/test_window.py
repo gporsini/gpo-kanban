@@ -15,7 +15,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QLabel, QLineEdit, QMessageBox, QProgressBar, QTextBrowser
 
 from gpo_kanban import __version__
-from gpo_kanban.cards import CARD_MIME, DragTitle, Editor, MarkdownField
+from gpo_kanban.cards import CARD_MIME, DragTitle, DueLabel, Editor, MarkdownField
 from gpo_kanban.document import Document
 from gpo_kanban.window import CardBrowser, Window
 
@@ -157,6 +157,45 @@ class WindowTests(unittest.TestCase):
                 self.assertEqual(len(labels), 2 if index < 2 else 1)
                 if index < 2:
                     self.assertTrue(labels[1].text().startswith("Scade il "))
+
+    def test_open_boards_update_due_labels_when_the_day_changes(self):
+        today = date(2026, 12, 31)
+        tomorrow = today + timedelta(days=1)
+        content = (f"# Prove\n## To Do\n### Oggi\n<!-- gpo-due: {today} -->\n"
+                   f"## In Progress\n### Domani\n<!-- gpo-due: {tomorrow} -->\n"
+                   f"## Done\n### Finita\n<!-- gpo-due: {today} -->\n")
+        other = self.path.with_name("altra.md")
+        for path in (self.path, other):
+            path.write_text(content)
+
+        with patch("gpo_kanban.window.date") as window_date, patch("gpo_kanban.cards.date") as cards_date:
+            window_date.today.return_value = cards_date.today.return_value = today
+            self.window.monitor.timeout.emit()
+            self.window.open_path(self.path)
+            self.window.active.collapse_all(True)
+            self.window.open_path(other)
+            active_list = self.window.active.columns[0].cards
+            active_list.setFocus()
+            active_list.setCurrentRow(0)
+            labels_by_view = [
+                [column.cards.itemWidget(column.cards.item(0)).findChild(DueLabel) for column in view.columns]
+                for view in self.window.views()
+            ]
+            for overdue, future, done in labels_by_view:
+                self.assertEqual(overdue.text(), "Scade il 31 dicembre")
+                self.assertEqual(future.text(), "Scade il 1 gennaio 2027")
+                self.assertEqual(done.text(), "Scadenza: 31 dicembre")
+            window_date.today.return_value = cards_date.today.return_value = tomorrow
+            self.window.monitor.timeout.emit()
+
+        for overdue, future, done in labels_by_view:
+            self.assertEqual(overdue.text(), "Scaduta il 31 dicembre 2026")
+            self.assertEqual(future.text(), "Scade il 1 gennaio")
+            self.assertEqual(done.text(), "Scadenza: 31 dicembre 2026")
+        self.assertTrue(active_list.hasFocus())
+        self.assertEqual(active_list.currentRow(), 0)
+        for path in (self.path, other):
+            self.assertEqual(path.read_text(), content)
 
     def test_recent_menu_reopens_switches_tabs_and_reports_missing_files(self):
         other = self.path.with_name("altra & A.md")

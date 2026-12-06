@@ -19,6 +19,23 @@ SAMPLE = (
 
 
 class MarkdownTests(unittest.TestCase):
+    def test_change_and_remove_color_with_either_metadata_order(self):
+        title = "### A\r\n"
+        color = "<!-- gpo-color: #aabbcc -->\n"
+        due = "<!-- gpo-due: 2028-02-29 -->\r\n"
+        rest = ("\r\n", "Descrizione\n", "- [X] Fatto\r\n")
+        for metadata in ((color, due), (due, color)):
+            with self.subTest(metadata=metadata):
+                raw = (title, *metadata, *rest)
+                card = Card.parse(raw, 1)
+                changed = card.edit(card.title, "\r\n", card.description, "#ffffff", card.checklist)
+                self.assertEqual(changed.raw, tuple(line.replace("#aabbcc", "#ffffff") for line in raw))
+                self.assertEqual(changed.color, "#ffffff")
+                removed = changed.edit(card.title, "\r\n", card.description, "", card.checklist)
+                self.assertEqual(removed.raw, (title, due, *rest))
+                self.assertEqual(removed.color, "")
+                self.assertEqual(removed.due, card.due)
+
     def test_due_metadata_changes_only_the_affected_line(self):
         board = Board.parse(SAMPLE)
         card = board.columns[0][0]

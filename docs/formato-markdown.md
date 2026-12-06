@@ -1,6 +1,6 @@
 # Formato Markdown delle board — GPO Kanban
 
-**Stato** Formato della 0.1.0, esteso nella 0.2.0 per l'archivio e nella candidata 0.3.0 per la scadenza.
+**Stato** Formato della 0.1.0, esteso nella 0.2.0 per l'archivio e nella 0.3.0 per la scadenza.
 
 Una board occupa un file `.md` in UTF-8. Il titolo nel file è indipendente dal nome del file. Questo è un esempio completo:
 

@@ -78,3 +78,7 @@ Esito L3 positivo per il percorso grafico automatizzato. Tastiera e mouse sono s
 Il 6 dicembre 2026 il Product Owner ha accettato esplicitamente la candidata 0.3.0 `5b534e5d202b16fc29b81c4744ed1e5ba287f751` del ramo locale `release/0.3`. Esito **OK** per le CR-002, CR-008 e CR-009. [DEC-021](../../registro-decisioni.md#dec-021--accettazione-funzionale-della-030)
 
 Gli esiti L3 si riferiscono alle prove automatizzate Qt su Wayland. La prova con dispositivi fisici risulta non eseguita. La pubblicazione è autorizzata in [DEC-022](../../registro-decisioni.md#dec-022--consolidamento-e-pubblicazione-della-030).
+
+## Verifica della pubblicazione
+
+La [GitHub Release 0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.0) è pubblica dal 6 dicembre 2026. Il tag remoto `v0.3.0` risolve a `b9aa3bcc66273e994f5141070d3fe55375d65cfb`, con codice e test identici alla candidata accettata. L’archivio sorgente scaricato da GitHub corrisponde al contenuto del tag. Nell’archivio, l’applicazione dichiara la versione 0.3.0 e passano tutti i 30 test offscreen.

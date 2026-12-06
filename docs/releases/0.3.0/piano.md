@@ -42,3 +42,5 @@ Ramo locale `release/0.3`, base `0e48f9deb5ae9bcecfeb8b6b6ed4b449c2e080a4`. Cand
 Registrare ramo, SHA, ambiente ed esiti nel rapporto di collaudo.
 
 [Collaudo grafico L3](collaudo.md#collaudo-grafico-l3-della-candidata-corretta) superato con automazione Qt su GNOME/Wayland. [Accettazione funzionale L4](collaudo.md#accettazione-funzionale-l4) acquisita il 6 dicembre 2026 sulla candidata sopra indicata. Consolidamento e pubblicazione autorizzati in [DEC-022](../../registro-decisioni.md#dec-022--consolidamento-e-pubblicazione-della-030).
+
+[Release 0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.0) pubblicata il 6 dicembre 2026. Tag `v0.3.0` su `b9aa3bcc66273e994f5141070d3fe55375d65cfb`.

@@ -120,3 +120,5 @@ Il 6 dicembre 2026 il Product Owner ha accettato in L4 la candidata `5b534e5d202
 ## DEC-022 — Consolidamento e pubblicazione della 0.3.0
 
 Il 6 dicembre 2026 il Product Owner ha autorizzato il consolidamento e la pubblicazione della candidata accettata in DEC-021. Il mandato comprende l’integrazione su `main`, il tag `v0.3.0` e la GitHub Release.
+
+Pubblicazione verificata il 6 dicembre 2026 alle 14:14 CET. Il tag remoto `v0.3.0` punta a `b9aa3bcc66273e994f5141070d3fe55375d65cfb` e contiene il codice accettato in DEC-021. Verificate la [GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.0) e la corrispondenza dell’archivio sorgente al tag.

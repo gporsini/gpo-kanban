@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-06
+- Scadenze facoltative nelle attività, visibili anche a scheda compressa e conservate nel Markdown.
+- Apertura della scheda con Invio e spostamento tra colonne con Ctrl+Maiusc+←/→.
+- File → Recenti conserva l’elenco delle board tra gli avvii.
+
 ## 0.2.0 — 2026-12-04
 - Archivio nello stesso Markdown, con archiviazione da Done, ripristino e cronologia.
 - Ricerca nella board attiva, conteggi per colonna e menu Info.

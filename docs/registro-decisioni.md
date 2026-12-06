@@ -104,3 +104,19 @@ Il 4 dicembre 2026 sono stati verificati il [tag e la pagina GitHub Release](htt
 ## DEC-018 — Approvazione del piano 0.3.0
 
 Il Product Owner ha approvato il perimetro del [piano 0.3.0](releases/0.3.0/piano.md) con le scadenze per attività (CR-008) e l’apertura e lo spostamento da tastiera (CR-002). L’avvio dello sviluppo attende un’autorizzazione esplicita.
+
+## DEC-019 — Inclusione della CR-009 nella 0.3.0
+
+Il 5 dicembre 2026 il Product Owner ha approvato l’inclusione di [File → Recenti (CR-009)](backlog.md#cr-009--recenti-nel-menu-file) nel [piano 0.3.0](releases/0.3.0/piano.md), insieme alle CR-008 e CR-002. Il ripristino automatico della sessione resta da pianificare. L’avvio dello sviluppo attende un’autorizzazione esplicita.
+
+## DEC-020 — Avvio della 0.3.0
+
+Il 6 dicembre 2026 il Product Owner ha richiesto «Esegui il piano». L’avvio riguarda le CR-002, CR-008 e CR-009 approvate in DEC-018 e DEC-019. Lo sviluppo è partito sul ramo locale `release/0.3` dalla base `0e48f9deb5ae9bcecfeb8b6b6ed4b449c2e080a4`, coincidente con il `main` verificato su GitHub.
+
+## DEC-021 — Accettazione funzionale della 0.3.0
+
+Il 6 dicembre 2026 il Product Owner ha accettato in L4 la candidata `5b534e5d202b16fc29b81c4744ed1e5ba287f751` del ramo locale `release/0.3` per le CR-002, CR-008 e CR-009. La pubblicazione richiede un’autorizzazione separata. [Rapporto di collaudo](releases/0.3.0/collaudo.md#accettazione-funzionale-l4)
+
+## DEC-022 — Consolidamento e pubblicazione della 0.3.0
+
+Il 6 dicembre 2026 il Product Owner ha autorizzato il consolidamento e la pubblicazione della candidata accettata in DEC-021. Il mandato comprende l’integrazione su `main`, il tag `v0.3.0` e la GitHub Release.

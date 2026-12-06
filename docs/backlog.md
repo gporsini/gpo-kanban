@@ -1,19 +1,20 @@
 # Backlog — GPO Kanban
 
-Aggiornato: 4 dicembre 2026.
+Aggiornato il 6 dicembre 2026.
 
 Le CR da CR-001 a CR-004 derivano dallo scouting di applicazioni Kanban per Linux. L'approvazione è registrata in [DEC-006](registro-decisioni.md#dec-006--esiti-dello-scouting-linux). Il perimetro iniziale del prodotto è descritto nei [requisiti](requisiti.md). Le CR-003, CR-005 e CR-006 sono incluse nella 0.2.0 pubblicata e sono state accettate in L4 sulla candidata `d34734b1f28379a8b145171dcdf820c0a823041e`. [Rapporto di collaudo](releases/0.2.0/collaudo.md#accettazione-funzionale-l4)
 
 | CR | Titolo | Priorità | Stato | Release | Dipendenze |
 |---|---|---|---|---|---|
 | CR-001 | Inserimento rapido nella colonna | Prima release | RILASCIATA | 0.1.0 | Creazione di un'attività, REQ-007 |
-| CR-002 | Apertura e spostamento da tastiera | Piano approvato | PIANIFICATA | [0.3.0](releases/0.3.0/piano.md) | Spostamento tra colonne, REQ-004 |
+| CR-002 | Apertura e spostamento da tastiera | Piano approvato | ACCETTATA | [0.3.0](releases/0.3.0/piano.md) | Spostamento tra colonne, REQ-004 |
 | CR-003 | Conteggio delle attività per colonna | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Colonne fisse, REQ-002 |
 | CR-004 | Incolla elenco come attività | Dopo aver provato l'inserimento rapido | APERTA | Da assegnare | CR-001 e Annulla, REQ-010 |
 | CR-005 | Menu Info | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Versione applicativa |
 | CR-006 | Uniformare l’installazione utente su Fedora | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Nessuna |
 | CR-007 | App Android per GPO Kanban | Da assegnare | APERTA | Da assegnare | [Formato Markdown delle board](formato-markdown.md) |
-| CR-008 | Data di scadenza per attività | Piano approvato | PIANIFICATA | [0.3.0](releases/0.3.0/piano.md) | Modifica attività (REQ-007), compressione (REQ-008), archivio (REQ-011) e [formato Markdown delle board](formato-markdown.md) |
+| CR-008 | Data di scadenza per attività | Piano approvato | ACCETTATA | [0.3.0](releases/0.3.0/piano.md) | Modifica attività (REQ-007), compressione (REQ-008), archivio (REQ-011) e [formato Markdown delle board](formato-markdown.md) |
+| CR-009 | Recenti nel menu File | Piano approvato | ACCETTATA | [0.3.0](releases/0.3.0/piano.md) | Apertura delle board (REQ-009), elenco dei file recenti (REQ-013) |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -29,7 +30,7 @@ Verifica prevista: inserire due titoli consecutivi nella stessa colonna usando `
 
 ## CR-002 — Apertura e spostamento da tastiera
 
-Con una scheda selezionata e il focus visibile, `Invio` apre la finestra di modifica. Due scorciatoie da definire spostano l'attività nella colonna adiacente a sinistra o a destra, usando la stessa operazione dello spostamento grafico.
+Con una scheda selezionata e il focus visibile, `Invio` apre la finestra di modifica. `Ctrl+Maiusc+←` e `Ctrl+Maiusc+→` spostano l'attività in fondo alla colonna adiacente, usando la stessa operazione dello spostamento grafico.
 
 Verifica prevista: selezionare una scheda con la tastiera, aprirla e spostarla in entrambe le direzioni. Ai bordi della board, la scorciatoia verso l'esterno lascia l'attività nella colonna corrente.
 
@@ -82,3 +83,13 @@ Salvare la data nel file della board in formato `AAAA-MM-GG`, con il commento `<
 - Aprire una board esistente. Impostare, modificare e cancellare una scadenza. Dopo il salvataggio e la riapertura, verificare sia la persistenza della data sia l’assenza del metadato quando la scadenza è stata rimossa.
 - Verificare scadenze passate, odierne e future in **To Do** e **In Progress**, con riquadri espansi e compressi e almeno un colore personalizzato. Una scheda senza scadenza non aggiunge una riga vuota.
 - Spostare una scheda scaduta in **Done**, archiviarla e ripristinarla. Verificare che la data si conservi in tutti i passaggi e che in **Done** e in **Archivio** compaia senza indicazione di ritardo.
+
+## CR-009 — Recenti nel menu File
+
+Aggiungere **File → Recenti** subito dopo **Apri** per riaprire rapidamente le board già usate. Elencare le board aperte con successo, dalla più recente alla meno recente, senza duplicati. Conservare l’elenco tra gli avvii dell’applicazione. Se la board selezionata è già aperta, attivare la scheda esistente. Se il file non è più disponibile, avvisare l’utente.
+
+**Criteri di accettazione**
+
+- Aprire due board, riaprire la prima e riavviare l’applicazione. Verificare che entrambe compaiano una sola volta in **File → Recenti** e che la prima sia in cima.
+- Selezionare una board dall’elenco e verificarne l’apertura. Selezionarla di nuovo e verificare che si attivi la scheda già aperta.
+- Spostare un file presente nell’elenco e selezionarlo. Verificare che l’app segnali il file mancante e resti utilizzabile.

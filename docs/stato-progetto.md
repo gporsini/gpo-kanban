@@ -1,6 +1,6 @@
 # Stato progetto — GPO Kanban
 
-Aggiornato il 4 dicembre 2026.
+Aggiornato il 6 dicembre 2026.
 
 ## Situazione
 
@@ -13,11 +13,13 @@ Aggiornato il 4 dicembre 2026.
 
 ## Piano e autorizzazioni
 
-- [Piano 0.3.0](releases/0.3.0/piano.md) approvato il 4 dicembre in [DEC-018](registro-decisioni.md#dec-018--approvazione-del-piano-030). Avvio in attesa di autorizzazione.
+- [Piano 0.3.0](releases/0.3.0/piano.md) approvato il 4 dicembre in [DEC-018](registro-decisioni.md#dec-018--approvazione-del-piano-030) ed esteso il 5 dicembre alla CR-009 in [DEC-019](registro-decisioni.md#dec-019--inclusione-della-cr-009-nella-030). Avvio autorizzato il 6 dicembre in [DEC-020](registro-decisioni.md#dec-020--avvio-della-030).
 - [Piano 0.2.0](releases/0.2.0/piano.md) approvato il 3 dicembre in [DEC-013](registro-decisioni.md#dec-013--approvazione-del-piano-020) ed esteso il 4 dicembre alla CR-006 in [DEC-014](registro-decisioni.md#dec-014--inclusione-della-cr-006-nella-020). Avvio autorizzato il 4 dicembre in [DEC-015](registro-decisioni.md#dec-015--avvio-della-020).
 - [Piano 0.1.0](releases/0.1.0/piano.md) approvato il 26 novembre e avviato il 3 dicembre su richiesta del Product Owner. Riferimenti in [DEC-009 e DEC-010](registro-decisioni.md#dec-009--approvazione-del-piano-010).
 - Il mandato del 26 novembre riguardava l'inizializzazione documentale del remoto. Lo sviluppo e il collaudo di dicembre si sono svolti nel clone di lavoro.
 - Accettazione funzionale confermata dal Product Owner il 3 dicembre in [DEC-011](registro-decisioni.md#dec-011--accettazione-funzionale-della-010). Pubblicazione autorizzata in [DEC-012](registro-decisioni.md#dec-012--pubblicazione-della-010). L'installazione richiede autorizzazione separata.
+
+- Consolidamento e pubblicazione della 0.3.0 autorizzati il 6 dicembre in [DEC-022](registro-decisioni.md#dec-022--consolidamento-e-pubblicazione-della-030).
 
 ## Roadmap
 
@@ -25,12 +27,15 @@ Aggiornato il 4 dicembre 2026.
 |---|---|
 | 0.1.0 | Modello dati e formato Markdown, tre colonne e schede multiple, creazione, modifica ed eliminazione delle attività, inserimento rapido in colonna (CR-001), colori e checklist, trascinamento con indicatore, compressione ed espansione, autosalvataggio sicuro, Annulla/Ripristina e guida operativa. |
 | 0.2.0 | Archivio, ricerca nella board attiva, conteggi per colonna (CR-003), menu Info (CR-005) e installazione standard per utente su Fedora GNOME (CR-006). |
-| 0.3.0 | Data di scadenza per attività (CR-008) e apertura e spostamento da tastiera (CR-002). |
+| 0.3.0 | Data di scadenza per attività (CR-008), apertura e spostamento da tastiera (CR-002) e **File → Recenti** (CR-009). |
 | 1.0.0 | Requisiti residui, rifinitura dell'interfaccia, correzioni emerse dall'uso e collaudo complessivo. |
 
-Duplicazione, ulteriori comandi contestuali, file recenti, ripristino della sessione e CR-004 restano da assegnare. La CR-007 Android è prevista in un piano dedicato. I contenuti della 1.0.0 restano una proposta.
+Duplicazione, ulteriori comandi contestuali, ripristino della sessione e CR-004 restano da assegnare. La CR-007 Android è prevista in un piano dedicato. I contenuti della 1.0.0 restano una proposta.
 
 ## Verifiche e prossimo passo
+
+- Candidata 0.3.0 sul ramo locale `release/0.3`, SHA `5b534e5d202b16fc29b81c4744ed1e5ba287f751`. Base allineata al `main` verificato su GitHub all’avvio. La seconda revisione indipendente ha confermato la chiusura di entrambi i rilievi della CR-008. I 30 test passano offscreen e su Wayland. Integrazione Fedora verificata con board 0.2.0 e profilo temporaneo. [Rapporto di collaudo 0.3.0](releases/0.3.0/collaudo.md)
+- Collaudo grafico L3 superato con automazione Qt su GNOME/Wayland. Prova con dispositivi fisici non eseguita. Il Product Owner ha accettato in L4 la stessa candidata il 6 dicembre 2026. [Accettazione L4](registro-decisioni.md#dec-021--accettazione-funzionale-della-030).
 
 - 20 test automatici passati sulla candidata con la correzione del colore. Avvio offline verificato sulla stessa candidata. Le verifiche Fedora di lettura, scrittura e diff Markdown sono documentate nelle prove precedenti. Evidenze nel [rapporto di collaudo](releases/0.1.0/collaudo.md).
 - La terza revisione indipendente ha confermato la correzione del difetto residuo con U+2029 su `acb9e61`, anche dopo Annulla, Ripristina e riapertura della board. L3 concluso con esito positivo su GNOME/Wayland dopo la correzione del riempimento dei riquadri. Il Product Owner ha accettato in L4 la candidata `5c6caedf74776a77610d21b066c73fae3f4c7dc8`. La release è disponibile su GitHub e l'archivio sorgente è stato scaricato e verificato.

@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import QCoreApplication, QEvent, QMimeData, QPoint, QPointF, QSettings, Qt, QTimer
+from PySide6.QtCore import QCoreApplication, QEvent, QMimeData, QPoint, QPointF, QRect, QSettings, Qt, QTimer
 from PySide6.QtGui import QColor, QDragMoveEvent, QDropEvent, QPalette, QTextCursor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QLabel, QLineEdit, QMessageBox, QProgressBar, QTextBrowser
@@ -341,6 +341,39 @@ class WindowTests(unittest.TestCase):
                 margin = round(5 * image.devicePixelRatio())
                 for x in (margin, image.width() - margin - 1):
                     self.assertEqual(image.pixelColor(x, image.height() // 2), QColor("#4A90E2"))
+
+    def test_card_titles_have_contrast_in_dark_palette(self):
+        palette = self.app.palette()
+        self.addCleanup(self.app.setPalette, palette)
+        dark = QPalette(palette)
+        for role, color in ((QPalette.ColorRole.Base, "#242424"), (QPalette.ColorRole.Window, "#242424"),
+                            (QPalette.ColorRole.Text, "white"), (QPalette.ColorRole.WindowText, "white")):
+            dark.setColor(role, QColor(color))
+        self.app.setPalette(dark)
+        original = self.path.read_text()
+        self.path.write_text(original + "\n### Tema scuro\n<!-- gpo-color: #17324d -->\n")
+        self.window.open_path(self.path)
+        for index, background, foreground in ((0, "#4a90e2", "#000000"), (1, "#ffffff", "#000000"),
+                                              (2, "#17324d", "#ffffff")):
+            cards = self.window.active.columns[index].cards
+            item = cards.item(0)
+            title = cards.itemWidget(item).findChild(DragTitle)
+            area = QRect(title.mapTo(cards.viewport(), QPoint(0, 0)), title.size())
+            for selected in (False, True):
+                with self.subTest(background=background, selected=selected):
+                    if selected:
+                        cards.setFocus()
+                        cards.setCurrentItem(item)
+                    else:
+                        self.window.tabs.tabBar().setFocus()
+                        cards.clearSelection()
+                    QApplication.processEvents()
+                    self.assertEqual(item.isSelected(), selected)
+                    image = cards.viewport().grab(area).toImage()
+                    colors = {image.pixelColor(x, y).name()
+                              for y in range(image.height()) for x in range(image.width())}
+                    self.assertIn(background, colors)
+                    self.assertIn(foreground, colors)
 
     def test_search_archive_counts_and_about(self):
         other = self.path.with_name("altra.md")

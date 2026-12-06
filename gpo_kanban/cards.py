@@ -412,7 +412,12 @@ class Column(QWidget):
             widget.setObjectName("kanbanCard")
             widget.setStyleSheet(
                 f"QFrame#kanbanCard {{ background-color: {background.name()}; border: 1px solid palette(mid); }}"
+                f"QFrame#kanbanCard QLabel, QFrame#kanbanCard QCheckBox {{ color: {foreground.name()}; }}"
             )
+        else:
+            palette.setColor(QPalette.ColorRole.Window, QColor("white"))
+            widget.setAutoFillBackground(True)
+        palette.setColor(QPalette.ColorRole.Text, foreground)
         palette.setColor(QPalette.ColorRole.WindowText, foreground)
         widget.setPalette(palette)
 

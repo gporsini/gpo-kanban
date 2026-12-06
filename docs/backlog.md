@@ -17,6 +17,8 @@ Le CR-002, CR-008 e CR-009 sono incluse nella [0.3.0 pubblicata](https://github.
 | CR-007 | App Android per GPO Kanban | Da assegnare | APERTA | Da assegnare | [Formato Markdown delle board](formato-markdown.md) |
 | CR-008 | Data di scadenza per attività | Piano approvato | RILASCIATA | [0.3.0](releases/0.3.0/piano.md) | Modifica attività (REQ-007), compressione (REQ-008), archivio (REQ-011) e [formato Markdown delle board](formato-markdown.md) |
 | CR-009 | Recenti nel menu File | Piano approvato | RILASCIATA | [0.3.0](releases/0.3.0/piano.md) | Apertura delle board (REQ-009), elenco dei file recenti (REQ-013) |
+| CR-010 | Ripristinare lo sfondo bianco della board | Piano approvato | ACCETTATA | [0.3.1](releases/0.3.1/piano.md) | Vista della board (REQ-002) |
+| CR-011 | Verificare la fluidità del trascinamento | Prima verifica della 0.3.1 | ACCETTATA | [0.3.1](releases/0.3.1/piano.md), correzione se riproducibile | Trascinamento e indicatore di inserimento (REQ-004) |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -95,3 +97,16 @@ Aggiungere **File → Recenti** subito dopo **Apri** per riaprire rapidamente le
 - Aprire due board, riaprire la prima e riavviare l’applicazione. Verificare che entrambe compaiano una sola volta in **File → Recenti** e che la prima sia in cima.
 - Selezionare una board dall’elenco e verificarne l’apertura. Selezionarla di nuovo e verificare che si attivi la scheda già aperta.
 - Spostare un file presente nell’elenco e selezionarlo. Verificare che l’app segnali il file mancante e resti utilizzabile.
+
+## CR-010 — Ripristinare lo sfondo bianco della board
+
+Ripristinare il bianco nell’area delle tre colonne dietro le schede. Verificare su Fedora GNOME che lo sfondo sia bianco sia in una board vuota sia in una popolata, che i testi restino leggibili e che le schede mantengano il colore scelto dall’utente.
+
+## CR-011 — Verificare la fluidità del trascinamento
+
+Il Product Owner segnala un rallentamento del trascinamento nella 0.3.0. Riprodurre il comportamento con il mouse su Fedora GNOME/Wayland, confrontando 0.2.0 e 0.3.0 con la stessa board e lo stesso ambiente. Verificare separatamente il trascinamento e il rilascio, sia per il riordino nella stessa colonna sia per lo spostamento tra colonne. Documentare le condizioni di riproduzione e correggere il rallentamento se confermato.
+
+**Criteri di accettazione**
+
+- Ripetere le prove su una board con poche attività e su una popolata. Se il rallentamento è riprodotto, verificare sulla candidata che l’indicatore blu segua il puntatore durante il trascinamento senza il ritardo osservato e che il rilascio posizioni la scheda nel punto indicato.
+- Registrare versioni, ambiente ed esito del confronto, anche se il rallentamento non si riproduce.

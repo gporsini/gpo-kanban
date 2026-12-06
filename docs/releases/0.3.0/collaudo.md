@@ -82,3 +82,11 @@ Gli esiti L3 si riferiscono alle prove automatizzate Qt su Wayland. La prova con
 ## Verifica della pubblicazione
 
 La [GitHub Release 0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.0) è pubblica dal 6 dicembre 2026. Il tag remoto `v0.3.0` risolve a `b9aa3bcc66273e994f5141070d3fe55375d65cfb`, con codice e test identici alla candidata accettata. L’archivio sorgente scaricato da GitHub corrisponde al contenuto del tag. Nell’archivio, l’applicazione dichiara la versione 0.3.0 e passano tutti i 30 test offscreen.
+
+## Verifica dell’installazione su Fedora
+
+Installazione autorizzata ed eseguita il 6 dicembre 2026 su Fedora Workstation 45 dal tag `v0.3.0` (`b9aa3bcc66273e994f5141070d3fe55375d65cfb`). L’installatore per utente ha aggiornato il lanciatore GNOME, conservando la copia 0.2.0 e il lanciatore precedente.
+
+- I sorgenti installati, il lanciatore Python e l’icona corrispondono ai file del tag. La copia installata dichiara GPO Kanban 0.3.0.
+- Il file desktop passa `desktop-file-validate`. GIO rileva una sola voce visibile **GPO Kanban**. Avviata da questa voce, la copia installata apre una finestra sulla sessione Wayland con l’identificativo `io.github.gporsini.GpoKanban`.
+- Verificata anche l’apertura di una board Markdown temporanea dalla copia installata. La prova ha usato preferenze temporanee.

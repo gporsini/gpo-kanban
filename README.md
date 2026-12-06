@@ -1,6 +1,6 @@
 # GPO Kanban
 
-Applicazione desktop per gestire board Kanban salvate come file Markdown. La [versione 0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.0) gestisce più board in schede, ciascuna con le colonne **To Do**, **In Progress** e **Done**.
+Applicazione desktop per gestire board Kanban salvate come file Markdown. La [versione 0.3.1](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.1) gestisce più board in schede, ciascuna con le colonne **To Do**, **In Progress** e **Done**.
 
 ## Avvio dal clone
 
@@ -16,7 +16,7 @@ Per aprire una board direttamente, passare il percorso come argomento. Per prova
 
 ## Installazione per utente su Fedora GNOME
 
-Con i pacchetti Fedora indicati sopra, eseguire dalla cartella dei sorgenti della 0.3.0:
+Con i pacchetti Fedora indicati sopra, eseguire dalla cartella dei sorgenti della 0.3.1:
 
 ```bash
 /usr/bin/python3 install-fedora.py
@@ -41,6 +41,7 @@ I test Qt usano il backend offscreen per impostazione predefinita. In una sessio
 - [Piano 0.1.0](docs/releases/0.1.0/piano.md)
 - [Piano 0.2.0](docs/releases/0.2.0/piano.md)
 - [Piano 0.3.0](docs/releases/0.3.0/piano.md)
+- [Note di rilascio 0.3.1](docs/releases/0.3.1/note-di-rilascio.md)
 - [Note di rilascio 0.3.0](docs/releases/0.3.0/note-di-rilascio.md)
 - [Note di rilascio 0.1.0](docs/releases/0.1.0/note-di-rilascio.md)
 - [Architettura](docs/architettura.md)

@@ -122,3 +122,24 @@ Il 6 dicembre 2026 il Product Owner ha accettato in L4 la candidata `5b534e5d202
 Il 6 dicembre 2026 il Product Owner ha autorizzato il consolidamento e la pubblicazione della candidata accettata in DEC-021. Il mandato comprende l’integrazione su `main`, il tag `v0.3.0` e la GitHub Release.
 
 Pubblicazione verificata il 6 dicembre 2026 alle 14:14 CET. Il tag remoto `v0.3.0` punta a `b9aa3bcc66273e994f5141070d3fe55375d65cfb` e contiene il codice accettato in DEC-021. Verificate la [GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.0) e la corrispondenza dell’archivio sorgente al tag.
+
+## DEC-023 — Installazione personale della 0.3.0 su Fedora
+
+Il 6 dicembre 2026 il Product Owner ha autorizzato l’installazione della 0.3.0. Il profilo personale Fedora è stato aggiornato dal tag `v0.3.0` (`b9aa3bcc66273e994f5141070d3fe55375d65cfb`). [Verifica dell’installazione](releases/0.3.0/collaudo.md#verifica-dellinstallazione-su-fedora)
+
+## DEC-024 — Approvazione del piano 0.3.1
+
+Il 6 dicembre 2026 il Product Owner ha approvato il [piano 0.3.1](releases/0.3.1/piano.md). La verifica del trascinamento (CR-011) ha precedenza sul ripristino dello sfondo bianco (CR-010). Se il rallentamento non si riproduce, la 0.3.1 può uscire con la CR-010 e la CR-011 resta aperta con le prove documentate. L’avvio dello sviluppo attende autorizzazione.
+
+## DEC-025 — Avvio della 0.3.1
+
+Il 6 dicembre 2026 il Product Owner ha richiesto «Esegui il piano». L’avvio riguarda le CR-011 e CR-010 approvate in DEC-024. Lo sviluppo è partito sul ramo locale `hotfix/0.3.1` dalla base `29d9f0dc82226cf1e01fc2d18f840584696b8c2f`, coincidente con il `main` verificato su GitHub.
+
+
+## DEC-026 — Accettazione funzionale della 0.3.1
+
+Il 6 dicembre 2026 il Product Owner ha accettato in L4 la candidata `b2fafd4fafbfe4901cd3d024f2caeb4959a25415` del ramo locale `hotfix/0.3.1` per le CR-010 e CR-011. La pubblicazione richiede un’autorizzazione separata. [Rapporto di collaudo](releases/0.3.1/collaudo.md#accettazione-funzionale-l4)
+
+## DEC-027 — Consolidamento e pubblicazione della 0.3.1
+
+Il 6 dicembre 2026 il Product Owner ha autorizzato il consolidamento e la pubblicazione della candidata accettata in DEC-026. Il mandato comprende l’integrazione su `main`, il tag `v0.3.1` e la GitHub Release.

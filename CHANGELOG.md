@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-12-06
+- Migliorato il trascinamento aggiornando solo le colonne coinvolte.
+- Ripristinato lo sfondo bianco delle colonne e il contrasto dei titoli anche con palette scura.
+
+
 ## 0.3.0 — 2026-12-06
 - Scadenze facoltative nelle attività, visibili anche a scheda compressa e conservate nel Markdown.
 - Apertura della scheda con Invio e spostamento tra colonne con Ctrl+Maiusc+←/→.

@@ -12,8 +12,11 @@ Aggiornato il 6 dicembre 2026.
 - Installazione personale su Fedora confermata dal Product Owner il `2026-12-03`. Verificati versione 0.1.0, corrispondenza del codice installato al tag `v0.1.0` e validità del file del lanciatore. Il Product Owner ha confermato il funzionamento del lanciatore GNOME con l'icona gialla e la K.
 - Il 4 dicembre 2026 il Product Owner ha autorizzato l’allineamento e l’installazione della 0.2.0. Il clone era già allineato al `main` remoto (`b68074341598396982920364c741f84c8b87a2e8`). Aggiornato il profilo Fedora personale dal tag `v0.2.0` (`755b8f325fc455259498dfd5e3b909d35a6eb516`). Verificati i file installati, la versione 0.2.0, l’unica voce GNOME e l’avvio su Wayland tramite il lanciatore. Conservati la copia della 0.1.0 e il suo lanciatore di riserva.
 
+- Il 6 dicembre 2026 è stata installata la 0.3.0 nel profilo Fedora personale dal tag pubblicato. Verificati versione, corrispondenza dei file al tag, unica voce GNOME e avvio su Wayland. Conservati la copia 0.2.0 e il suo lanciatore di riserva. [DEC-023](registro-decisioni.md#dec-023--installazione-personale-della-030-su-fedora)
+
 ## Piano e autorizzazioni
 
+- [Piano 0.3.1](releases/0.3.1/piano.md) approvato il 6 dicembre in [DEC-024](registro-decisioni.md#dec-024--approvazione-del-piano-031). Avvio autorizzato in [DEC-025](registro-decisioni.md#dec-025--avvio-della-031).
 - [Piano 0.3.0](releases/0.3.0/piano.md) approvato il 4 dicembre in [DEC-018](registro-decisioni.md#dec-018--approvazione-del-piano-030) ed esteso il 5 dicembre alla CR-009 in [DEC-019](registro-decisioni.md#dec-019--inclusione-della-cr-009-nella-030). Avvio autorizzato il 6 dicembre in [DEC-020](registro-decisioni.md#dec-020--avvio-della-030).
 - [Piano 0.2.0](releases/0.2.0/piano.md) approvato il 3 dicembre in [DEC-013](registro-decisioni.md#dec-013--approvazione-del-piano-020) ed esteso il 4 dicembre alla CR-006 in [DEC-014](registro-decisioni.md#dec-014--inclusione-della-cr-006-nella-020). Avvio autorizzato il 4 dicembre in [DEC-015](registro-decisioni.md#dec-015--avvio-della-020).
 - [Piano 0.1.0](releases/0.1.0/piano.md) approvato il 26 novembre e avviato il 3 dicembre su richiesta del Product Owner. Riferimenti in [DEC-009 e DEC-010](registro-decisioni.md#dec-009--approvazione-del-piano-010).
@@ -29,13 +32,14 @@ Aggiornato il 6 dicembre 2026.
 | 0.1.0 | Modello dati e formato Markdown, tre colonne e schede multiple, creazione, modifica ed eliminazione delle attività, inserimento rapido in colonna (CR-001), colori e checklist, trascinamento con indicatore, compressione ed espansione, autosalvataggio sicuro, Annulla/Ripristina e guida operativa. |
 | 0.2.0 | Archivio, ricerca nella board attiva, conteggi per colonna (CR-003), menu Info (CR-005) e installazione standard per utente su Fedora GNOME (CR-006). |
 | 0.3.0 | Data di scadenza per attività (CR-008), apertura e spostamento da tastiera (CR-002) e **File → Recenti** (CR-009). |
+| 0.3.1 | Verifica del trascinamento e correzione se il rallentamento si riproduce (CR-011). Ripristino dello sfondo bianco della board (CR-010). |
 | 1.0.0 | Requisiti residui, rifinitura dell'interfaccia, correzioni emerse dall'uso e collaudo complessivo. |
 
 Duplicazione, ulteriori comandi contestuali, ripristino della sessione e CR-004 restano da assegnare. La CR-007 Android è prevista in un piano dedicato. I contenuti della 1.0.0 restano una proposta.
 
 ## Verifiche e prossimo passo
 
-- L’installazione nel profilo Fedora personale richiede autorizzazione separata.
+- Candidata 0.3.1 sul ramo locale `hotfix/0.3.1`, SHA `b2fafd4fafbfe4901cd3d024f2caeb4959a25415`. Verificati il miglioramento del trascinamento, lo sfondo bianco e la correzione della leggibilità con palette scura. La seconda revisione indipendente ha chiuso il rilievo CR-010. La seconda revisione indipendente è superata e il Product Owner ha accettato la candidata in L4. Consolidamento e pubblicazione autorizzati in [DEC-027](registro-decisioni.md#dec-027--consolidamento-e-pubblicazione-della-031). [Rapporto di collaudo 0.3.1](releases/0.3.1/collaudo.md)
 
 - Candidata 0.3.0 sul ramo locale `release/0.3`, SHA `5b534e5d202b16fc29b81c4744ed1e5ba287f751`. Base allineata al `main` verificato su GitHub all’avvio. La seconda revisione indipendente ha confermato la chiusura di entrambi i rilievi della CR-008. I 30 test passano offscreen e su Wayland. Integrazione Fedora verificata con board 0.2.0 e profilo temporaneo. [Rapporto di collaudo 0.3.0](releases/0.3.0/collaudo.md)
 - Collaudo grafico L3 superato con automazione Qt su GNOME/Wayland. Prova con dispositivi fisici non eseguita. Il Product Owner ha accettato in L4 la stessa candidata il 6 dicembre 2026. [Accettazione L4](registro-decisioni.md#dec-021--accettazione-funzionale-della-030).

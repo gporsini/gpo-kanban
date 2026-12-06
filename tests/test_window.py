@@ -10,7 +10,7 @@ from unittest.mock import patch
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtCore import QCoreApplication, QEvent, QMimeData, QPoint, QPointF, QSettings, Qt, QTimer
-from PySide6.QtGui import QColor, QDragMoveEvent, QDropEvent, QTextCursor
+from PySide6.QtGui import QColor, QDragMoveEvent, QDropEvent, QPalette, QTextCursor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QLabel, QLineEdit, QMessageBox, QProgressBar, QTextBrowser
 
@@ -311,6 +311,23 @@ class WindowTests(unittest.TestCase):
         self.assertEqual(opened, ["Cerca nella board"] * 10 + ["Archivio"] * 10)
         self.assertEqual(view.findChildren(CardBrowser), [])
 
+    def test_column_background_is_white_with_or_without_cards(self):
+        dark = self.window.palette()
+        dark.setColor(QPalette.ColorRole.Base, QColor("#242424"))
+        dark.setColor(QPalette.ColorRole.WindowText, QColor("white"))
+        self.window.setPalette(dark)
+        self.window.new()
+        self.window.open_path(self.path)
+        for view in self.window.views():
+            self.window.tabs.setCurrentWidget(view)
+            QApplication.processEvents()
+            for column in view.columns:
+                image = column.cards.viewport().grab().toImage()
+                self.assertEqual(image.pixelColor(image.width() // 2, image.height() - 3), QColor("white"))
+        cards = self.window.active.columns[1].cards
+        title = cards.itemWidget(cards.item(0)).findChild(DragTitle)
+        self.assertEqual(title.palette().color(QPalette.ColorRole.WindowText), QColor("black"))
+
     def test_card_color_fills_the_card_interior(self):
         self.window.open_path(self.path)
         view = self.window.active
@@ -374,6 +391,8 @@ class WindowTests(unittest.TestCase):
         view = self.window.active
         original = view.columns[0].cards
         target = view.columns[2].cards
+        untouched = view.columns[1].cards
+        untouched_widget = untouched.itemWidget(untouched.item(0))
         title = original.itemWidget(original.item(0)).findChild(DragTitle)
         mime = QMimeData()
         mime.setData(CARD_MIME, b"card")
@@ -393,8 +412,14 @@ class WindowTests(unittest.TestCase):
         QApplication.processEvents()
         self.assertFalse(target.line.isVisible())
         self.assertEqual(target.count(), 1)
+        self.assertIs(untouched.itemWidget(untouched.item(0)), untouched_widget)
         self.assertFalse(Document(self.path).board.columns[0])
         external = EXAMPLE.read_bytes()
+        moved = self.path.read_bytes()
+        self.window.undo.trigger()
+        self.assertEqual(self.path.read_bytes(), external)
+        self.window.redo.trigger()
+        self.assertEqual(self.path.read_bytes(), moved)
         self.path.write_bytes(external)
         self.window.check_files()
         self.assertTrue(view.notice.isVisible())

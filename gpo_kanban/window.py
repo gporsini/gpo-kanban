@@ -138,10 +138,11 @@ class BoardView(QWidget):
         layout.addLayout(columns, 1)
         self.refresh()
 
-    def refresh(self):
+    def refresh(self, previous=None):
         self.title.setText(self.document.board.title)
         for column, cards in zip(self.columns, self.document.board.columns):
-            column.populate(cards)
+            if previous is None or cards != previous.columns[column.index]:
+                column.populate(cards)
         self.update_status()
 
     def update_status(self):
@@ -158,8 +159,9 @@ class BoardView(QWidget):
         self.window.update_tab(self)
 
     def apply(self, board):
+        previous = self.document.board
         if self.document.apply(board):
-            self.refresh()
+            self.refresh(previous)
             self.window.autosave(self)
 
     def history(self, redo=False):

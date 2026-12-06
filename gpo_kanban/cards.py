@@ -211,7 +211,9 @@ class CardList(QListWidget):
         self.setAcceptDrops(True)
         self.viewport().setAcceptDrops(True)
         self.setSpacing(4)
-        self.setStyleSheet("QListWidget:focus::item:selected { background: palette(highlight); }")
+        palette = self.palette()
+        palette.setColor(QPalette.ColorRole.Base, QColor("white"))
+        self.setPalette(palette)
         self.setVerticalScrollMode(QListWidget.ScrollMode.ScrollPerPixel)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.line = QFrame(self.viewport())
@@ -397,19 +399,22 @@ class Column(QWidget):
         loc = self.index, index
         widget = QFrame()
         widget.setFrameShape(QFrame.Shape.StyledPanel)
+        palette = widget.palette()
+        foreground = QColor("black")
         if card.color:
-            palette = widget.palette()
             background = QColor(card.color)
             luminance = sum(weight * (value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4)
                             for weight, value in zip((.2126, .7152, .0722),
                                                      (background.redF(), background.greenF(), background.blueF())))
-            palette.setColor(QPalette.ColorRole.WindowText, QColor("white" if luminance < .179 else "black"))
-            widget.setPalette(palette)
+            if luminance < .179:
+                foreground = QColor("white")
             # The styled panel can paint over the palette's background.
             widget.setObjectName("kanbanCard")
             widget.setStyleSheet(
                 f"QFrame#kanbanCard {{ background-color: {background.name()}; border: 1px solid palette(mid); }}"
             )
+        palette.setColor(QPalette.ColorRole.WindowText, foreground)
+        widget.setPalette(palette)
 
         layout = QVBoxLayout(widget)
         row = QHBoxLayout()

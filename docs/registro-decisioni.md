@@ -165,3 +165,5 @@ Il 7 dicembre 2026 il Product Owner ha accettato in L4 la candidata `c984c28c507
 ## DEC-032 — Pubblicazione della 0.4.0
 
 Il 7 dicembre 2026 il Product Owner ha autorizzato la pubblicazione della candidata accettata in DEC-031, inclusi integrazione su `main`, tag e GitHub Release.
+
+Pubblicazione verificata il 7 dicembre 2026. Il tag remoto `v0.4.0` punta a `60cbeaf73ab01f1dc15e81d67790fd294e91ad5f`. Verificate la GitHub Release e la corrispondenza dell’archivio sorgente al tag.

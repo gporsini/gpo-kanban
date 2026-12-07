@@ -32,4 +32,4 @@ Ramo locale `release/0.4`, base `c9dd908fc7257d328445356ce4d86c1ab9a4190f`. Cand
 | L3 | Su Fedora GNOME/Wayland, provare entrambi i comandi con due board aperte. Verificare che agiscano nella board e colonna attese e che il normale incolla nei campi di testo continui a funzionare. |
 | L4 | Accettazione funzionale del Product Owner sulla candidata identificata dallo SHA, dopo il collaudo tecnico. |
 
-Le verifiche tecniche e la prova con appunti Wayland sono documentate nel [rapporto di collaudo](collaudo.md). Il Product Owner ha accettato la candidata in [L4](collaudo.md#accettazione-funzionale-l4) il 7 dicembre 2026. La pubblicazione attende autorizzazione.
+Le verifiche tecniche e la prova con appunti Wayland sono documentate nel [rapporto di collaudo](collaudo.md). Il Product Owner ha accettato la candidata in [L4](collaudo.md#accettazione-funzionale-l4) il 7 dicembre 2026. La release 0.4.0 è stata pubblicata il 7 dicembre 2026 con tag `v0.4.0` su `60cbeaf73ab01f1dc15e81d67790fd294e91ad5f`.

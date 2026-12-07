@@ -4,6 +4,8 @@ Aggiornato il 7 dicembre 2026.
 
 ## Situazione
 
+- Versione stabile: [0.4.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.4.0), pubblicata il 7 dicembre 2026. Tag `v0.4.0` su `60cbeaf73ab01f1dc15e81d67790fd294e91ad5f`. Archivio sorgente verificato rispetto al tag, 35 test offscreen superati.
+
 - Versione stabile: [0.3.1](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.1), pubblicata il 6 dicembre 2026 su `main`. Il tag `v0.3.1` punta a `e8cd4a00e227bd5016d04b737155f3acd8429ca6`. Verificati pagina Release, archivio sorgente e corrispondenza al codice accettato in L4.
 - Versione precedente: [0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.0), pubblicata il 6 dicembre 2026 su `main`. Il tag `v0.3.0` punta a `b9aa3bcc66273e994f5141070d3fe55375d65cfb`.
 - Versione precedente: [0.2.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.2.0), pubblicata il 4 dicembre 2026 su `main`. Il tag `v0.2.0` punta a `755b8f325fc455259498dfd5e3b909d35a6eb516` e contiene il codice applicativo accettato in L4. L’archivio sorgente è stato scaricato e verificato.
@@ -43,7 +45,7 @@ Ulteriori comandi contestuali e ripristino della sessione restano da assegnare. 
 
 ## Verifiche e prossimo passo
 
-- Candidata 0.4.0 sul ramo locale `release/0.4`, SHA `c984c28c507c69ab705b9f4bf11cd3ac4c3eee91` (CR-004 e CR-012). Revisione indipendente confermata in DEC-030. Test automatici passati offscreen e su GNOME/Wayland. Verificati la riapertura di una board 0.3.1 su Fedora e l’incolla da appunti Wayland con due board aperte. Accettazione L4 acquisita il 7 dicembre in [DEC-031](registro-decisioni.md#dec-031--accettazione-funzionale-della-040). La pubblicazione attende autorizzazione. [Rapporto di collaudo 0.4.0](releases/0.4.0/collaudo.md)
+- Candidata 0.4.0 sul ramo locale `release/0.4`, SHA `c984c28c507c69ab705b9f4bf11cd3ac4c3eee91` (CR-004 e CR-012). Revisione indipendente confermata in DEC-030. Test automatici passati offscreen e su GNOME/Wayland. Verificati la riapertura di una board 0.3.1 su Fedora e l’incolla da appunti Wayland con due board aperte. Accettazione L4 acquisita il 7 dicembre in [DEC-031](registro-decisioni.md#dec-031--accettazione-funzionale-della-040). Pubblicazione verificata in DEC-032. [Rapporto di collaudo 0.4.0](releases/0.4.0/collaudo.md)
 
 - La 0.3.1 è pubblicata su GitHub e il profilo Fedora personale richiede autorizzazione separata per l’installazione. Candidata accettata: `b2fafd4fafbfe4901cd3d024f2caeb4959a25415`. Il tag `v0.3.1` punta a `e8cd4a00e227bd5016d04b737155f3acd8429ca6`. [Rapporto di collaudo 0.3.1](releases/0.3.1/collaudo.md)
 

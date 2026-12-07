@@ -43,3 +43,7 @@ Il Product Owner ha confermato l’esito positivo della revisione e autorizzato 
 ## Accettazione funzionale L4
 
 Il 7 dicembre 2026 il Product Owner ha risposto «Confermo tutto OK» alla consegna per l’L4 delle CR-004 e CR-012 sulla candidata `c984c28c507c69ab705b9f4bf11cd3ac4c3eee91` del ramo locale `release/0.4`. La conferma si riferisce all’esito funzionale complessivo. [DEC-031](../../registro-decisioni.md#dec-031--accettazione-funzionale-della-040)
+
+## Verifica della pubblicazione
+
+Il 7 dicembre 2026 la GitHub Release e il tag `v0.4.0` sono stati verificati. L’archivio sorgente scaricato corrisponde al tag `60cbeaf73ab01f1dc15e81d67790fd294e91ad5f` e i 35 test passano offscreen dall’archivio.

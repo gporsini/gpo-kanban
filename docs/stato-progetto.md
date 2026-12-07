@@ -1,6 +1,6 @@
 # Stato progetto — GPO Kanban
 
-Aggiornato il 6 dicembre 2026.
+Aggiornato il 7 dicembre 2026.
 
 ## Situazione
 
@@ -17,7 +17,7 @@ Aggiornato il 6 dicembre 2026.
 
 ## Piano e autorizzazioni
 
-- [Piano 0.4.0](releases/0.4.0/piano.md) approvato il 6 dicembre in [DEC-028](registro-decisioni.md#dec-028--approvazione-del-piano-040). Avvio in attesa di autorizzazione.
+- [Piano 0.4.0](releases/0.4.0/piano.md) approvato il 6 dicembre in [DEC-028](registro-decisioni.md#dec-028--approvazione-del-piano-040). Avvio autorizzato il 7 dicembre in [DEC-029](registro-decisioni.md#dec-029--avvio-della-040).
 - [Piano 0.3.1](releases/0.3.1/piano.md) approvato il 6 dicembre in [DEC-024](registro-decisioni.md#dec-024--approvazione-del-piano-031). Avvio autorizzato in [DEC-025](registro-decisioni.md#dec-025--avvio-della-031).
 - [Piano 0.3.0](releases/0.3.0/piano.md) approvato il 4 dicembre in [DEC-018](registro-decisioni.md#dec-018--approvazione-del-piano-030) ed esteso il 5 dicembre alla CR-009 in [DEC-019](registro-decisioni.md#dec-019--inclusione-della-cr-009-nella-030). Avvio autorizzato il 6 dicembre in [DEC-020](registro-decisioni.md#dec-020--avvio-della-030).
 - [Piano 0.2.0](releases/0.2.0/piano.md) approvato il 3 dicembre in [DEC-013](registro-decisioni.md#dec-013--approvazione-del-piano-020) ed esteso il 4 dicembre alla CR-006 in [DEC-014](registro-decisioni.md#dec-014--inclusione-della-cr-006-nella-020). Avvio autorizzato il 4 dicembre in [DEC-015](registro-decisioni.md#dec-015--avvio-della-020).
@@ -42,6 +42,8 @@ Aggiornato il 6 dicembre 2026.
 Ulteriori comandi contestuali e ripristino della sessione restano da assegnare. La CR-007 Android è prevista in un piano dedicato. I contenuti della 1.0.0 restano una proposta.
 
 ## Verifiche e prossimo passo
+
+- CR-004 e CR-012 implementate nel clone di lavoro su `release/0.4`, base `c9dd908fc7257d328445356ce4d86c1ab9a4190f`. Test automatici passati offscreen e su GNOME/Wayland, con integrazione e riapertura di una board della 0.3.1 su Fedora. Revisione indipendente delle modifiche locali completata senza rilievi. Restano il mandato di commit per identificare la candidata, le prove grafiche interattive e l’accettazione L4. [Rapporto di collaudo 0.4.0](releases/0.4.0/collaudo.md)
 
 - La 0.3.1 è pubblicata su GitHub e il profilo Fedora personale richiede autorizzazione separata per l’installazione. Candidata accettata: `b2fafd4fafbfe4901cd3d024f2caeb4959a25415`. Il tag `v0.3.1` punta a `e8cd4a00e227bd5016d04b737155f3acd8429ca6`. [Rapporto di collaudo 0.3.1](releases/0.3.1/collaudo.md)
 

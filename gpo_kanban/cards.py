@@ -329,10 +329,12 @@ class Column(QWidget):
         self.index = index
         self.cards = CardList(board, index)
         self.add = QPushButton("+ Aggiungi attività")
+        self.paste = QPushButton("Incolla elenco")
         self.input = QuickInput()
         self.input.setPlaceholderText("Titolo attività")
         self.input.hide()
         self.add.clicked.connect(self.begin)
+        self.paste.clicked.connect(self.paste_list)
         self.input.returnPressed.connect(self.create)
         self.input.dismiss.connect(self.end)
         layout = QVBoxLayout(self)
@@ -344,6 +346,7 @@ class Column(QWidget):
         layout.addWidget(self.cards, 1)
         layout.addWidget(self.add)
         layout.addWidget(self.input)
+        layout.addWidget(self.paste)
 
     def begin(self):
         self.add.hide()
@@ -371,6 +374,15 @@ class Column(QWidget):
         self.board.apply(board.set_card(self.index, len(board.columns[self.index]), card))
         self.cards.scrollToBottom()
         self.input.setFocus()
+
+    def paste_list(self):
+        titles = [line.strip() for line in QApplication.clipboard().text().splitlines() if line.strip()]
+        if not titles:
+            return
+        board = self.board.document.board
+        cards = tuple(Card.create(title, board.ending) for title in titles)
+        self.board.apply(board.insert_cards(self.index, len(board.columns[self.index]), cards))
+        self.cards.scrollToBottom()
 
     def populate(self, cards):
         self.heading.setText(f"{COLUMNS[self.index]} ({len(cards)})")
@@ -438,6 +450,7 @@ class Column(QWidget):
         menu.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         actions = QMenu(menu)
         actions.addAction("Modifica…", lambda: self.board.edit_card(*loc))
+        actions.addAction("Duplica", lambda: self.board.duplicate_card(*loc))
         if self.index == len(COLUMNS) - 1:
             actions.addAction("Archivia attività", lambda: self.board.archive_done(index))
         actions.addAction("Elimina…", lambda: self.board.delete_card(*loc))

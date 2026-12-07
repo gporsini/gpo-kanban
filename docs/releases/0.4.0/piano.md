@@ -2,7 +2,7 @@
 
 **Approvazione del piano** 6 dicembre 2026, [DEC-028](../../registro-decisioni.md#dec-028--approvazione-del-piano-040).
 
-**Autorizzazione all’avvio** In attesa.
+**Autorizzazione all’avvio** 7 dicembre 2026, [DEC-029](../../registro-decisioni.md#dec-029--avvio-della-040).
 
 ## Obiettivo
 
@@ -21,7 +21,7 @@ Creare più attività da un elenco di testo e riutilizzare una scheda già compi
 2. Integrare la duplicazione nel menu contestuale. Riutilizzare i flussi di salvataggio e aggiornamento della board.
 3. Eseguire revisione e collaudo. Aggiornare la guida e le note di rilascio.
 
-Ramo previsto `release/0.4`. Registrare lo SHA di base dopo l’autorizzazione all’avvio e lo SHA della candidata alla consegna per il collaudo.
+Ramo locale `release/0.4`, base `c9dd908fc7257d328445356ce4d86c1ab9a4190f`. Le modifiche sono nel clone di lavoro e attendono il mandato di commit per identificare la candidata con uno SHA.
 
 ## Collaudo
 
@@ -32,4 +32,4 @@ Ramo previsto `release/0.4`. Registrare lo SHA di base dopo l’autorizzazione a
 | L3 | Su Fedora GNOME/Wayland, provare entrambi i comandi con due board aperte. Verificare che agiscano nella board e colonna attese e che il normale incolla nei campi di testo continui a funzionare. |
 | L4 | Accettazione funzionale del Product Owner sulla candidata identificata dallo SHA, dopo il collaudo tecnico. |
 
-Registrare ramo, SHA, ambiente ed esiti nel rapporto di collaudo.
+Le verifiche sul clone di lavoro sono documentate nel [rapporto di collaudo](collaudo.md).

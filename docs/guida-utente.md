@@ -12,7 +12,11 @@ Usa **File → Nuova board** (`Ctrl+N`) oppure **Apri** (`Ctrl+O`). Alla prima m
 
 Premi **+ Aggiungi attività** nella colonna, digita il titolo e premi `Invio`. Il campo è pronto per il titolo successivo. Premi `Esc` per chiuderlo.
 
-Fai doppio clic sul titolo per aprire la finestra di modifica. Puoi aggiungere una descrizione, scegliere un colore e inserire una voce di checklist per riga. Il prefisso `[x]` indica una voce completata. Puoi anche spuntare le voci direttamente dalla board. Il menu con i tre puntini apre i comandi **Modifica** ed **Elimina**.
+Copia un elenco di testo e premi **Incolla elenco** nella colonna desiderata. Ogni riga non vuota diventa una nuova attività in fondo alla colonna, nell’ordine dell’elenco. Un solo **Annulla** rimuove tutte le attività appena incollate e un solo **Ripristina** le reinserisce.
+
+Fai doppio clic sul titolo per aprire la finestra di modifica. Puoi aggiungere una descrizione, scegliere un colore e inserire una voce di checklist per riga. Il prefisso `[x]` indica una voce completata. Puoi anche spuntare le voci direttamente dalla board. Il menu con i tre puntini apre i comandi **Modifica**, **Duplica** ed **Elimina**.
+
+**Duplica** inserisce subito sotto l’originale una copia che conserva titolo, descrizione, colore, checklist con le spunte e scadenza. Puoi modificare la copia indipendentemente dall’originale.
 
 In **Modifica attività**, usa **Imposta scadenza…** e scegli la data dal calendario. Puoi cambiarla oppure rimuoverla con **Cancella scadenza**. La data resta visibile sotto il titolo anche a riquadro compresso. In **To Do** e **In Progress**, le scadenze trascorse mostrano **Scaduta il**. In **Done** e in **Archivio** compare la data.
 

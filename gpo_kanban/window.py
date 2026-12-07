@@ -23,6 +23,10 @@ GUIDE = """
 titolo. Alla prima modifica scegli il percorso del file Markdown.</li>
 <li>Premi <b>+ Aggiungi attività</b> nella colonna. Scrivi il titolo e premi Invio.
 Ripeti per le attività successive e premi Esc per chiudere il campo.</li>
+<li>Copia un elenco di testo e premi <b>Incolla elenco</b> nella colonna desiderata.
+Ogni riga non vuota aggiunge un’attività. <b>Annulla</b> rimuove l’intero elenco
+in un passaggio. Per copiare una singola scheda, scegli <b>Duplica</b> dal menu
+con i tre puntini. La copia compare subito sotto l’originale.</li>
 <li>Fai doppio clic sul titolo o seleziona la scheda nella lista e premi Invio.
 In <b>Modifica attività</b> puoi impostare o cancellare la scadenza, visibile
 anche a scheda compressa. Per spostare la scheda trascina il titolo sulla linea
@@ -197,6 +201,9 @@ class BoardView(QWidget):
         editor = Editor(board.columns[column][index], board.ending, self)
         if editor.exec() == QDialog.DialogCode.Accepted:
             self.apply(board.set_card(column, index, editor.result_card))
+
+    def duplicate_card(self, column, index):
+        self.apply(self.document.board.duplicate_card(column, index))
 
     def delete_card(self, column, index):
         board = self.document.board

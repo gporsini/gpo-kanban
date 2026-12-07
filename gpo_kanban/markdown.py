@@ -366,6 +366,16 @@ class Board:
             columns[column][index] = card
         return replace(self, columns=tuple(map(tuple, columns)))
 
+    def insert_cards(self, column, index, cards):
+        current = self.columns[column]
+        updated = current[:index] + tuple(cards) + current[index:]
+        return replace(self, columns=self.columns[:column] + (updated,) + self.columns[column + 1:])
+
+    def duplicate_card(self, column, index):
+        original = self.columns[column][index]
+        copy = replace(original, key=uuid4().hex)
+        return self.insert_cards(column, index + 1, (copy,))
+
     def move(self, source, index, target, insertion):
         if source == target and insertion in (index, index + 1):
             return self

@@ -12,7 +12,10 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtCore import QCoreApplication, QEvent, QMimeData, QPoint, QPointF, QRect, QSettings, Qt, QTimer
 from PySide6.QtGui import QColor, QDragMoveEvent, QDropEvent, QPalette, QTextCursor
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QLabel, QLineEdit, QMessageBox, QProgressBar, QTextBrowser
+from PySide6.QtWidgets import (
+    QApplication, QCheckBox, QFileDialog, QLabel, QLineEdit, QMessageBox, QProgressBar,
+    QTextBrowser, QToolButton,
+)
 
 from gpo_kanban import __version__
 from gpo_kanban.cards import CARD_MIME, DragTitle, DueLabel, Editor, MarkdownField
@@ -249,6 +252,85 @@ class WindowTests(unittest.TestCase):
         self.shortcut(Qt.Key.Key_W)
         self.assertEqual(self.window.tabs.count(), 1)
         self.assertEqual(self.window.active.document.path, self.path)
+
+    def test_paste_list_saves_in_target_column_with_one_history_entry(self):
+        other = self.path.with_name("altra.md")
+        original = self.path.read_bytes()
+        other.write_bytes(original)
+        self.window.open_path(other)
+        self.window.open_path(self.path)
+        view = self.window.active
+        column = view.columns[1]
+        with patch.object(QApplication, "clipboard") as clipboard:
+            clipboard.return_value.text.return_value = " \r\n\t"
+            QTest.mouseClick(column.paste, Qt.MouseButton.LeftButton)
+            self.assertEqual(self.path.read_bytes(), original)
+            self.assertFalse(view.document.past)
+
+            clipboard.return_value.text.return_value = "  Alfa\r\n\r\n# Bé ta\r\nGamma  "
+            QTest.mouseClick(column.paste, Qt.MouseButton.LeftButton)
+
+        updated = self.path.read_bytes()
+        board = Document(self.path).board
+        before = Document(other).board
+        self.assertEqual([card.title for card in board.columns[1]],
+                         [before.columns[1][0].title, "Alfa", "# Bé ta", "Gamma"])
+        self.assertEqual(board.columns[0], before.columns[0])
+        self.assertEqual(board.columns[2], before.columns[2])
+        self.assertEqual(other.read_bytes(), original)
+        self.assertEqual(len(view.document.past), 1)
+        self.window.undo.trigger()
+        self.assertEqual(self.path.read_bytes(), original)
+        self.window.redo.trigger()
+        self.assertEqual(self.path.read_bytes(), updated)
+
+    def test_paste_list_asks_once_for_new_board(self):
+        self.window.new()
+        column = self.window.active.columns[2]
+        target = self.path.with_name("nuova.md")
+        with (patch.object(QApplication, "clipboard") as clipboard,
+              patch.object(QFileDialog, "getSaveFileName", return_value=(str(target), "")) as dialog):
+            clipboard.return_value.text.return_value = "\n "
+            QTest.mouseClick(column.paste, Qt.MouseButton.LeftButton)
+            dialog.assert_not_called()
+            clipboard.return_value.text.return_value = "Primo\nSecondo"
+            QTest.mouseClick(column.paste, Qt.MouseButton.LeftButton)
+            dialog.assert_called_once()
+        self.assertEqual([card.title for card in Document(target).board.columns[2]], ["Primo", "Secondo"])
+
+    def test_duplicate_from_card_menu_preserves_data_and_independence(self):
+        other = self.path.with_name("altra.md")
+        other.write_bytes(self.path.read_bytes())
+        self.path.write_bytes(self.path.read_bytes().replace(
+            b"<!-- gpo-color: #4A90E2 -->", b"<!-- gpo-color: #4A90E2 -->\n<!-- gpo-due: 2027-01-03 -->"
+        ).replace(b"## In Progress", b"### Scheda successiva\n\n## In Progress"))
+        self.window.open_path(other)
+        self.window.open_path(self.path)
+        view = self.window.active
+        cards = view.columns[0].cards
+        original, following = view.document.board.columns[0]
+        before = self.path.read_bytes()
+        other_before = other.read_bytes()
+        menu_button = next(button for button in cards.itemWidget(cards.item(0)).findChildren(QToolButton)
+                           if button.menu() is not None)
+        next(action for action in menu_button.menu().actions() if action.text() == "Duplica").trigger()
+        duplicated = self.path.read_bytes()
+        self.assertEqual(Document(self.path).board.columns[0], (original, original, following))
+        copy = view.document.board.columns[0][1]
+        self.assertNotEqual(copy.key, original.key)
+        self.assertEqual(other.read_bytes(), other_before)
+        self.window.undo.trigger()
+        self.assertEqual(self.path.read_bytes(), before)
+        self.window.redo.trigger()
+        self.assertEqual(self.path.read_bytes(), duplicated)
+
+        copy_widget = cards.itemWidget(cards.item(1))
+        copy_widget.findChildren(QCheckBox)[0].click()
+        first, second, last = Document(self.path).board.columns[0]
+        self.assertEqual(first, original)
+        self.assertEqual(second.checklist, ((False, original.checklist[0][1]), original.checklist[1]))
+        self.assertEqual(second.due, original.due)
+        self.assertEqual(last, following)
 
     def test_edit_checklist_collapse_delete_and_help(self):
         self.window.open_path(self.path)

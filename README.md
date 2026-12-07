@@ -41,6 +41,8 @@ I test Qt usano il backend offscreen per impostazione predefinita. In una sessio
 - [Piano 0.1.0](docs/releases/0.1.0/piano.md)
 - [Piano 0.2.0](docs/releases/0.2.0/piano.md)
 - [Piano 0.3.0](docs/releases/0.3.0/piano.md)
+- [Piano 0.4.0](docs/releases/0.4.0/piano.md)
+- [Note della candidata 0.4.0](docs/releases/0.4.0/note-di-rilascio.md)
 - [Note di rilascio 0.3.1](docs/releases/0.3.1/note-di-rilascio.md)
 - [Note di rilascio 0.3.0](docs/releases/0.3.0/note-di-rilascio.md)
 - [Note di rilascio 0.1.0](docs/releases/0.1.0/note-di-rilascio.md)

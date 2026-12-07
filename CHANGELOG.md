@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 — In sviluppo
+- Incolla un elenco di titoli nella colonna scelta con un solo passaggio di Annulla/Ripristina.
+- Duplica una scheda con descrizione, colore, checklist e scadenza dal menu con i tre puntini.
+
 ## 0.3.1 — 2026-12-06
 - Migliorato il trascinamento aggiornando solo le colonne coinvolte.
 - Ripristinato lo sfondo bianco delle colonne e il contrasto dei titoli anche con palette scura.

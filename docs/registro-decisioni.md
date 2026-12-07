@@ -149,3 +149,11 @@ Pubblicazione verificata il 6 dicembre 2026. Il tag remoto `v0.3.1` punta a `e8c
 ## DEC-028 — Approvazione del piano 0.4.0
 
 Il 6 dicembre 2026 il Product Owner ha approvato il perimetro del [piano 0.4.0](releases/0.4.0/piano.md) con l’incolla elenco come attività (CR-004) e la duplicazione delle schede (CR-012). Il ripristino della sessione resta da pianificare. L’avvio dello sviluppo attende autorizzazione.
+
+## DEC-029 — Avvio della 0.4.0
+
+Il 7 dicembre 2026 il Product Owner ha richiesto «Esegui il piano». L’avvio riguarda le CR-004 e CR-012 approvate in DEC-028. Lo sviluppo è partito sul ramo locale `release/0.4` dalla base `c9dd908fc7257d328445356ce4d86c1ab9a4190f`, verificata anche su `main` via GitHub.
+
+## DEC-030 — Revisione e commit della candidata 0.4.0
+
+Il 7 dicembre 2026 il Product Owner ha confermato «Revisione OK, procedi» in risposta alla richiesta di mandato per il commit locale della candidata. Il [rapporto di collaudo](releases/0.4.0/collaudo.md#revisione-indipendente-del-7-dicembre-2026) documenta la revisione indipendente.

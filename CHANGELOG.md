@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 — In sviluppo
+## 0.4.0 — 2026-12-07
 - Incolla un elenco di titoli nella colonna scelta con un solo passaggio di Annulla/Ripristina.
 - Duplica una scheda con descrizione, colore, checklist e scadenza dal menu con i tre puntini.
 

@@ -8,12 +8,14 @@ Le CR-010 e CR-011 sono incluse nella [0.3.1 pubblicata](https://github.com/gpor
 
 Le CR-002, CR-008 e CR-009 sono incluse nella [0.3.0 pubblicata](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.0). [Accettazione L4](releases/0.3.0/collaudo.md#accettazione-funzionale-l4)
 
+Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembre 2026. [Accettazione L4](releases/0.4.0/collaudo.md#accettazione-funzionale-l4)
+
 | CR | Titolo | Priorità | Stato | Release | Dipendenze |
 |---|---|---|---|---|---|
 | CR-001 | Inserimento rapido nella colonna | Prima release | RILASCIATA | 0.1.0 | Creazione di un'attività, REQ-007 |
 | CR-002 | Apertura e spostamento da tastiera | Piano approvato | RILASCIATA | [0.3.0](releases/0.3.0/piano.md) | Spostamento tra colonne, REQ-004 |
 | CR-003 | Conteggio delle attività per colonna | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Colonne fisse, REQ-002 |
-| CR-004 | Incolla elenco come attività | Piano approvato | IN COLLAUDO | [0.4.0](releases/0.4.0/piano.md) | CR-001 e Annulla, REQ-010 |
+| CR-004 | Incolla elenco come attività | Piano approvato | ACCETTATA | [0.4.0](releases/0.4.0/piano.md) | CR-001 e Annulla, REQ-010 |
 | CR-005 | Menu Info | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Versione applicativa |
 | CR-006 | Uniformare l’installazione utente su Fedora | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Nessuna |
 | CR-007 | App Android per GPO Kanban | Da assegnare | APERTA | Da assegnare | [Formato Markdown delle board](formato-markdown.md) |
@@ -21,7 +23,7 @@ Le CR-002, CR-008 e CR-009 sono incluse nella [0.3.0 pubblicata](https://github.
 | CR-009 | Recenti nel menu File | Piano approvato | RILASCIATA | [0.3.0](releases/0.3.0/piano.md) | Apertura delle board (REQ-009), elenco dei file recenti (REQ-013) |
 | CR-010 | Ripristinare lo sfondo bianco della board | Piano approvato | RILASCIATA | [0.3.1](releases/0.3.1/piano.md) | Vista della board (REQ-002) |
 | CR-011 | Verificare la fluidità del trascinamento | Prima verifica della 0.3.1 | RILASCIATA | [0.3.1](releases/0.3.1/piano.md), correzione se riproducibile | Trascinamento e indicatore di inserimento (REQ-004) |
-| CR-012 | Duplicare una scheda | Piano approvato | IN COLLAUDO | [0.4.0](releases/0.4.0/piano.md) | Menu contestuale (REQ-007), Annulla/Ripristina (REQ-010), scadenze (CR-008) |
+| CR-012 | Duplicare una scheda | Piano approvato | ACCETTATA | [0.4.0](releases/0.4.0/piano.md) | Menu contestuale (REQ-007), Annulla/Ripristina (REQ-010), scadenze (CR-008) |
 
 ## CR-001 — Inserimento rapido nella colonna
 

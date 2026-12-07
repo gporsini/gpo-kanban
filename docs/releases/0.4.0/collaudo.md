@@ -12,7 +12,7 @@ Ambiente Fedora Workstation 45, Python 3.15.2, PySide6 e Qt Wayland 6.11.2, GNOM
 | L3 | Comandi con due board aperte | OK | Automazione Qt su GNOME/Wayland con pulsante della colonna e azione del menu della scheda. Entrambi i comandi agiscono nella board e colonna attese. Il test fornisce il testo per l’incolla dagli appunti tramite mock. |
 | L3 | Appunti Wayland e incolla nei campi di testo | OK | Con due board aperte in una sessione Mutter isolata, trasferito testo da `wl-copy` all’applicazione. `Ctrl+V` ha incollato nel campo di inserimento rapido. **Incolla elenco** ha salvato tre schede nell’ordine atteso e **Duplica** ha agito nella board attiva. Prova con eventi Qt simulati. |
 | L3 | Prova manuale con tastiera e mouse fisici | Non eseguito | Il collaudo grafico tecnico è stato eseguito con automazione Qt su GNOME/Wayland e in una sessione Wayland isolata. |
-| L4 | Accettazione del Product Owner | Non eseguito | In attesa dell’esito esplicito del Product Owner sulla candidata sopra indicata. |
+| L4 | Accettazione del Product Owner | OK | Esito esplicito del 7 dicembre 2026 sulla candidata sopra indicata. [DEC-031](../../registro-decisioni.md#dec-031--accettazione-funzionale-della-040) |
 
 Comandi usati per la suite
 
@@ -24,7 +24,7 @@ QT_QPA_PLATFORM=wayland python3 -m unittest discover -s tests -q
 ## Definition of Done
 
 - [x] Requisiti implementati nel clone di lavoro.
-- [ ] Criteri di accettazione completati sulla candidata identificata.
+- [x] Criteri di accettazione soddisfatti sulla candidata identificata, con esito L4 positivo.
 - [x] Test automatici e regressioni superati.
 - [x] Revisione indipendente eseguita sulle modifiche locali.
 - [x] README, guida utente, guida in-app e note di rilascio aggiornati.
@@ -32,10 +32,14 @@ QT_QPA_PLATFORM=wayland python3 -m unittest discover -s tests -q
 - [x] Dipendenze previste verificate nell’ambiente di prova.
 - [x] Backlog e stato progetto aggiornati.
 - [x] Perimetro verificato nel diff, con `git diff --check` superato.
-- [x] Nessun difetto rilevato nelle prove eseguite. Prove residue riportate nella tabella.
+- [x] Nessun difetto rilevato nelle prove eseguite. Modalità ed esiti delle prove riportati nella tabella.
 
 ## Revisione indipendente del 7 dicembre 2026
 
 Esaminato il diff di CR-004 e CR-012 sulla base indicata sopra. Nessun difetto rilevato. Rieseguiti i 35 test offscreen. Una prova aggiuntiva di serializzazione e rilettura ha verificato la duplicazione dell’ultima scheda con checklist in un file senza terminatore finale e il successivo inserimento di titoli con cancelletto e barra inversa, sia con LF sia con CRLF.
 
 Il Product Owner ha confermato l’esito positivo della revisione e autorizzato il commit locale in [DEC-030](../../registro-decisioni.md#dec-030--revisione-e-commit-della-candidata-040).
+
+## Accettazione funzionale L4
+
+Il 7 dicembre 2026 il Product Owner ha risposto «Confermo tutto OK» alla consegna per l’L4 delle CR-004 e CR-012 sulla candidata `c984c28c507c69ab705b9f4bf11cd3ac4c3eee91` del ramo locale `release/0.4`. La conferma si riferisce all’esito funzionale complessivo. [DEC-031](../../registro-decisioni.md#dec-031--accettazione-funzionale-della-040)

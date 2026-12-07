@@ -157,3 +157,11 @@ Il 7 dicembre 2026 il Product Owner ha richiesto «Esegui il piano». L’avvio 
 ## DEC-030 — Revisione e commit della candidata 0.4.0
 
 Il 7 dicembre 2026 il Product Owner ha confermato «Revisione OK, procedi» in risposta alla richiesta di mandato per il commit locale della candidata. Il [rapporto di collaudo](releases/0.4.0/collaudo.md#revisione-indipendente-del-7-dicembre-2026) documenta la revisione indipendente.
+
+## DEC-031 — Accettazione funzionale della 0.4.0
+
+Il 7 dicembre 2026 il Product Owner ha accettato in L4 la candidata `c984c28c507c69ab705b9f4bf11cd3ac4c3eee91` del ramo locale `release/0.4` per le CR-004 e CR-012. La pubblicazione richiede un’autorizzazione separata. [Rapporto di collaudo](releases/0.4.0/collaudo.md#accettazione-funzionale-l4)
+
+## DEC-032 — Pubblicazione della 0.4.0
+
+Il 7 dicembre 2026 il Product Owner ha autorizzato la pubblicazione della candidata accettata in DEC-031, inclusi integrazione su `main`, tag e GitHub Release.

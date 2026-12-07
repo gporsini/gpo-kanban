@@ -4,6 +4,8 @@ Aggiornato il 7 dicembre 2026.
 
 ## Situazione
 
+- Il 7 dicembre 2026 è stata installata la 0.4.0 nel profilo Fedora personale dal tag pubblicato. Verificati i file, la versione, il lanciatore e l’avvio su Wayland. Conservati la copia 0.3.1 e il suo lanciatore di riserva. [DEC-033](registro-decisioni.md#dec-033--installazione-personale-della-040-su-fedora)
+
 - Versione stabile: [0.4.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.4.0), pubblicata il 7 dicembre 2026. Tag `v0.4.0` su `60cbeaf73ab01f1dc15e81d67790fd294e91ad5f`. Archivio sorgente verificato rispetto al tag, 35 test offscreen superati.
 
 - Versione stabile: [0.3.1](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.1), pubblicata il 6 dicembre 2026 su `main`. Il tag `v0.3.1` punta a `e8cd4a00e227bd5016d04b737155f3acd8429ca6`. Verificati pagina Release, archivio sorgente e corrispondenza al codice accettato in L4.

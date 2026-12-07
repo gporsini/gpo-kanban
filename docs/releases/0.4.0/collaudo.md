@@ -47,3 +47,7 @@ Il 7 dicembre 2026 il Product Owner ha risposto «Confermo tutto OK» alla conse
 ## Verifica della pubblicazione
 
 Il 7 dicembre 2026 la GitHub Release e il tag `v0.4.0` sono stati verificati. L’archivio sorgente scaricato corrisponde al tag `60cbeaf73ab01f1dc15e81d67790fd294e91ad5f` e i 35 test passano offscreen dall’archivio.
+
+## Verifica dell’installazione su Fedora
+
+Il 7 dicembre 2026 installata la 0.4.0 dal tag `v0.4.0` nel profilo personale, in `~/.local/share/gpo-software/gpo-kanban/releases/0.4.0-78fecdbd8a0ed771`. Gli otto file installati corrispondono al tag e la versione dichiarata è 0.4.0. Il lanciatore utente passa `desktop-file-validate`, punta alla nuova copia ed è l’unica voce con nome GPO Kanban individuata nelle cartelle delle applicazioni utente e di sistema. Avvio della copia indicata dal lanciatore verificato su Wayland, con processo attivo per tre secondi. Conservati la copia 0.3.1 e il lanciatore precedente nella cartella di riserva.

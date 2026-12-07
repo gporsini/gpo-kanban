@@ -167,3 +167,7 @@ Il 7 dicembre 2026 il Product Owner ha accettato in L4 la candidata `c984c28c507
 Il 7 dicembre 2026 il Product Owner ha autorizzato la pubblicazione della candidata accettata in DEC-031, inclusi integrazione su `main`, tag e GitHub Release.
 
 Pubblicazione verificata il 7 dicembre 2026. Il tag remoto `v0.4.0` punta a `60cbeaf73ab01f1dc15e81d67790fd294e91ad5f`. Verificate la GitHub Release e la corrispondenza dell’archivio sorgente al tag.
+
+## DEC-033 — Installazione personale della 0.4.0 su Fedora
+
+Il 7 dicembre 2026 il Product Owner ha richiesto «Installa». La versione 0.4.0 è stata installata dal tag pubblicato `v0.4.0` nel profilo Fedora personale. Verificati i file installati, il lanciatore e l’avvio su Wayland. [Verifica dell’installazione](releases/0.4.0/collaudo.md#verifica-dellinstallazione-su-fedora)

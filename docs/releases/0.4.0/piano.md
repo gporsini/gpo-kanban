@@ -21,7 +21,7 @@ Creare più attività da un elenco di testo e riutilizzare una scheda già compi
 2. Integrare la duplicazione nel menu contestuale. Riutilizzare i flussi di salvataggio e aggiornamento della board.
 3. Eseguire revisione e collaudo. Aggiornare la guida e le note di rilascio.
 
-Ramo locale `release/0.4`, base `c9dd908fc7257d328445356ce4d86c1ab9a4190f`. Le modifiche sono nel clone di lavoro e attendono il mandato di commit per identificare la candidata con uno SHA.
+Ramo locale `release/0.4`, base `c9dd908fc7257d328445356ce4d86c1ab9a4190f`. Candidata `c984c28c507c69ab705b9f4bf11cd3ac4c3eee91`, con revisione confermata in [DEC-030](../../registro-decisioni.md#dec-030--revisione-e-commit-della-candidata-040).
 
 ## Collaudo
 
@@ -32,4 +32,4 @@ Ramo locale `release/0.4`, base `c9dd908fc7257d328445356ce4d86c1ab9a4190f`. Le m
 | L3 | Su Fedora GNOME/Wayland, provare entrambi i comandi con due board aperte. Verificare che agiscano nella board e colonna attese e che il normale incolla nei campi di testo continui a funzionare. |
 | L4 | Accettazione funzionale del Product Owner sulla candidata identificata dallo SHA, dopo il collaudo tecnico. |
 
-Le verifiche sul clone di lavoro sono documentate nel [rapporto di collaudo](collaudo.md).
+Le verifiche tecniche e la prova con appunti Wayland sono documentate nel [rapporto di collaudo](collaudo.md). Resta l’accettazione funzionale L4.

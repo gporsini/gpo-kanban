@@ -1,6 +1,6 @@
 # Backlog — GPO Kanban
 
-Aggiornato il 7 dicembre 2026.
+Aggiornato il 10 dicembre 2026.
 
 Le CR da CR-001 a CR-004 derivano dallo scouting di applicazioni Kanban per Linux. L'approvazione è registrata in [DEC-006](registro-decisioni.md#dec-006--esiti-dello-scouting-linux). Il perimetro iniziale del prodotto è descritto nei [requisiti](requisiti.md). Le CR-003, CR-005 e CR-006 sono incluse nella 0.2.0 pubblicata e sono state accettate in L4 sulla candidata `d34734b1f28379a8b145171dcdf820c0a823041e`. [Rapporto di collaudo](releases/0.2.0/collaudo.md#accettazione-funzionale-l4)
 
@@ -18,7 +18,7 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-004 | Incolla elenco come attività | Piano approvato | RILASCIATA | [0.4.0](releases/0.4.0/piano.md) | CR-001 e Annulla, REQ-010 |
 | CR-005 | Menu Info | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Versione applicativa |
 | CR-006 | Uniformare l’installazione utente su Fedora | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Nessuna |
-| CR-007 | App Android per GPO Kanban | Da assegnare | APERTA | Da assegnare | [Formato Markdown delle board](formato-markdown.md) |
+| CR-007 | App Android per GPO Kanban | Piano approvato | PIANIFICATA | [Android 0.1.0](releases/android/0.1.0/piano.md) | [Formato Markdown delle board](formato-markdown.md) |
 | CR-008 | Data di scadenza per attività | Piano approvato | RILASCIATA | [0.3.0](releases/0.3.0/piano.md) | Modifica attività (REQ-007), compressione (REQ-008), archivio (REQ-011) e [formato Markdown delle board](formato-markdown.md) |
 | CR-009 | Recenti nel menu File | Piano approvato | RILASCIATA | [0.3.0](releases/0.3.0/piano.md) | Apertura delle board (REQ-009), elenco dei file recenti (REQ-013) |
 | CR-010 | Ripristinare lo sfondo bianco della board | Piano approvato | RILASCIATA | [0.3.1](releases/0.3.1/piano.md) | Vista della board (REQ-002) |
@@ -70,6 +70,8 @@ Documentare e rendere ripetibile l’installazione per utente in `${XDG_DATA_HOM
 **Criteri di accettazione** — Verificare su Fedora GNOME una prima installazione e un aggiornamento. Il menu presenta una sola voce ordinaria e avvia la versione installata. Verificare l’avvio dal menu GNOME indipendentemente dal clone e l’apertura di una board dalla posizione originale.
 
 ## CR-007 — App Android per GPO Kanban
+
+Pianificata per [Android 0.1.0](releases/android/0.1.0/piano.md), con un prototipo di fattibilità come prima tappa. Approvazione registrata in [DEC-034](registro-decisioni.md#dec-034--approvazione-del-piano-android-010). L’avvio del prototipo attende autorizzazione esplicita.
 
 Sviluppare un’app Android per consultare e aggiornare le board in mobilità, anche offline. L’utente apre il file `.md` dalla cartella scelta sul telefono e salva le modifiche direttamente nello stesso file. Android e Fedora condividono il [formato Markdown delle board](formato-markdown.md). La sincronizzazione della cartella tra dispositivi è gestita separatamente nel progetto GPO Sync.
 

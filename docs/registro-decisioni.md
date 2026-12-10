@@ -171,3 +171,7 @@ Pubblicazione verificata il 7 dicembre 2026. Il tag remoto `v0.4.0` punta a `60c
 ## DEC-033 — Installazione personale della 0.4.0 su Fedora
 
 Il 7 dicembre 2026 il Product Owner ha richiesto «Installa». La versione 0.4.0 è stata installata dal tag pubblicato `v0.4.0` nel profilo Fedora personale. Verificati i file installati, il lanciatore e l’avvio su Wayland. [Verifica dell’installazione](releases/0.4.0/collaudo.md#verifica-dellinstallazione-su-fedora)
+
+## DEC-034 — Approvazione del piano Android 0.1.0
+
+Il 10 dicembre 2026 il Product Owner ha approvato il [piano Android 0.1.0](releases/android/0.1.0/piano.md) per la CR-007. Il piano prevede un prototipo di fattibilità sul telefono con board di prova sincronizzata, seguito dalla prima versione per uso personale dopo esito positivo. L’avvio del prototipo attende autorizzazione esplicita.

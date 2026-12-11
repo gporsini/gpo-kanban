@@ -197,3 +197,11 @@ L’11 dicembre 2026 il Product Owner ha approvato la registrazione nel backlog 
 ## DEC-039 — Avvio della tappa 2 Android
 
 L’11 dicembre 2026 il Product Owner ha autorizzato l’avvio della tappa 2 con «Procedi con la tappa 2», secondo il [piano Android 0.1.0](releases/android/0.1.0/piano.md#tappa-2--apk-010-per-uso-personale). Base locale `feature/cr-007`, commit `3f1b32a13d26540f1c797318b52c251df232f49c`. Le CR-013 e CR-014 attendono l’assegnazione a una release.
+
+## DEC-040 — Accettazione funzionale della tappa 2 Android
+
+L’11 dicembre 2026 il Product Owner ha dichiarato «Accetto L4 per l’APK v4» per GPO Kanban Android 0.1.0, CR-007. APK debug con codice versione 4 e SHA-256 `3119218a59d718d1516b1a1b8306d2d4916109688059a3ba349284495595536c`. Ramo locale `feature/cr-007`, base `34dae15b942205e88450c30bcd9aebf9cc07716e`, con i sorgenti della candidata nel working tree. La simulazione di un errore temporaneo del salvataggio locale sul telefono è stata saltata su indicazione del Product Owner. [Esiti del collaudo](releases/android/0.1.0/collaudo.md#accettazione-funzionale-l4)
+
+## DEC-041 — Consolidamento e pubblicazione di Android 0.1.0
+
+L’11 dicembre 2026 il Product Owner ha richiesto «Consolida e pubblica» per la CR-007 accettata in DEC-040. La consegna comprende l’integrazione su `main`, il tag `android-v0.1.0` e la GitHub Release con l’APK debug di codice versione 4. Sorgenti consolidati in `46cb25ebdd2cfa9814a1ecd9c1e9afa836abc2bd`. La release Android usa un tag distinto dal tag desktop `v0.1.0`. La 0.4.0 resta la release più recente di GPO Kanban su GitHub.

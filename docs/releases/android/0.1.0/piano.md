@@ -63,4 +63,14 @@ L'11 dicembre 2026 il Product Owner ha provato l'APK `0.1.0-prototype-coordinato
 
 ## Stato della tappa 2
 
-Avvio autorizzato l’11 dicembre in [DEC-039](../../../registro-decisioni.md#dec-039--avvio-della-tappa-2-android). Candidata `0.1.0` sul ramo locale `feature/cr-007`, commit `1fefb212adf9b88d77eec1873ed4872d56c8e6d8`. Compilazione e verifiche locali completate. Revisione indipendente, integrazione e prova sul telefono reale e accettazione L4 in attesa. [Rapporto di collaudo](collaudo.md)
+Avvio autorizzato l’11 dicembre in [DEC-039](../../../registro-decisioni.md#dec-039--avvio-della-tappa-2-android). Il Product Owner ha comunicato il superamento della seconda revisione della candidata `1fefb212adf9b88d77eec1873ed4872d56c8e6d8`. I quattro rilievi sono stati corretti nell’APK di collaudo con codice versione 3. Gli esiti delle prove sul telefono sono registrati nel [rapporto di collaudo](collaudo.md#prima-prova-sul-telefono).
+
+### Ripresa del collaudo
+
+1. Assemblato l’APK debug 0.1.0 con codice versione 4 sul ramo `feature/cr-007`, HEAD `34dae15b942205e88450c30bcd9aebf9cc07716e`, con le correzioni nel working tree. Verificati identificativo, firma e SHA-256. Gradle si è fermato all’avvio sul servizio dei lock, quindi l’APK di prova è stato assemblato con gli strumenti dell’SDK Android. [Rapporto di assemblaggio e collaudo](collaudo.md#apk-per-verificare-la-correzione-del-lampeggio)
+2. Sul telefono, verificare che i comandi restino stabili con una bozza locale aperta e durante l’attesa dell’esito di Fedora. La stabilità è stata confermata. La simulazione di un errore temporaneo del salvataggio locale è stata saltata su indicazione del Product Owner.
+3. Esiti registrati e accettazione L4 acquisita per l’APK con codice versione 4 in [DEC-040](../../../registro-decisioni.md#dec-040--accettazione-funzionale-della-tappa-2-android). Le prove svolte con l’APK di codice versione 3 restano attribuite a quell’APK.
+
+## Consolidamento e pubblicazione
+
+La candidata accettata in L4 è consolidata nel commit `46cb25ebdd2cfa9814a1ecd9c1e9afa836abc2bd` di `feature/cr-007`. La pubblicazione su GitHub è autorizzata in [DEC-041](../../../registro-decisioni.md#dec-041--consolidamento-e-pubblicazione-di-android-010). La consegna comprende l’APK debug accettato, il tag `android-v0.1.0` e i sorgenti del coordinatore Fedora. [Note di rilascio](note-di-rilascio.md)

@@ -1,5 +1,10 @@
 # Changelog
 
+## Android 0.1.0 — 2026-12-11
+
+- Consulta e modifica offline una board Markdown alla volta. Crea e modifica attività, aggiorna le checklist e sposta le attività tra colonne.
+- Invia le bozze via Syncthing al coordinatore Fedora, che aggiorna la board condivisa e conserva le versioni in caso di conflitto.
+
 ## 0.4.0 — 2026-12-07
 - Incolla un elenco di titoli nella colonna scelta con un solo passaggio di Annulla/Ripristina.
 - Duplica una scheda con descrizione, colore, checklist e scadenza dal menu con i tre puntini.

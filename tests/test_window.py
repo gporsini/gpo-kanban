@@ -1,11 +1,17 @@
 """Exercise the window with Qt events and controlled file-dialog responses."""
 
+import base64
+import json
 import os
+import select
+import subprocess
+import sys
 import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
+from uuid import uuid4
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -19,6 +25,7 @@ from PySide6.QtWidgets import (
 
 from gpo_kanban import __version__
 from gpo_kanban.cards import CARD_MIME, DragTitle, DueLabel, Editor, MarkdownField
+from gpo_kanban.coordinator import READY, digest, setup
 from gpo_kanban.document import Document
 from gpo_kanban.window import CardBrowser, Window
 
@@ -51,6 +58,82 @@ class WindowTests(unittest.TestCase):
     def shortcut(self, key, modifiers=Qt.KeyboardModifier.ControlModifier):
         QTest.keyClick(self.window.focusWidget() or self.window, key, modifiers)
         QApplication.processEvents()
+
+    def wait_until(self, predicate):
+        for _ in range(250):
+            if predicate():
+                return
+            QTest.qWait(20)
+        self.assertTrue(predicate())
+
+    def test_coordinator_menu_applies_queued_draft_after_restart(self):
+        boards, exchange = (self.path.parent / name for name in ("Board di prova", "Scambio di prova"))
+        boards.mkdir()
+        exchange.mkdir()
+        workspace = setup(boards, exchange)
+        board = boards / self.path.name
+        base = self.path.read_bytes()
+        board.write_bytes(base)
+        draft = base.replace(b"# ", b"# Android - ", 1)
+        coordinator = self.window.coordinator
+        self.addCleanup(self.window.close)
+        self.assertFalse(coordinator.stop_action.isEnabled())
+        with patch.object(QFileDialog, "getExistingDirectory", return_value=str(boards)) as choose, \
+                patch.object(QMessageBox, "warning") as warn:
+            coordinator.start_action.trigger()
+            self.wait_until(coordinator.stop_action.isEnabled)
+            self.assertEqual(self.window.statusBar().currentMessage(), "Coordinatore in esecuzione.")
+            self.assertFalse(coordinator.start_action.isEnabled())
+            coordinator.stop_action.trigger()
+            self.wait_until(coordinator.start_action.isEnabled)
+            self.assertEqual(self.window.statusBar().currentMessage(), "Coordinatore fermato.")
+            request_id = uuid4().hex
+            request = {
+                "workspace": workspace.identifier, "id": request_id, "board": board.name,
+                "base": digest(base), "draft": base64.b64encode(draft).decode("ascii"),
+            }
+            (exchange / f"draft-{request_id}.json").write_text(json.dumps(request), encoding="utf-8")
+            receipt = exchange / f"result-{request_id}.json"
+            self.assertFalse(receipt.exists())
+            self.assertEqual(board.read_bytes(), base)
+            coordinator.start_action.trigger()
+            self.assertEqual(choose.call_args.args[2], str(boards))
+            self.wait_until(lambda: coordinator.stop_action.isEnabled() and receipt.exists())
+        self.assertEqual(board.read_bytes(), draft)
+        self.assertEqual(json.loads(receipt.read_bytes())["status"], "applied")
+        self.assertTrue(self.window.close())
+        self.assertEqual(self.window.statusBar().currentMessage(), "Coordinatore fermato.")
+        warn.assert_not_called()
+
+    def test_coordinator_menu_reports_invalid_folder_and_duplicate_process(self):
+        boards, exchange = (self.path.parent / name for name in ("Board", "Scambio"))
+        boards.mkdir()
+        exchange.mkdir()
+        coordinator = self.window.coordinator
+        with patch.object(QFileDialog, "getExistingDirectory", return_value=str(boards)), \
+                patch.object(QMessageBox, "warning") as warn:
+            coordinator.start_action.trigger()
+            self.assertIn("--init", warn.call_args.args[2])
+            self.assertTrue(coordinator.start_action.isEnabled())
+            setup(boards, exchange)
+            with subprocess.Popen(
+                [sys.executable, "-m", "gpo_kanban.coordinator",
+                 "--boards", str(boards), "--exchange", str(exchange)],
+                stdout=subprocess.PIPE,
+                cwd=EXAMPLE.parents[1],
+            ) as cli:
+                try:
+                    self.assertTrue(select.select([cli.stdout], [], [], 5)[0])
+                    self.assertEqual(cli.stdout.readline().strip(), READY)
+                    coordinator.start_action.trigger()
+                    self.wait_until(lambda: warn.call_count == 2)
+                    self.assertIn("già attivo", warn.call_args.args[2])
+                    self.assertTrue(coordinator.start_action.isEnabled())
+                    self.assertFalse(coordinator.stop_action.isEnabled())
+                    self.assertIsNone(cli.poll())
+                finally:
+                    cli.terminate()
+                    cli.wait(timeout=5)
 
     def test_due_editor_persistence_and_keyboard_scope(self):
         other = self.path.with_name("altra.md")

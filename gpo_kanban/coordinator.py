@@ -7,6 +7,7 @@ import fcntl
 import hashlib
 import json
 import re
+import signal
 import sys
 import time
 from contextlib import contextmanager
@@ -24,6 +25,7 @@ MAX_REQUEST = ((MAX_BOARD + 2) // 3) * 4 + 4096
 IDENTIFIER = re.compile(r"[0-9a-f]{32}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 REQUEST_FILE = re.compile(r"draft-([0-9a-f]{32})\.json")
+READY = b"Coordinatore in esecuzione."
 
 
 def digest(data):
@@ -223,6 +225,28 @@ def poll(workspace, exchange):
             print(f"{path.name}: {error}", file=sys.stderr)
 
 
+def run(workspace, exchange, once):
+    stopping = False
+
+    def request_stop(_signum, _frame):
+        nonlocal stopping
+        stopping = True
+
+    with (workspace.state / "coordinator.lock").open("a") as stream:
+        try:
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise ValueError("Un coordinatore è già attivo per queste cartelle.") from error
+        signal.signal(signal.SIGTERM, request_stop)
+        if not once:
+            print(READY.decode("utf-8"), flush=True)
+        while not stopping:
+            poll(workspace, exchange)
+            if once or stopping:
+                break
+            time.sleep(2)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--boards", type=Path, required=True, help="cartella delle board di prova su Fedora")
@@ -237,11 +261,8 @@ def main():
         if options.init:
             print("Cartelle di prova associate.")
             return 0
-        while True:
-            poll(workspace, exchange)
-            if options.once:
-                return 0
-            time.sleep(2)
+        run(workspace, exchange, options.once)
+        return 0
     except KeyboardInterrupt:
         return 0
     except (OSError, ValueError) as error:
@@ -256,6 +277,25 @@ def existing_workspace(boards, exchange):
     if read(workspace.state / "binding.json") != encode({"boards": str(boards), "exchange": str(exchange)}):
         raise ValueError("Esegui il coordinatore dal Fedora che ha associato le cartelle")
     return workspace
+
+
+def bound_exchange(boards):
+    identifier = workspace_marker(boards, "boards")
+    if identifier is None:
+        raise ValueError("Scegli una cartella Board già associata con --init.")
+    workspace = Workspace(boards, identifier)
+    binding_path = workspace.state / "binding.json"
+    if not binding_path.is_file():
+        raise ValueError("Scegli la cartella Board sul Fedora che ha associato le cartelle.")
+    binding = json.loads(bounded_read(binding_path, 32768))
+    exchange = binding.get("exchange") if isinstance(binding, dict) else None
+    if not isinstance(exchange, str) or not Path(exchange).is_absolute():
+        raise ValueError("Configurazione locale del coordinatore illeggibile.")
+    path = Path(exchange)
+    if not path.is_dir():
+        raise ValueError(f"Cartella Scambio non disponibile: {path}")
+    existing_workspace(boards, path)
+    return path
 
 
 if __name__ == "__main__":

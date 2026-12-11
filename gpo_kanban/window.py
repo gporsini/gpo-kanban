@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 )
 
 from .cards import Column, DueLabel, Editor, due_text
+from .coordinator_menu import CoordinatorMenu
 from .document import Document, ExternalChange, read
 from . import __version__
 from .markdown import COLUMNS, MarkdownError
@@ -45,6 +46,10 @@ riquadri e i comandi del menu <b>Visualizza</b> mostrano o nascondono i dettagli
 attiva. In <b>Done</b>, il menu della scheda permette di archiviare l’attività.
 Il menu <b>Archivio</b> permette di archiviare tutte le attività in Done o
 consultare e ripristinare quelle archiviate.</p>
+<p>Per ricevere le bozze Android, scegli <b>Strumenti → Avvia Coordinatore</b>
+e indica la cartella Board già associata a Scambio. Verifica lo stato nella barra
+in basso. <b>Ferma Coordinatore</b> arresta il processo avviato da questa finestra.
+Per lasciarlo attivo, tieni aperta l’app, anche minimizzata.</p>
 """
 
 
@@ -326,6 +331,7 @@ class Window(QMainWindow):
         archive = self.menuBar().addMenu("A&rchivio")
         self.archive_all = self.action(archive, "Archivia tutte le attività in Done", lambda: self.active.archive_done())
         self.open_archive = self.action(archive, "Apri archivio…", lambda: self.active.browse_archive())
+        self.coordinator = CoordinatorMenu(self, self.menuBar().addMenu("&Strumenti"))
         help_menu = self.menuBar().addMenu("&Aiuto")
         self.action(help_menu, "Guida", self.help, "F1")
         info = self.menuBar().addMenu("&Info")
@@ -528,7 +534,7 @@ class Window(QMainWindow):
 
     def closeEvent(self, event):
         self.check_files()
-        if all(self.can_close(view) for view in self.views()):
+        if all(self.can_close(view) for view in self.views()) and self.coordinator.shutdown():
             event.accept()
         else:
             event.ignore()

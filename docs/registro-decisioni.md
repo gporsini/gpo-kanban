@@ -205,3 +205,5 @@ L’11 dicembre 2026 il Product Owner ha dichiarato «Accetto L4 per l’APK v4�
 ## DEC-041 — Consolidamento e pubblicazione di Android 0.1.0
 
 L’11 dicembre 2026 il Product Owner ha richiesto «Consolida e pubblica» per la CR-007 accettata in DEC-040. La consegna comprende l’integrazione su `main`, il tag `android-v0.1.0` e la GitHub Release con l’APK debug di codice versione 4. Sorgenti consolidati in `46cb25ebdd2cfa9814a1ecd9c1e9afa836abc2bd`. La release Android usa un tag distinto dal tag desktop `v0.1.0`. La 0.4.0 resta la release più recente di GPO Kanban su GitHub.
+
+Pubblicazione verificata l’11 dicembre 2026. Il tag remoto `android-v0.1.0` punta a `a59ee30303914017388196b85f6c729fd9d591d2`, integrato su `main` con fast-forward. L’APK scaricato dalla [GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.1.0) coincide per SHA-256 con quello accettato in DEC-040. L’archivio sorgente scaricato coincide con l’albero del tag. GitHub indica ancora `v0.4.0` come release più recente.

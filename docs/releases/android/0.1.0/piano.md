@@ -74,3 +74,5 @@ Avvio autorizzato l’11 dicembre in [DEC-039](../../../registro-decisioni.md#de
 ## Consolidamento e pubblicazione
 
 La candidata accettata in L4 è consolidata nel commit `46cb25ebdd2cfa9814a1ecd9c1e9afa836abc2bd` di `feature/cr-007`. La pubblicazione su GitHub è autorizzata in [DEC-041](../../../registro-decisioni.md#dec-041--consolidamento-e-pubblicazione-di-android-010). La consegna comprende l’APK debug accettato, il tag `android-v0.1.0` e i sorgenti del coordinatore Fedora. [Note di rilascio](note-di-rilascio.md)
+
+Pubblicazione verificata l’11 dicembre 2026. Il tag `android-v0.1.0` punta a `a59ee30303914017388196b85f6c729fd9d591d2`. Verificati l’APK scaricato e l’archivio sorgente. [GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.1.0)

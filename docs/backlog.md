@@ -71,7 +71,7 @@ Documentare e rendere ripetibile l’installazione per utente in `${XDG_DATA_HOM
 
 ## CR-007 — App Android per GPO Kanban
 
-Pianificata per [Android 0.1.0](releases/android/0.1.0/piano.md), con un prototipo di fattibilità come prima tappa. Il piano è approvato in [DEC-034](registro-decisioni.md#dec-034--approvazione-del-piano-android-010). L'avvio della tappa 1 è autorizzato in [DEC-035](registro-decisioni.md#dec-035--avvio-del-prototipo-android). Il salvataggio coordinato via Fedora è approvato in [DEC-036](registro-decisioni.md#dec-036--salvataggio-coordinato-per-il-prototipo-android).
+Pianificata per [Android 0.1.0](releases/android/0.1.0/piano.md), con un prototipo di fattibilità come prima tappa. Il piano è approvato in [DEC-034](registro-decisioni.md#dec-034--approvazione-del-piano-android-010). L'avvio della tappa 1 è autorizzato in [DEC-035](registro-decisioni.md#dec-035--avvio-del-prototipo-android). Il salvataggio coordinato via Fedora è approvato in [DEC-036](registro-decisioni.md#dec-036--salvataggio-coordinato-per-il-prototipo-android). Prototipo accettato in [DEC-037](registro-decisioni.md#dec-037--accettazione-funzionale-del-prototipo-android). La tappa 2 attende l'autorizzazione di avvio.
 
 Sviluppare un’app Android per consultare e aggiornare le board in mobilità, anche offline. L’utente apre il file `.md` dalla cartella scelta sul telefono e salva le modifiche direttamente nello stesso file. Android e Fedora condividono il [formato Markdown delle board](formato-markdown.md). La sincronizzazione della cartella tra dispositivi è gestita separatamente nel progetto GPO Sync.
 

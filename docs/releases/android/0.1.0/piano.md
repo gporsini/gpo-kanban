@@ -39,7 +39,7 @@ Documentare compilazione, uso dell’APK e limiti osservati. Registrare ramo e S
 
 ## Stato della tappa 1
 
-Sorgenti e istruzioni in [android](../../../../android/README.md). Base `main` al commit `c8649a9a861c3f60fa083db92e2c338e95390acf`. Le modifiche sono locali e non costituiscono una candidata identificata da SHA.
+Sorgenti e istruzioni in [android](../../../../android/README.md). Base `main` al commit `c8649a9a861c3f60fa083db92e2c338e95390acf`. Candidata consolidata sul ramo locale `feature/cr-007` al commit `886da32d7dcf9f841142f62bf154a1c0d542c991`.
 
 | Verifica | Esito |
 |---|---|
@@ -47,7 +47,7 @@ Sorgenti e istruzioni in [android](../../../../android/README.md). Base `main` a
 | L1, test Kotlin e compilazione APK | 7 test superati e APK debug `0.1.0-prototype-coordinato` compilato con JDK 17, Gradle 8.13 e SDK 36 in una copia temporanea dei sorgenti locali. |
 | L2, file condivisi e recupero | Due istanze temporanee di Syncthing 2.1.7 su Fedora hanno trasferito una bozza offline, la board aggiornata e l'esito. Riprodotto il conflitto preservando entrambe le versioni. Sulla configurazione reale il Product Owner ha confermato il trasferimento di una spunta da Android a deeporange con l'app desktop chiusa. Confermato anche il ritorno della board aggiornata e dell'esito sul telefono. Confermata anche una modifica avviata direttamente da Fedora e riletta su Android. Sulla stessa configurazione il Product Owner ha confermato il conflitto e la conservazione separata della board Fedora e della bozza Android. Ha confermato anche l'attesa della bozza con il coordinatore fermo e l'applicazione dopo il riavvio. |
 | L3, prova sul telefono | Parziale. Il Product Owner ha confermato la modifica di una spunta, lo spostamento di un'attività e il recupero della bozza dopo chiusura e riapertura dell'app in modalità aereo. Confermata anche la conservazione di una modifica da salvare durante la rotazione. |
-| L4, accettazione | Accettazione funzionale espressa l'11 dicembre per l'APK di prova identificato dal suo SHA-256. Associazione al commit della candidata in attesa. [DEC-037](../../../registro-decisioni.md#dec-037--accettazione-funzionale-del-prototipo-android) |
+| L4, accettazione | Accettazione funzionale espressa l'11 dicembre per l'APK di prova identificato dal suo SHA-256. APK associato alla candidata indicata sopra. [DEC-037](../../../registro-decisioni.md#dec-037--accettazione-funzionale-del-prototipo-android) |
 
 La revisione ha rilevato che una scrittura esterna tra l'ultimo confronto e la riscrittura può andare persa. Il selettore Android espone lettura e scrittura del documento senza una sostituzione condizionata alla versione letta. Il prototipo coordinato delega la scrittura alla stessa autorità usata dal desktop. [API DocumentsContract](https://developer.android.com/reference/android/provider/DocumentsContract)
 

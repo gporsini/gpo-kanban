@@ -18,7 +18,7 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-004 | Incolla elenco come attività | Piano approvato | RILASCIATA | [0.4.0](releases/0.4.0/piano.md) | CR-001 e Annulla, REQ-010 |
 | CR-005 | Menu Info | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Versione applicativa |
 | CR-006 | Uniformare l’installazione utente su Fedora | Piano approvato | RILASCIATA | [0.2.0](releases/0.2.0/piano.md) | Nessuna |
-| CR-007 | App Android per GPO Kanban | Piano approvato | IN SVILUPPO | [Android 0.1.0](releases/android/0.1.0/piano.md) | [Formato Markdown delle board](formato-markdown.md) |
+| CR-007 | App Android per GPO Kanban | Piano approvato | IN COLLAUDO | [Android 0.1.0](releases/android/0.1.0/piano.md) | [Formato Markdown delle board](formato-markdown.md) |
 | CR-008 | Data di scadenza per attività | Piano approvato | RILASCIATA | [0.3.0](releases/0.3.0/piano.md) | Modifica attività (REQ-007), compressione (REQ-008), archivio (REQ-011) e [formato Markdown delle board](formato-markdown.md) |
 | CR-009 | Recenti nel menu File | Piano approvato | RILASCIATA | [0.3.0](releases/0.3.0/piano.md) | Apertura delle board (REQ-009), elenco dei file recenti (REQ-013) |
 | CR-010 | Ripristinare lo sfondo bianco della board | Piano approvato | RILASCIATA | [0.3.1](releases/0.3.1/piano.md) | Vista della board (REQ-002) |

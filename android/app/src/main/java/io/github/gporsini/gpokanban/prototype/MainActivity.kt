@@ -5,25 +5,32 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.provider.DocumentsContract
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +46,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -75,21 +83,28 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme {
                 Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
-                    PrototypeScreen()
+                    KanbanScreen()
                 }
             }
         }
     }
 
     @Composable
-    private fun PrototypeScreen() = with(model) {
+    private fun KanbanScreen() = with(model) {
         val current = editor
         val dirty = current?.dirty == true
         val editable = !busy && pending == null && current?.file?.isSyncConflict == false && !externalChange
+        val canOpen = !busy && !dirty && pending == null
+        val canExport = conflict || externalChange || awaitingReplica
         var selected by rememberSaveable { mutableStateOf(BoardColumn.TODO) }
         var editingLine by rememberSaveable { mutableStateOf<Int?>(null) }
         var title by rememberSaveable { mutableStateOf("") }
         var description by rememberSaveable { mutableStateOf("") }
+        var color by rememberSaveable { mutableStateOf("") }
+        var checklist by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+        var menu by remember { mutableStateOf(false) }
+        var dialog by rememberSaveable { mutableStateOf<String?>(null) }
+
         if (current != null && editingLine != null) {
             val card = current.board.cards.firstOrNull { it.line == editingLine }
             val creating = editingLine == -1
@@ -97,20 +112,58 @@ class MainActivity : ComponentActivity() {
                 onDismissRequest = { editingLine = null },
                 title = { Text(if (creating) "Nuova attività" else "Modifica attività") },
                 text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(
+                        Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         OutlinedTextField(title, { title = it }, singleLine = true, label = { Text("Titolo") })
                         OutlinedTextField(description, { description = it }, maxLines = 5, label = { Text("Descrizione Markdown") })
+                        OutlinedTextField(
+                            color, { color = it }, singleLine = true,
+                            label = { Text("Colore (#RRGGBB)") },
+                            isError = color.isNotEmpty() && !MarkdownBoard.hexColor.matches(color),
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            FilterChip(color.isEmpty(), { color = "" }, { Text("Predefinito") })
+                            FilterChip(color == "#FFD43B", { color = "#FFD43B" }, { Text("Giallo") })
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            FilterChip(color == "#4A90E2", { color = "#4A90E2" }, { Text("Blu") })
+                            FilterChip(color == "#81C784", { color = "#81C784" }, { Text("Verde") })
+                            FilterChip(color == "#EF9A9A", { color = "#EF9A9A" }, { Text("Rosa") })
+                        }
+                        Text("Sottoattività", style = MaterialTheme.typography.titleSmall)
+                        checklist.forEachIndexed { index, item ->
+                            OutlinedTextField(
+                                value = item.drop(1),
+                                onValueChange = { value ->
+                                    checklist = ArrayList(checklist).apply { set(index, item.take(1) + value) }
+                                },
+                                label = { Text("Sottoattività ${index + 1}") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            TextButton(onClick = { checklist = ArrayList(checklist).apply { removeAt(index) } }) {
+                                Text("Rimuovi sottoattività ${index + 1}")
+                            }
+                        }
+                        TextButton(onClick = { checklist = ArrayList(checklist).apply { add(" ") } }) {
+                            Text("Aggiungi sottoattività")
+                        }
                         if (status.startsWith("Modifica interrotta.")) Text(status, color = MaterialTheme.colorScheme.error)
                     }
                 },
                 confirmButton = {
                     TextButton(
                         enabled = editable && title.isNotBlank() && '\n' !in title && '\r' !in title &&
-                            (creating || card != null),
+                            (creating || card != null) && (color.isEmpty() || MarkdownBoard.hexColor.matches(color)) &&
+                            checklist.all { it.drop(1).isNotBlank() },
                         onClick = {
+                            val chosenColor = color.ifEmpty { null }
+                            val entries = checklist.map { ChecklistItem(it.drop(1), it.first() == 'x') }
                             val saved = edit(current) {
-                                if (creating) current.board.create(selected, title, description)
-                                else current.board.edit(checkNotNull(card), title, description)
+                                if (creating) current.board.create(selected, title, description, chosenColor, entries)
+                                else current.board.edit(checkNotNull(card), title, description, chosenColor, entries)
                             }
                             if (saved) editingLine = null
                         },
@@ -119,103 +172,183 @@ class MainActivity : ComponentActivity() {
                 dismissButton = { TextButton(onClick = { editingLine = null }) { Text("Annulla") } },
             )
         }
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            item {
-                Text("GPO Kanban", style = MaterialTheme.typography.headlineSmall)
-                OutlinedButton(
-                    onClick = { selectFolder.launch(tree) },
-                    enabled = !busy && !dirty,
-                ) { Text("Cartella board") }
-                OutlinedButton(
-                    onClick = { selectExchange.launch(exchangeTree) },
-                    enabled = !busy,
-                ) { Text("Cartella di scambio") }
-                OutlinedButton(onClick = { refresh() }, enabled = !busy && tree != null) {
-                    Text("Aggiorna elenco ed esito")
-                }
-                Text(status)
-                if (previousRecovery) {
-                    TextButton(onClick = { exportPrevious() }, enabled = !busy && exchangeTree != null) {
-                        Text("Esporta recupero del prototipo precedente")
-                    }
-                }
-                if (conflict || externalChange || awaitingReplica) {
-                    Button(onClick = { exportDraft() }, enabled = !busy) {
-                        Text("Salva bozza con nome")
-                    }
-                }
 
-            }
-            items(files, key = { "file:${it.uri}" }) { file ->
-                TextButton(
-                    onClick = { open(file) },
-                    enabled = !busy && !dirty && pending == null,
-                    modifier = Modifier.fillMaxWidth(),
-                ) { Text(if (file.isSyncConflict) "Conflitto Syncthing · ${file.name}" else file.name) }
-            }
-            if (current != null) {
-                item {
-                    Text(current.board.title, style = MaterialTheme.typography.titleLarge)
-                    if (dirty) {
-                        Button(
-                            onClick = { queue(current) },
-                            enabled = editable && exchangeTree != null,
-                        ) { Text("Salva bozza per Fedora") }
-                        TextButton(onClick = { open(current.file) }, enabled = !busy && pending == null && files.any { it.uri == current.file.uri }) {
-                            Text("Abbandona modifiche e rileggi")
+        val closeDialog = { dialog = null }
+        when (dialog) {
+            "open" -> AlertDialog(
+                onDismissRequest = closeDialog,
+                title = { Text("Apri board") },
+                text = {
+                    Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
+                        if (files.isEmpty()) Text(if (busy) "Aggiornamento elenco…" else "Nessuna board disponibile.")
+                        files.forEach { file ->
+                            TextButton(onClick = {
+                                open(file)
+                                closeDialog()
+                            }, enabled = canOpen) {
+                                Text(if (file.isSyncConflict) "Conflitto Syncthing · ${file.name}" else file.name)
+                            }
                         }
                     }
+                },
+                confirmButton = { TextButton(onClick = closeDialog) { Text("Chiudi") } },
+            )
+            "configuration" -> AlertDialog(
+                onDismissRequest = closeDialog,
+                title = { Text("Configurazione") },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(folderStatus("Board", tree))
+                        OutlinedButton(onClick = { selectFolder.launch(tree) }, enabled = canOpen) { Text("Scegli Board") }
+                        Text(folderStatus("Scambio", exchangeTree, needsWrite = true))
+                        OutlinedButton(onClick = { selectExchange.launch(exchangeTree) }, enabled = !busy) {
+                            Text("Scegli Scambio")
+                        }
+                        Text(status, style = MaterialTheme.typography.bodySmall)
+                    }
+                },
+                confirmButton = { TextButton(onClick = closeDialog) { Text("Chiudi") } },
+            )
+            "help" -> AlertDialog(
+                onDismissRequest = closeDialog,
+                title = { Text("Guida") },
+                text = { Text(
+                    "In Fedora inizializza le cartelle Board e Scambio dal menu Strumenti, poi seleziona le " +
+                    "repliche sul telefono in Strumenti → Configurazione. Apri una board da File. " +
+                    "Puoi modificare le attività offline. Salva bozza per Fedora la mette in coda. " +
+                    "Aggiorna esito verifica la risposta di Fedora. Se trovi un conflitto, usa " +
+                    "Salva bozza con nome per conservare una copia."
+                ) },
+                confirmButton = { TextButton(onClick = closeDialog) { Text("Chiudi") } },
+            )
+            "info" -> AlertDialog(
+                onDismissRequest = closeDialog,
+                title = { Text("GPO Kanban") },
+                text = { Text("Versione " + packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()) },
+                confirmButton = { TextButton(onClick = closeDialog) { Text("Chiudi") } },
+            )
+            "discard" -> AlertDialog(
+                onDismissRequest = closeDialog,
+                title = { Text("Abbandonare le modifiche locali?") },
+                text = { Text("La board verrà riletta dalla cartella Board.") },
+                confirmButton = { TextButton(onClick = {
+                    if (current != null && !busy && pending == null) open(current.file)
+                    closeDialog()
+                }) { Text("Abbandona e rileggi") } },
+                dismissButton = { TextButton(onClick = closeDialog) { Text("Annulla") } },
+            )
+        }
+
+        Column(Modifier.fillMaxSize()) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("GPO Kanban", style = MaterialTheme.typography.titleLarge)
+                Box {
+                    TextButton(onClick = { menu = true }) { Text("Menu") }
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        Text("File", Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.labelLarge)
+                        DropdownMenuItem(text = { Text("Apri…") }, enabled = canOpen && tree != null, onClick = {
+                            menu = false; dialog = "open"; refresh()
+                        })
+                        DropdownMenuItem(
+                            text = { Text("Salva bozza per Fedora") },
+                            enabled = current != null && dirty && editable && exchangeTree != null,
+                            onClick = { menu = false; current?.let { queue(it) } },
+                        )
+                        if (canExport) DropdownMenuItem(
+                            text = { Text("Salva bozza con nome…") },
+                            enabled = !busy,
+                            onClick = { menu = false; exportDraft() },
+                        )
+                        if (dirty) DropdownMenuItem(
+                            text = { Text("Abbandona modifiche e rileggi…") },
+                            enabled = !busy && pending == null && files.any { it.uri == current.file.uri },
+                            onClick = { menu = false; dialog = "discard" },
+                        )
+                        if (previousRecovery) DropdownMenuItem(
+                            text = { Text("Esporta recupero precedente") },
+                            enabled = !busy && exchangeTree != null,
+                            onClick = { menu = false; exportPrevious() },
+                        )
+                        HorizontalDivider()
+                        Text("Strumenti", Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.labelLarge)
+                        DropdownMenuItem(text = { Text("Configurazione…") }, onClick = {
+                            menu = false; dialog = "configuration"
+                        })
+                        HorizontalDivider()
+                        DropdownMenuItem(text = { Text("Guida") }, onClick = { menu = false; dialog = "help" })
+                        DropdownMenuItem(text = { Text("Info") }, onClick = { menu = false; dialog = "info" })
+                    }
                 }
-                item {
+            }
+            HorizontalDivider()
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+                if (current != null) Text(current.board.title, style = MaterialTheme.typography.titleMedium)
+                OutlinedButton(onClick = { refresh() }, enabled = !busy && tree != null) { Text("Aggiorna esito") }
+                Text(status, style = MaterialTheme.typography.bodySmall)
+                if (current != null) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         for (column in BoardColumn.entries) {
-                            FilterChip(
-                                selected = selected == column,
-                                onClick = { selected = column },
-                                label = { Text(column.heading) },
-                            )
+                            FilterChip(selected == column, { selected = column }, { Text(column.heading) })
                         }
                     }
-                    TextButton(enabled = editable, onClick = {
-                        title = ""
-                        description = ""
-                        editingLine = -1
-                    }) { Text("Nuova attività") }
                 }
-                items(current.board.cards.filter { it.column == selected }, key = { "card:${it.line}" }) { card ->
-                    var moving by remember { mutableStateOf(false) }
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(12.dp)) {
-                            Text(card.title)
-                            if (card.description.isNotBlank()) Text(card.description)
-                            for (entry in card.checklist) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Checkbox(
-                                        checked = entry.checked,
-                                        onCheckedChange = { edit(current) { current.board.toggle(card, entry) } },
-                                        enabled = editable,
-                                    )
-                                    Text(entry.title)
-                                }
+            }
+            LazyColumn(
+                modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (current != null) {
+                    item {
+                        TextButton(enabled = editable, onClick = {
+                            title = ""
+                            description = ""
+                            color = ""
+                            checklist = arrayListOf()
+                            editingLine = -1
+                        }) { Text("Nuova attività") }
+                    }
+                    items(current.board.cards.filter { it.column == selected }, key = { "card:${it.line}" }) { card ->
+                        var moving by remember { mutableStateOf(false) }
+                        Card(Modifier.fillMaxWidth()) {
+                            card.color?.let { hex ->
+                                val stripe = Color(0xFF000000L or hex.drop(1).toLong(16))
+                                Box(Modifier.fillMaxWidth().height(6.dp).background(stripe))
                             }
-                            Row {
-                                TextButton(enabled = editable, onClick = {
-                                    title = card.title
-                                    description = card.description
-                                    editingLine = card.line
-                                }) { Text("Modifica") }
-                                Column {
-                                    TextButton(enabled = editable, onClick = { moving = true }) { Text("Sposta in…") }
-                                    DropdownMenu(expanded = moving, onDismissRequest = { moving = false }) {
-                                        for (destination in BoardColumn.entries.filter { it != selected }) {
-                                            DropdownMenuItem(text = { Text(destination.heading) }, onClick = {
-                                                moving = false
-                                                edit(current) { current.board.move(card, destination) }
-                                                selected = destination
-                                            })
+                            Column(Modifier.padding(12.dp)) {
+                                Text(card.title)
+                                if (card.description.isNotBlank()) Text(card.description)
+                                for (entry in card.checklist) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Checkbox(
+                                            checked = entry.checked,
+                                            onCheckedChange = { edit(current) { current.board.toggle(card, entry) } },
+                                            enabled = editable,
+                                        )
+                                        Text(entry.title)
+                                    }
+                                }
+                                Row {
+                                    TextButton(enabled = editable, onClick = {
+                                        title = card.title
+                                        description = card.description
+                                        color = card.color.orEmpty()
+                                        checklist = ArrayList(card.checklist.map { (if (it.checked) "x" else " ") + it.title })
+                                        editingLine = card.line
+                                    }) { Text("Modifica") }
+                                    Column {
+                                        TextButton(enabled = editable, onClick = { moving = true }) { Text("Sposta in…") }
+                                        DropdownMenu(expanded = moving, onDismissRequest = { moving = false }) {
+                                            for (destination in BoardColumn.entries.filter { it != selected }) {
+                                                DropdownMenuItem(text = { Text(destination.heading) }, onClick = {
+                                                    moving = false
+                                                    edit(current) { current.board.move(card, destination) }
+                                                    selected = destination
+                                                })
+                                            }
                                         }
                                     }
                                 }
@@ -225,6 +358,17 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    private fun folderStatus(label: String, uri: Uri?, needsWrite: Boolean = false): String {
+        if (uri == null) return "$label · cartella da scegliere"
+        val name = runCatching { DocumentsContract.getTreeDocumentId(uri).substringAfter(':') }
+            .getOrDefault(uri.toString()).ifBlank { uri.toString() }
+        val allowed = contentResolver.persistedUriPermissions.any {
+            it.uri == uri && it.isReadPermission && (!needsWrite || it.isWritePermission)
+        }
+        val permission = if (allowed) "" else " · autorizzazione mancante"
+        return "$label · $name$permission"
     }
 }
 

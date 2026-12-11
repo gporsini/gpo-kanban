@@ -52,6 +52,36 @@ class MarkdownBoardTest {
     }
 
     @Test
+    fun editsColorAndChecklistKeepingArchiveDueAndTerminators() {
+        val board = MarkdownBoard.parse(source.encodeToByteArray())
+        val card = board.cards.first()
+        assertEquals("#4A90E2", card.color)
+        val edited = board.edit(card, card.title, card.description, "#FFD43B",
+            listOf(ChecklistItem("Prima", true), ChecklistItem("Nuova", false)))
+        val expected = source.replace("#4A90E2", "#FFD43B").replace("- [ ] Seconda", "- [ ] Nuova")
+        assertArrayEquals(expected.encodeToByteArray(), edited.bytes())
+        val editedCard = edited.cards.first()
+        val reset = edited.edit(editedCard, editedCard.title, editedCard.description, null, emptyList())
+        assertEquals(null, reset.cards.first().color)
+        assertTrue(reset.cards.first().checklist.isEmpty())
+        assertTrue("<!-- gpo-due: 2026-12-12 -->" in reset.bytes().decodeToString())
+    }
+
+    @Test
+    fun createsDetailsAndEditsTheLastCardWithoutFinalNewline() {
+        val original = "# Board\n\n## To Do\n\n## In Progress\n\n## Done"
+        val initial = MarkdownBoard.parse(original.encodeToByteArray())
+        val created = initial.create(BoardColumn.DONE, "Ultima", color = "#FFD43B",
+            checklist = listOf(ChecklistItem("Da fare", false)))
+        val first = created.cards.single()
+        val edited = created.edit(first, first.title, "Nuova descrizione", null,
+            listOf(ChecklistItem("Fatto", true)))
+        assertEquals("Nuova descrizione", edited.cards.single().description)
+        assertTrue(edited.bytes().decodeToString().endsWith("- [x] Fatto"))
+        assertEquals(null, edited.cards.single().color)
+    }
+
+    @Test
     fun preservesUnicodeChecklistAndDueLikeDescriptionFromDesktop() {
         val source = source.replace("<!-- gpo-due: 2026-12-12 -->", "<!-- gpo-due: scadenza da definire -->")
             .replace("- [X] Prima", "- [X] A\u2029B")

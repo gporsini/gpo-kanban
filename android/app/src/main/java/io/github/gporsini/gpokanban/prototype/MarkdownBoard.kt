@@ -11,6 +11,14 @@ internal enum class BoardColumn(val heading: String) {
 
 internal data class ChecklistEntry(val line: Int, val title: String, val checked: Boolean)
 
+internal data class ChecklistItem(val title: String, val checked: Boolean) {
+    fun markdown(): String {
+        require(title.isNotBlank() && '\r' !in title && '\n' !in title) { "Inserisci una sottoattività su una riga." }
+        val mark = if (checked) "x" else " "
+        return "- [$mark] $title"
+    }
+}
+
 internal data class BoardCard(
     val line: Int,
     val title: String,
@@ -19,7 +27,11 @@ internal data class BoardCard(
     val descriptionStart: Int,
     val descriptionEnd: Int,
     val description: String,
-)
+    val color: String?,
+    val colorLine: Int?,
+) {
+    fun checklistItems(): List<ChecklistItem> = checklist.map { ChecklistItem(it.title, it.checked) }
+}
 
 internal class MarkdownBoard private constructor(
     private val lines: List<String>,
@@ -51,23 +63,55 @@ internal class MarkdownBoard private constructor(
         return insertCard(edited, position, block, terminator())
     }
 
-    fun create(column: BoardColumn, title: String, description: String = ""): MarkdownBoard {
+    fun create(
+        column: BoardColumn,
+        title: String,
+        description: String = "",
+        color: String? = null,
+        checklist: List<ChecklistItem> = emptyList(),
+    ): MarkdownBoard {
         val eol = terminator()
-        val block = mutableListOf(heading(title))
+        val block = mutableListOf(heading(title) + eol)
+        if (color != null) block.add(colorComment(color) + eol)
         val body = descriptionLines(description)
         if (body.isNotEmpty()) {
-            block[0] += eol
             block.add(eol)
             block.addAll(body.map { it + eol })
+        }
+        if (checklist.isNotEmpty()) {
+            block.add(eol)
+            block.addAll(checklist.map { it.markdown() + eol })
         }
         return insertCard(lines.toMutableList(), sectionEnds.getValue(column), block, eol)
     }
 
-    fun edit(card: BoardCard, title: String, description: String): MarkdownBoard {
+    fun edit(
+        card: BoardCard,
+        title: String,
+        description: String,
+        color: String? = card.color,
+        checklist: List<ChecklistItem> = card.checklistItems(),
+    ): MarkdownBoard {
         require(card in cards)
-        if (title == card.title && description == card.description) return this
+        val originalChecklist = card.checklistItems()
+        if (title == card.title && description == card.description &&
+            color == card.color && checklist == originalChecklist) return this
         val edited = lines.toMutableList()
         val eol = terminator()
+        if (checklist != originalChecklist) {
+            val start = card.checklist.firstOrNull()?.line ?: card.descriptionEnd
+            val end = card.checklist.lastOrNull()?.let { it.line + 1 } ?: start
+            val originalLines = card.checklist.groupBy { ChecklistItem(it.title, it.checked) }
+                .mapValues { ArrayDeque(it.value) }
+            val replacements = checklist.map { item ->
+                val match = originalLines[item]?.removeFirstOrNull()
+                if (match == null) item.markdown() + eol
+                else lines[match.line].let { if (it.endsWith("\n")) it else it + eol }
+            }
+            edited.subList(start, end).clear()
+            if (start == end && !edited[start - 1].endsWith("\n")) edited[start - 1] += eol
+            edited.addAll(start, replacements)
+        }
         if (description != card.description) {
             val body = descriptionLines(description)
             edited.subList(card.descriptionStart, card.descriptionEnd).clear()
@@ -81,6 +125,16 @@ internal class MarkdownBoard private constructor(
             val old = edited[card.line]
             val ending = old.substring(old.trimEnd('\r', '\n').length)
             edited[card.line] = heading(title) + ending
+        }
+        if (color != card.color) {
+            val position = card.colorLine
+            if (position != null) {
+                if (color == null) edited.removeAt(position)
+                else edited[position] = colorComment(color) + eol
+            } else if (color != null) {
+                if (!edited[card.line].endsWith("\n")) edited[card.line] += eol
+                edited.add(card.line + 1, colorComment(color) + eol)
+            }
         }
         if (!lines.last().endsWith("\n")) {
             edited[edited.lastIndex] = edited.last().trimEnd('\r', '\n')
@@ -103,6 +157,11 @@ internal class MarkdownBoard private constructor(
     private fun heading(title: String): String {
         require(title.isNotBlank() && '\r' !in title && '\n' !in title) { "Inserisci un titolo su una riga." }
         return "### " + title.replace("\\", "\\\\").replace("#", "\\#")
+    }
+
+    private fun colorComment(color: String): String {
+        require(hexColor.matches(color)) { "Usa un colore nel formato #RRGGBB." }
+        return "<!-- gpo-color: $color -->"
     }
 
     private fun terminator(): String =
@@ -133,7 +192,8 @@ internal class MarkdownBoard private constructor(
         private val linePattern = Regex("[^\\n]*\\n|[^\\n]+$")
         private val checklistPattern = Regex("""- \[([ xX])\] (.*)""", RegexOption.DOT_MATCHES_ALL)
         private val fencePattern = Regex("""(`{3,}|~{3,})(.*)""", RegexOption.DOT_MATCHES_ALL)
-        private val colorPattern = Regex("""<!-- gpo-color: #[0-9a-fA-F]{6} -->""")
+        val hexColor = Regex("""#[0-9a-fA-F]{6}""")
+        private val colorPattern = Regex("""<!-- gpo-color: (#[0-9a-fA-F]{6}) -->""")
         private val reservedColor = Regex("""<!--\s*gpo-color\b""")
         private val reserved = Regex("""(?:#{1,3}(?: |$)|- \[([ xX])\](?: |$))""")
         private val duePattern = Regex("""<!-- gpo-due: ([0-9]{4}-[0-9]{2}-[0-9]{2}) -->""")
@@ -153,6 +213,8 @@ internal class MarkdownBoard private constructor(
             var cardLine = -1
             var cardTitle = ""
             var descriptionStart = 0
+            var color: String? = null
+            var colorLine: Int? = null
             val checklist = mutableListOf<ChecklistEntry>()
             var fence: String? = null
             var metadata = mutableSetOf<String>()
@@ -164,7 +226,7 @@ internal class MarkdownBoard private constructor(
                     val description = lines.subList(descriptionStart, end).joinToString("")
                         .replace("\r\n", "\n").trim('\n')
                     cards.add(BoardCard(cardLine, cardTitle, checkNotNull(column), checklist.toList(),
-                        descriptionStart, end, description))
+                        descriptionStart, end, description, color, colorLine))
                 }
                 cardLine = -1
                 checklist.clear()
@@ -204,6 +266,8 @@ internal class MarkdownBoard private constructor(
                     descriptionStart = index + 1
                     cardTitle = displayTitle(line.drop(4))
                     metadata = mutableSetOf()
+                    color = null
+                    colorLine = null
                     continue
                 }
                 if (line.isBlank()) {
@@ -226,9 +290,12 @@ internal class MarkdownBoard private constructor(
                         metadata.add("fine")
                     }
                     reservedColor.find(line)?.range?.first == 0 -> {
-                        require("fine" !in metadata && colorPattern.matches(line) && metadata.add("colore")) {
+                        val parsedColor = colorPattern.matchEntire(line)
+                        require("fine" !in metadata && parsedColor != null && metadata.add("colore")) {
                             "Colore non valido alla riga ${index + 1}"
                         }
+                        color = parsedColor.groupValues[1]
+                        colorLine = index
                         descriptionStart = index + 1
                     }
                     due != null -> {

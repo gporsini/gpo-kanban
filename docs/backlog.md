@@ -36,6 +36,9 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-020 | Android — Informazioni e licenza GPL v3 | Da definire | APERTA | Da assegnare | Menu Android (CR-017) |
 | CR-021 | Android — Colore su tutta la scheda | Da definire | APERTA | Da assegnare | Colore delle attività Android (CR-018) |
 | CR-022 | Android — Riordinare le schede nella stessa colonna | Da definire | APERTA | Da assegnare | Spostamento attività Android (CR-007), [formato Markdown](formato-markdown.md) |
+| CR-023 | NAS — Eseguire il coordinatore automaticamente su deepviolet | Prima della CR-024 | APERTA | Da assegnare | Coordinatore (CR-007), Syncthing e Container Manager |
+| CR-024 | Fedora — Salvare da più PC tramite il coordinatore sul NAS | Dopo la CR-023 | APERTA | Da assegnare | CR-023, salvataggio delle board Fedora e protocollo delle bozze |
+| CR-025 | Fedora — Adeguare il menu Strumenti al coordinatore sul NAS | Dopo la CR-023 | APERTA | Da assegnare | CR-023 e inizializzazione delle cartelle (CR-016) |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -203,3 +206,21 @@ Verificare una scheda con uno sfondo chiaro e una con uno scuro, entrambe con de
 Prima di **Sposta in…** mostrare due pulsanti con freccia **↑** e **↓**. Ogni pressione sposta la scheda di una posizione nella colonna corrente. Disabilitare la freccia verso l’alto sulla prima scheda e quella verso il basso sull’ultima. Dare ai due pulsanti etichette accessibili e salvare l’ordine nella bozza Markdown attraverso il flusso esistente.
 
 Verificare lo spostamento nei due versi, i limiti della colonna e il caso con una sola scheda. Salvare e riaprire la board su Android e su Fedora. Controllare l’ordine e la conservazione di descrizioni, colori, scadenze, checklist e spunte.
+
+## CR-023 — NAS — Eseguire il coordinatore automaticamente su deepviolet
+
+Provare su **deepviolet** (Synology DS220+) l’esecuzione del coordinatore in Container Manager con una board di prova e cartelle **Board** e **Scambio** dedicate. Configurare l’avvio automatico dopo l’accensione o il riavvio del NAS. Conservare associazione, stato del coordinatore e ricevute su storage persistente. Il NAS è l’unico dispositivo autorizzato ad aggiornare la board ufficiale della prova. Syncthing trasferisce bozze, esiti e repliche secondo il flusso esistente.
+
+Verificare che, con **deeporange** e **deepbrown** spenti e il NAS acceso, una bozza del telefono venga applicata e che Android riceva l’esito e la board aggiornata. Ripetere dopo un riavvio del NAS per confermare l’avvio senza intervento manuale e la conservazione dello stato. Verificare anche la consegna di una bozza accodata mentre il NAS era indisponibile. Documentare la configurazione e gli esiti prima del passaggio alle board di uso quotidiano.
+
+## CR-024 — Fedora — Salvare da più PC tramite il coordinatore sul NAS
+
+Permettere a **deeporange** e **deepbrown** di modificare la stessa board gestita da **deepviolet**. Sulle board coordinate, il flusso di salvataggio di GPO Kanban Fedora conserva le modifiche localmente e le accoda al NAS come bozze basate sulla versione letta. Il NAS applica le bozze e restituisce l’esito. Fedora mostra lo stato in attesa, applicato o in conflitto e consente di conservare separatamente una bozza divergente. Le board locali fuori dal coordinamento mantengono il proprio flusso di salvataggio.
+
+Verificare il salvataggio alternato da entrambi i PC e il ritorno delle modifiche anche sul telefono. Ripetere con il NAS indisponibile e controllare il recupero della bozza dopo il riavvio dell’app e il successivo recapito. Partendo dalla stessa versione, produrre due modifiche divergenti da PC diversi. Verificare che il coordinatore applichi la prima bozza elaborata e che la seconda resti recuperabile senza sovrascrivere la board già aggiornata.
+
+## CR-025 — Fedora — Adeguare il menu Strumenti al coordinatore sul NAS
+
+Dopo il collaudo del coordinatore automatico su **deepviolet**, rimuovere **Avvia Coordinatore** e **Ferma Coordinatore** dal menu **Strumenti** di Fedora. Mantenere **Inizializza cartelle del coordinatore…** e adattare il comando affinché Fedora avvii la richiesta e **deepviolet** verifichi e registri la coppia **Board** e **Scambio** con i percorsi e lo stato del NAS. Mostrare su Fedora l’esito dell’operazione.
+
+Verificare che dal menu Fedora si possa inizializzare una coppia di cartelle di prova gestita da deepviolet, che il coordinatore sul NAS usi l’associazione e che le voci di avvio e arresto siano assenti. Ripetere la richiesta con il NAS indisponibile e verificare che Fedora segnali la mancata inizializzazione e che le associazioni esistenti siano preservate.

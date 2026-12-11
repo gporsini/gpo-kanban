@@ -29,6 +29,10 @@ Aggiornato l'11 dicembre 2026.
 
 ## Piano e autorizzazioni
 
+- [CR-025](backlog.md#cr-025--fedora--adeguare-il-menu-strumenti-al-coordinatore-sul-nas) aperta dopo la CR-023. Adeguare il menu Fedora al servizio automatico sul NAS e mantenere il comando di inizializzazione con associazione su deepviolet. [DEC-054](registro-decisioni.md#dec-054--registrazione-della-cr-025-per-il-menu-strumenti-fedora)
+
+- [CR-023 e CR-024](backlog.md#cr-023--nas--eseguire-il-coordinatore-automaticamente-su-deepviolet) aperte. Prima la prova del coordinatore automatico su deepviolet con una board dedicata, poi il salvataggio da deeporange e deepbrown tramite bozze al NAS. Release e avvio da definire. [DEC-053](registro-decisioni.md#dec-053--registrazione-del-coordinatore-su-nas-e-del-salvataggio-da-più-pc)
+
 - [CR-019–022](backlog.md#cr-019--android--semplificare-il-menu) aperte per Android su richiesta del Product Owner. Riguardano menu, Info e licenza, colore della scheda e riordino nella stessa colonna. Priorità, release e avvio da definire. [DEC-052](registro-decisioni.md#dec-052--registrazione-delle-cr-019022-per-android)
 
 - Approvati e avviati [Fedora 0.6.0](releases/0.6.0/piano.md) (CR-015 e CR-016) e [Android 0.2.0](releases/android/0.2.0/piano.md) (CR-014, CR-017 e CR-018). Richieste registrate in [DEC-047](registro-decisioni.md#dec-047--registrazione-delle-cr-015018-per-fedora-e-android), approvazione e avvio in [DEC-048](registro-decisioni.md#dec-048--approvazione-e-avvio-di-fedora-060-e-android-020).

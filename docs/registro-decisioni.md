@@ -260,3 +260,11 @@ L’11 dicembre 2026 il Product Owner ha richiesto «Installa in fedora». Insta
 ## DEC-052 — Registrazione delle CR-019–022 per Android
 
 Il Product Owner ha chiesto di registrare la semplificazione del menu, il completamento di **Info** con credito **GPO** e licenza GPL v3, il colore esteso a tutta la scheda e il riordino delle schede nella colonna tramite frecce. Le quattro CR sono aperte, con priorità e release da definire. [Backlog](backlog.md#cr-019--android--semplificare-il-menu)
+
+## DEC-053 — Registrazione del coordinatore su NAS e del salvataggio da più PC
+
+Il Product Owner ha approvato la registrazione di due CR collegate. La CR-023 riguarda la prova del coordinatore con avvio automatico su deepviolet e usa una board dedicata. La CR-024 riguarda il salvataggio della stessa board da deeporange e deepbrown attraverso il coordinatore sul NAS. La CR-024 segue la verifica della CR-023. Release e avvio da definire. [Backlog](backlog.md#cr-023--nas--eseguire-il-coordinatore-automaticamente-su-deepviolet)
+
+## DEC-054 — Registrazione della CR-025 per il menu Strumenti Fedora
+
+Il Product Owner ha chiesto di registrare la rimozione dei comandi di avvio e arresto dal menu Fedora dopo la verifica della CR-023. Il comando di inizializzazione resta nel menu e delega l’associazione della coppia Board e Scambio a deepviolet. Release e avvio da definire. [CR-025](backlog.md#cr-025--fedora--adeguare-il-menu-strumenti-al-coordinatore-sul-nas)

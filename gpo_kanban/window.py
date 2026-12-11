@@ -386,9 +386,13 @@ class Window(QMainWindow):
         self.attach(Document())
 
     def open_dialog(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Apri board", "", "Markdown (*.md);;Tutti i file (*)")
+        previous = self.settings.value("lastOpenDirectory", "", type=str)
+        directory = previous if previous and Path(previous).is_dir() else ""
+        path, _ = QFileDialog.getOpenFileName(self, "Apri board", directory, "Markdown (*.md);;Tutti i file (*)")
         if path:
-            self.open_path(path)
+            opened = self.open_path(path)
+            if opened is not None:
+                self.settings.setValue("lastOpenDirectory", str(Path(path).absolute().parent))
 
     def matching_view(self, path):
         for view in self.views():
@@ -442,6 +446,7 @@ class Window(QMainWindow):
             QMessageBox.warning(self, "Impossibile aprire la board", str(error))
         else:
             self.remember_path(path)
+            return path
 
     def autosave(self, view):
         doc = view.document

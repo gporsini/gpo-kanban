@@ -66,6 +66,55 @@ class WindowTests(unittest.TestCase):
             QTest.qWait(20)
         self.assertTrue(predicate())
 
+    def test_open_dialog_remembers_only_successful_openings(self):
+        boards = self.path.parent / "Board"
+        boards.mkdir()
+        board = boards / "valida.md"
+        board.write_bytes(self.path.read_bytes())
+        key = "lastOpenDirectory"
+        with patch.object(QFileDialog, "getOpenFileName", return_value=(str(board), "")) as choose, \
+                patch.object(QMessageBox, "warning") as warn:
+            self.window.open_dialog()
+            self.assertEqual(self.window.settings.value(key), str(boards))
+            self.window.settings.sync()
+            reopened = Window()
+            self.addCleanup(reopened.deleteLater)
+            choose.return_value = ("", "")
+            reopened.open_dialog()
+            self.assertEqual(choose.call_args.args[2], str(boards))
+            choose.return_value = (str(self.path.parent / "mancante.md"), "")
+            reopened.open_dialog()
+            warn.assert_called_once()
+            self.assertEqual(reopened.settings.value(key), str(boards))
+            board.unlink()
+            boards.rmdir()
+            choose.return_value = ("", "")
+            reopened.open_dialog()
+            self.assertEqual(choose.call_args.args[2], "")
+
+    def test_initialize_coordinator_from_menu(self):
+        boards, exchange = (self.path.parent / name for name in ("Board", "Scambio"))
+        boards.mkdir()
+        exchange.mkdir()
+        coordinator = self.window.coordinator
+        marker = boards / "gpo-kanban-coordinator.json"
+        with patch.object(QFileDialog, "getExistingDirectory") as choose, \
+                patch.object(QMessageBox, "warning") as warn, \
+                patch.object(QMessageBox, "information") as success:
+            choose.side_effect = [str(boards), "", str(boards), str(boards), str(boards), str(exchange),
+                                  str(boards), str(exchange)]
+            coordinator.init_action.trigger()
+            self.assertFalse(marker.exists())
+            coordinator.init_action.trigger()
+            warn.assert_called_once()
+            self.assertFalse(marker.exists())
+            coordinator.init_action.trigger()
+            initial = marker.read_bytes()
+            self.assertEqual(self.window.settings.value("coordinator/boards"), str(boards))
+            coordinator.init_action.trigger()
+            self.assertEqual(marker.read_bytes(), initial)
+            self.assertEqual(success.call_count, 2)
+
     def test_coordinator_menu_applies_queued_draft_after_restart(self):
         boards, exchange = (self.path.parent / name for name in ("Board di prova", "Scambio di prova"))
         boards.mkdir()

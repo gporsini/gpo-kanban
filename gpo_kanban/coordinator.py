@@ -282,7 +282,7 @@ def existing_workspace(boards, exchange):
 def bound_exchange(boards):
     identifier = workspace_marker(boards, "boards")
     if identifier is None:
-        raise ValueError("Scegli una cartella Board già associata con --init.")
+        raise ValueError("Usa Strumenti → Inizializza cartelle del coordinatore… (oppure --init da terminale).")
     workspace = Workspace(boards, identifier)
     binding_path = workspace.state / "binding.json"
     if not binding_path.is_file():

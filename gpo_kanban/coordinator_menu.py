@@ -6,7 +6,7 @@ from pathlib import Path
 from PySide6.QtCore import QObject, QProcess
 from PySide6.QtWidgets import QFileDialog, QMessageBox
 
-from .coordinator import READY, bound_exchange
+from .coordinator import READY, bound_exchange, setup
 
 
 class CoordinatorMenu(QObject):
@@ -22,6 +22,7 @@ class CoordinatorMenu(QObject):
         self.process.finished.connect(self.finished)
         self.start_action = menu.addAction("Avvia Coordinatore", self.start)
         self.stop_action = menu.addAction("Ferma Coordinatore", self.stop)
+        self.init_action = menu.addAction("Inizializza cartelle del coordinatore…", self.initialize)
         self.active = False
         self.stopping = False
         self.errors = b""
@@ -29,10 +30,32 @@ class CoordinatorMenu(QObject):
 
     def set_actions(self, *, idle):
         self.start_action.setEnabled(idle)
+        self.init_action.setEnabled(idle)
         self.stop_action.setEnabled(self.active and not self.stopping)
 
     def report(self, message):
         self.window.statusBar().showMessage(message)
+
+    def initialize(self):
+        remembered = self.window.settings.value("coordinator/boards", str(Path.home()), type=str)
+        board_path = QFileDialog.getExistingDirectory(self.window, "Scegli la cartella Board", remembered)
+        if not board_path:
+            return
+        exchange_path = QFileDialog.getExistingDirectory(
+            self.window, "Scegli la cartella Scambio", str(Path(board_path).parent),
+        )
+        if not exchange_path:
+            return
+        try:
+            boards, exchange = Path(board_path).resolve(), Path(exchange_path).resolve()
+            setup(boards, exchange)
+        except (OSError, RuntimeError, ValueError) as error:
+            self.failure("Inizializzazione del coordinatore non riuscita", str(error))
+            return
+        self.window.settings.setValue("coordinator/boards", str(boards))
+        self.report("Cartelle del coordinatore associate.")
+        QMessageBox.information(self.window, "Cartelle del coordinatore associate",
+                                f"Board: {boards}\nScambio: {exchange}")
 
     def start(self):
         remembered = self.window.settings.value("coordinator/boards", str(Path.home()), type=str)

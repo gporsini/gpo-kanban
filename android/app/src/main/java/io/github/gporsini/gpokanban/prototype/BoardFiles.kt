@@ -14,7 +14,7 @@ import java.io.InputStream
 import java.security.MessageDigest
 import java.util.UUID
 
-private const val MAX_BOARD_BYTES = 4 * 1024 * 1024
+internal const val MAX_BOARD_BYTES = 4 * 1024 * 1024
 private const val MAX_REQUEST_BYTES = ((MAX_BOARD_BYTES + 2) / 3) * 4 + 4096
 private const val MARKER_NAME = "gpo-kanban-coordinator.json"
 private val identifier = Regex("[0-9a-f]{32}")
@@ -87,6 +87,9 @@ internal class BoardFiles(context: Context) {
             workingFile.failWrite(stream)
             throw error
         }
+        val saved = workingCopy()
+        check(saved != null && saved.name == copy.name && saved.original.contentEquals(copy.original) &&
+            saved.draft.contentEquals(copy.draft)) { "Impossibile verificare la bozza locale." }
     }
 
     fun clearWorkingCopy() = workingFile.delete()

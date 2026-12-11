@@ -42,9 +42,11 @@ Usare GPO Kanban dal medesimo clone per modificare direttamente le board su Fedo
 2. Creare un’attività, modificarne titolo e descrizione e spostarla con **Sposta in…**. Cambiare anche una spunta. Attendere lo stato di bozza salvata, chiudere l’app e riaprirla ancora offline. Verificare che la bozza sia recuperata e ancora modificabile. Premere **Salva bozza per Fedora** per metterla in coda.
 3. Riattivare la connessione e attendere che Syncthing replichi board ed esito. **Aggiorna elenco ed esito** controlla subito entrambi. Verificare su Fedora le modifiche allo stesso file. Modificare la stessa board da Fedora e verificare che la modifica ritorni al telefono alla riapertura del file.
 4. Ripetere una modifica offline e cambiare la stessa board su Fedora prima di riconnettere il telefono. Verificare che **Salva bozza con nome** esporti la versione Android nella cartella di scambio e che la board Fedora resti intatta.
+5. Sospendere la replica delle board sul telefono lasciando attiva la cartella di scambio. Inviare una bozza e attendere l’esito di Fedora. Con la replica ancora sospesa, usare **Salva bozza con nome**, confrontare la copia esportata con la bozza e verificare che si possa aprire un’altra board. Riattivare la replica al termine.
+6. Su una copia di prova al limite di 4 MiB, aumentare la lunghezza di un titolo. Verificare che il dialogo mostri il limite e conservi il testo inserito, così da poterlo accorciare e salvare.
 
 ## Recupero
 
 L’app conserva una bozza in coda alla volta. Attendere l’esito di Fedora e la replica prima di riprendere la modifica. Se l'app viene chiusa durante la pubblicazione, **Aggiorna elenco ed esito** riprende la stessa richiesta. Su Fedora, un registro locale permette di recuperare una scrittura interrotta prima del salvataggio successivo. Il limite è 4 MiB per board.
 
-Syncthing trasferisce separatamente la board e l’esito. Se l’esito arriva prima, l’app mantiene la bozza visibile fino all’arrivo della replica. Se la replica cambia prima dell’invio di una bozza in modifica, l’app sospende il salvataggio e propone **Salva bozza con nome**.
+Syncthing trasferisce separatamente la board e l’esito. Dopo la conferma di Fedora, puoi attendere la replica oppure usare **Salva bozza con nome** per conservare una copia e tornare alle board. Se la replica cambia prima dell’invio di una bozza in modifica, l’app sospende il salvataggio e propone lo stesso comando. Se la scrittura locale fallisce, l’app la ritenta mentre resta aperta.

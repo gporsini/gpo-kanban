@@ -130,4 +130,24 @@ class MarkdownBoardTest {
         val output = board.edit(board.cards.single(), "Attività", "Testo nuovo").bytes().decodeToString()
         assertEquals(initial.replace("Testo originale", "Testo nuovo"), output)
     }
+
+    @Test
+    fun createsAndEditsDescriptionsWithAnArchiveHeadingInsideAFence() {
+        val initial = MarkdownBoard.parse(source.encodeToByteArray())
+        val description = "```markdown\n## Archive\n```"
+        val created = initial.create(BoardColumn.DONE, "Nuova", description)
+        assertEquals(description, created.cards.last().description)
+
+        val edited = created.edit(created.cards.first(), "Attività", "$description\n\nNota")
+        val reopened = MarkdownBoard.parse(edited.bytes())
+        assertEquals("$description\n\nNota", reopened.cards.first().description)
+        assertEquals(description, reopened.cards.last().description)
+        assertTrue(reopened.bytes().decodeToString().endsWith(source.substring(source.lastIndexOf("## Archive"))))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun refusesAnArchiveHeadingOutsideAFenceInADescription() {
+        val board = MarkdownBoard.parse(source.encodeToByteArray())
+        board.create(BoardColumn.DONE, "Nuova", "## Archive")
+    }
 }

@@ -47,6 +47,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 internal data class OpenBoard(
@@ -140,8 +142,8 @@ class MainActivity : ComponentActivity() {
                         Text("Esporta recupero del prototipo precedente")
                     }
                 }
-                if (conflict || externalChange) {
-                    Button(onClick = { exportConflict() }, enabled = !busy) {
+                if (conflict || externalChange || awaitingReplica) {
+                    Button(onClick = { exportDraft() }, enabled = !busy) {
                         Text("Salva bozza con nome")
                     }
                 }
@@ -248,8 +250,11 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
         private set
     var externalChange by mutableStateOf(false)
         private set
+    var awaitingReplica by mutableStateOf(false)
+        private set
     private var lastEdit = 0L
-    private var attemptedEdit: OpenBoard? = null
+    private var persistedEdit: OpenBoard? = null
+    private val storageOperation = Mutex()
     var previousRecovery by mutableStateOf(false)
         private set
 
@@ -265,11 +270,12 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
                 delay(2000)
                 val current = editor
                 when {
-                    busy || conflict || externalChange -> Unit
-                    pending != null -> refresh()
-                    current?.dirty == true && attemptedEdit !== current &&
+                    busy || storageOperation.isLocked || conflict -> Unit
+                    pending != null -> perform(showBusy = false) { update() }
+                    current?.dirty == true && persistedEdit !== current &&
                         android.os.SystemClock.elapsedRealtime() - lastEdit >= 750 -> saveLocal(current)
-                    current?.dirty == true && attemptedEdit === current -> perform { detectExternalChange(current) }
+                    current?.dirty == true && persistedEdit === current && !externalChange ->
+                        perform(showBusy = false) { detectExternalChange(current) }
                 }
             }
         }
@@ -340,7 +346,7 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
                 val restored = withContext(Dispatchers.IO) { MarkdownBoard.parse(copy.draft) }
                 val current = OpenBoard(source, copy.original, restored, dirty = true)
                 editor = current
-                attemptedEdit = current
+                persistedEdit = current
                 if (!detectExternalChange(current)) status = "Bozza locale recuperata."
             } else if (file != null) load(file)
             else if (boards != null && exchangeTree != null) status = "Apri una board."
@@ -349,27 +355,41 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
 
     private suspend fun showDraft(draft: PendingDraft) {
         val file = files.firstOrNull { it.name == draft.name } ?: return
+        val current = editor
+        if (current != null && current.file == file && !current.dirty &&
+            current.original.contentEquals(draft.bytes)
+        ) return
         val board = withContext(Dispatchers.IO) { MarkdownBoard.parse(draft.bytes) }
         editor = OpenBoard(file, draft.bytes, board)
     }
 
-    private fun saveLocal(current: OpenBoard) = perform {
-        attemptedEdit = current
+    private fun saveLocal(current: OpenBoard) = perform(showBusy = false) {
+        persistWorkingCopy(current)
+        if (editor !== current) return@perform
+        if (externalChange || detectExternalChange(current)) {
+            status = "La board è cambiata. Puoi salvare la bozza con un altro nome."
+        } else if (editor === current) {
+            status = "Bozza salvata sul telefono."
+        }
+    }
+
+    private suspend fun persistWorkingCopy(current: OpenBoard) {
+        if (persistedEdit === current) return
         withContext(Dispatchers.IO) {
             storage.saveWorkingCopy(WorkingCopy(current.file.name, current.original, current.board.bytes()))
         }
-        if (!detectExternalChange(current)) status = "Bozza salvata sul telefono."
+        persistedEdit = current
     }
 
     private suspend fun detectExternalChange(current: OpenBoard): Boolean {
-        externalChange = withContext(Dispatchers.IO) {
+        val changed = withContext(Dispatchers.IO) {
             val file = files.firstOrNull { it.name == current.file.name }
             file == null || !storage.read(file).contentEquals(current.original)
         }
+        if (editor !== current) return false
+        externalChange = changed
         if (externalChange) {
-            withContext(Dispatchers.IO) {
-                storage.saveWorkingCopy(WorkingCopy(current.file.name, current.original, current.board.bytes()))
-            }
+            persistWorkingCopy(current)
             status = "La board è cambiata. Puoi salvare la bozza con un altro nome."
         }
         return externalChange
@@ -377,7 +397,7 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
 
     fun queue(current: OpenBoard) = perform {
         if (editor !== current || pending != null || !current.dirty || externalChange) return@perform
-        attemptedEdit = current
+        persistWorkingCopy(current)
         if (detectExternalChange(current)) return@perform
         val draft = withContext(Dispatchers.IO) {
             val workspace = pairedWorkspace()
@@ -402,8 +422,10 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
 
     private suspend fun checkResult(draft: PendingDraft) {
         val exchange = exchangeTree
-        status = "Bozza di ${draft.name} salvata sul telefono."
-        if (exchange == null) return
+        if (exchange == null) {
+            status = "Bozza di ${draft.name} salvata sul telefono."
+            return
+        }
         val result = withContext(Dispatchers.IO) {
             require(pairedWorkspace() == draft.workspace) { "La bozza appartiene a un'altra prova." }
             val receipt = storage.result(exchange, draft)
@@ -411,6 +433,7 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
             receipt
         }
         conflict = result == DraftResult.CONFLICT
+        awaitingReplica = result == DraftResult.APPLIED
         when (result) {
             null -> status = "Bozza salvata. In attesa dell'esito di Fedora."
             DraftResult.CONFLICT -> status =
@@ -421,7 +444,7 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
                 if (file != null && data != null && fingerprint(data) != draft.base) {
                     acceptReplica(file, data)
                 } else {
-                    status = "Fedora ha applicato la bozza. In attesa che Syncthing aggiorni la board sul telefono."
+                    status = "Fedora ha applicato la bozza. Attendi Syncthing o salva una copia della bozza."
                 }
             }
         }
@@ -431,10 +454,11 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
         load(file, bytes)
         withContext(Dispatchers.IO) { storage.clearPending() }
         pending = null
+        awaitingReplica = false
         status = "Fedora ha applicato la bozza di ${file.name}."
     }
 
-    fun exportConflict() = perform {
+    fun exportDraft() = perform {
         if (externalChange) {
             val current = checkNotNull(editor)
             val exchange = checkNotNull(exchangeTree)
@@ -447,7 +471,7 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
             status = "Bozza esportata nella cartella di scambio come $name."
             return@perform
         }
-        check(conflict)
+        check(conflict || awaitingReplica)
         val draft = checkNotNull(pending)
         val exchange = checkNotNull(exchangeTree)
         val name = withContext(Dispatchers.IO) {
@@ -456,6 +480,7 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
         }
         pending = null
         conflict = false
+        awaitingReplica = false
         editor = null
         status = "Bozza esportata nella cartella di scambio come $name."
     }
@@ -485,7 +510,9 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
         if (busy || pending != null || externalChange || editor !== current || current.file.isSyncConflict) return false
         return try {
             val board = operation()
-            editor = current.copy(board = board, dirty = !board.bytes().contentEquals(current.original))
+            val bytes = board.bytes()
+            require(bytes.size <= MAX_BOARD_BYTES) { "La board modificata supera 4 MiB." }
+            editor = current.copy(board = board, dirty = !bytes.contentEquals(current.original))
             lastEdit = android.os.SystemClock.elapsedRealtime()
             if (editor?.dirty == false) perform {
                 withContext(Dispatchers.IO) { storage.clearWorkingCopy() }
@@ -498,18 +525,18 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
         }
     }
 
-    private fun perform(action: suspend () -> Unit) {
+    private fun perform(showBusy: Boolean = true, action: suspend () -> Unit) {
         if (busy) return
-        busy = true
+        if (showBusy) busy = true
         viewModelScope.launch {
             try {
-                action()
+                storageOperation.withLock { action() }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
                 status = "Operazione interrotta. ${error.message.orEmpty()}"
             } finally {
-                busy = false
+                if (showBusy) busy = false
             }
         }
     }

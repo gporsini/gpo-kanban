@@ -91,13 +91,13 @@ internal class MarkdownBoard private constructor(
     private fun descriptionLines(description: String): List<String> {
         val normalized = description.replace("\r\n", "\n").replace('\r', '\n').trim('\n')
         if (normalized.isBlank()) return emptyList()
-        val parts = normalized.split('\n')
         val sample = "# Board\n\n## To Do\n\n### Esempio\n\n" +
             normalized + "\n\n## In Progress\n\n## Done\n"
         val parsed = parse(sample)
-        require(parsed.cards.size == 1 && parsed.cards.single().checklist.isEmpty() &&
-            "## Archive" !in parts) { "Usa la barra inversa davanti ai marcatori riservati." }
-        return parts
+        require(parsed.cards.size == 1 && parsed.cards.single().checklist.isEmpty()) {
+            "Usa la barra inversa davanti ai marcatori riservati."
+        }
+        return normalized.split('\n')
     }
 
     private fun heading(title: String): String {

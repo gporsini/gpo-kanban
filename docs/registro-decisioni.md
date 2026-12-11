@@ -226,6 +226,10 @@ L’11 dicembre 2026 il Product Owner ha dichiarato «Autorizzo la pubblicazione
 
 Pubblicazione verificata l’11 dicembre 2026. Il tag remoto `v0.5.0` punta a `44f6381711d5d737f9fde77650cf3ef0966fe327`, integrato in `main` con fast-forward. La [GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/v0.5.0) è la più recente del repository. Gli archivi sorgente ZIP e tar.gz scaricati coincidono con l’albero del tag. Nell’archivio tar.gz sono state verificate la versione e la suite offscreen di 42 test.
 
+## DEC-046 — Installazione personale della release Fedora 0.5.0
+
+L’11 dicembre 2026 il Product Owner ha richiesto «Installa la release». L’installatore è stato eseguito dall’archivio GitHub del tag `v0.5.0` (`44f6381711d5d737f9fde77650cf3ef0966fe327`), confrontato con l’albero Git. Il pacchetto pubblicato coincide byte per byte con quello già installato per il collaudo, quindi l’installatore ha riutilizzato `0.5.0-f382bce8e8776c95`. Verificati versione 0.5.0, unica voce GPO Kanban nel menu GNOME e apertura della finestra su Wayland. Conservati la 0.4.0 e il backup del lanciatore. [Verifica dell’installazione](releases/0.5.0/collaudo.md#installazione-della-release-pubblicata)
+
 ## DEC-047 — Registrazione delle CR-015–018 per Fedora e Android
 
 L’11 dicembre 2026 il Product Owner ha chiesto di registrare due CR Fedora, per ricordare l’ultima cartella in **File → Apri…** e inizializzare le cartelle del coordinatore da **Strumenti**, e due CR Android, per il menu mobile con stato della sincronizzazione e per la modifica di colori e sottoattività. Priorità e release da definire. [Backlog](backlog.md#cr-015--fedora--ricordare-lultima-cartella-di-apertura)
@@ -248,3 +252,11 @@ Base del clone di lavoro `main` al commit `eb3503401ddfeea3a898d6aea4dc71c890fbd
 L’11 dicembre 2026 il Product Owner ha richiesto «Pubblica» per entrambe le candidate accettate in DEC-049. La consegna comprende l’integrazione su `main`, la GitHub Release Fedora con tag `v0.6.0` e la GitHub Release Android con tag `android-v0.2.0` e APK debug di codice versione 5. I tag identificano lo stesso albero di distribuzione. Gli SHA applicativi e le impronte delle candidate sono registrati in DEC-049.
 
 Pubblicazione verificata l’11 dicembre 2026. I tag remoti `v0.6.0` e `android-v0.2.0` puntano a `6406875593c286e968153bf02380c22b268697ce`, integrato in `main` con fast-forward. Verificati gli archivi ZIP e tar.gz di entrambe le release rispetto al tag e lo SHA-256 dell’APK Android scaricato rispetto a DEC-049. Tutti i 44 test Fedora offscreen sono passati dall’archivio pubblicato. GitHub indica Fedora 0.6.0 come release più recente. [Release Fedora](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0) · [Release Android](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.2.0)
+
+## DEC-051 — Installazione personale di Fedora 0.6.0
+
+L’11 dicembre 2026 il Product Owner ha richiesto «Installa in fedora». Installata nel profilo personale la release `v0.6.0` (`6406875593c286e968153bf02380c22b268697ce`) dall’archivio GitHub verificato rispetto al tag. Verificati la versione, l’unica voce GPO Kanban nel menu GNOME e l’apertura della copia installata su Wayland. Conservati la 0.5.0 e il backup del lanciatore precedente. [Verbale di installazione](releases/0.6.0/collaudo.md#installazione-della-release-pubblicata)
+
+## DEC-052 — Registrazione delle CR-019–022 per Android
+
+Il Product Owner ha chiesto di registrare la semplificazione del menu, il completamento di **Info** con credito **GPO** e licenza GPL v3, il colore esteso a tutta la scheda e il riordino delle schede nella colonna tramite frecce. Le quattro CR sono aperte, con priorità e release da definire. [Backlog](backlog.md#cr-019--android--semplificare-il-menu)

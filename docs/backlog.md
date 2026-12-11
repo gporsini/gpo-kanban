@@ -32,6 +32,10 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-016 | Fedora — Inizializzare le cartelle del coordinatore | Piano approvato | RILASCIATA | [0.6.0](releases/0.6.0/piano.md) | Coordinatore (CR-007), menu Strumenti (CR-013) |
 | CR-017 | Android — Menu e stato della sincronizzazione | Piano approvato | RILASCIATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007) |
 | CR-018 | Android — Colore delle attività e gestione delle sottoattività | Piano approvato | RILASCIATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007), [formato Markdown](formato-markdown.md) |
+| CR-019 | Android — Semplificare il menu | Da definire | APERTA | Da assegnare | Menu Android (CR-017) |
+| CR-020 | Android — Informazioni e licenza GPL v3 | Da definire | APERTA | Da assegnare | Menu Android (CR-017) |
+| CR-021 | Android — Colore su tutta la scheda | Da definire | APERTA | Da assegnare | Colore delle attività Android (CR-018) |
+| CR-022 | Android — Riordinare le schede nella stessa colonna | Da definire | APERTA | Da assegnare | Spostamento attività Android (CR-007), [formato Markdown](formato-markdown.md) |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -175,3 +179,27 @@ Verificare su telefono apertura, configurazione, accodamento offline, aggiorname
 In creazione e modifica dell’attività, consentire di scegliere o rimuovere il colore già previsto dal formato Markdown. Mostrare il colore sulla scheda e mantenere leggibili titolo e controlli. Nello stesso editor, consentire di aggiungere, rinominare e rimuovere le sottoattività della checklist a un livello. Conservare le spunte delle voci esistenti e la possibilità di spuntarle direttamente dalla board.
 
 Verificare la creazione, modifica e rimozione di colori e voci di checklist su una board aperta da Android. Salvare la bozza, riaprire la board sincronizzata su Fedora e controllare colore, testi e spunte. Ripetere partendo da una board Fedora con un colore personalizzato e voci già spuntate, verificando che le modifiche a un campo preservino gli altri.
+
+## CR-019 — Android — Semplificare il menu
+
+Mostrare un elenco piatto nell’ordine **Apri…**, **Salva bozza**, **Abbandona modifiche e rileggi…**, **Configurazione…**, **Guida**, **Info**. Nei flussi di recupero, **Salva bozza con nome…** prende il posto di **Salva bozza**. Mostrare **Abbandona modifiche e rileggi…** quando sono presenti modifiche locali che si possono scartare. Mantenere i percorsi di recupero esistenti accessibili nel contesto pertinente. **Aggiorna esito** resta un pulsante nella schermata della board.
+
+Verificare il menu con una board appena aperta, con modifiche locali e con una bozza in conflitto. Controllare che salvataggio, recupero e rilettura restino utilizzabili e che il menu mostri soltanto le voci previste per lo stato corrente.
+
+## CR-020 — Android — Informazioni e licenza GPL v3
+
+Completare **Info** nello stile delle applicazioni GPO Software. Mostrare il nome **GPO Kanban**, la versione in esecuzione, il riferimento a **GPO Software**, il credito **GPO**, le tecnologie **Kotlin e Jetpack Compose** e la **GNU General Public License, versione 3 (GPL-3.0-only)**. Rendere consultabile il testo della licenza anche offline e includerlo nella distribuzione Android con gli avvisi applicabili alle dipendenze distribuite. Usare **GPO** come credito pubblico nella schermata.
+
+Verificare in modalità aereo il contenuto di **Info**, la corrispondenza della versione all’APK installato e l’accesso al testo di licenza. Controllare che il credito nella schermata sia **GPO** e che il pacchetto includa la licenza e gli avvisi previsti.
+
+## CR-021 — Android — Colore su tutta la scheda
+
+Usare il colore scelto come sfondo di tutta la scheda, compresa l’area di descrizione, checklist e comandi. Adattare il colore di testi, icone e controlli perché restino leggibili su sfondi chiari e scuri. In assenza di un colore personalizzato, usare lo sfondo predefinito.
+
+Verificare una scheda con uno sfondo chiaro e una con uno scuro, entrambe con descrizione e checklist. Controllare l’estensione dello sfondo, la leggibilità dei comandi e il ritorno allo sfondo predefinito dopo la rimozione del colore.
+
+## CR-022 — Android — Riordinare le schede nella stessa colonna
+
+Prima di **Sposta in…** mostrare due pulsanti con freccia **↑** e **↓**. Ogni pressione sposta la scheda di una posizione nella colonna corrente. Disabilitare la freccia verso l’alto sulla prima scheda e quella verso il basso sull’ultima. Dare ai due pulsanti etichette accessibili e salvare l’ordine nella bozza Markdown attraverso il flusso esistente.
+
+Verificare lo spostamento nei due versi, i limiti della colonna e il caso con una sola scheda. Salvare e riaprire la board su Android e su Fedora. Controllare l’ordine e la conservazione di descrizioni, colori, scadenze, checklist e spunte.

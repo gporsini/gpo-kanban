@@ -25,3 +25,7 @@ L’11 dicembre 2026 il pacchetto `0.5.0-f382bce8e8776c95` è stato installato c
 ## Esito della prova sul telefono
 
 L’11 dicembre 2026 il Product Owner ha comunicato «Test superato» per la prova Fedora–Android sulla candidata installata `0.5.0-f382bce8e8776c95`. La prova riguarda la bozza salvata dal telefono a coordinatore fermo, l’applicazione sulla board Fedora dopo il riavvio dal menu e il ritorno dell’esito al telefono. Esito riferito dal Product Owner.
+
+## Installazione della release pubblicata
+
+L’11 dicembre 2026 è stato eseguito `install-fedora.py` dall’archivio GitHub del tag `v0.5.0` (`44f6381711d5d737f9fde77650cf3ef0966fe327`), verificato rispetto all’albero Git. I file della release coincidono con quelli della candidata installata. L’installatore ha riutilizzato il pacchetto `0.5.0-f382bce8e8776c95`. Verificati la versione tramite il lanciatore installato, l’unica voce GNOME, l’apertura della finestra su Wayland e la disponibilità di **Avvia Coordinatore**. Conservati la copia 0.4.0 e il backup del lanciatore. [DEC-046](../../registro-decisioni.md#dec-046--installazione-personale-della-release-fedora-050)

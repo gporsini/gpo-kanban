@@ -4,6 +4,10 @@ Aggiornato l'11 dicembre 2026.
 
 ## Situazione
 
+- L’11 dicembre 2026 è stata installata nel profilo Fedora personale la [release 0.6.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0) dall’archivio del tag `v0.6.0`. Verificati versione, lanciatore GNOME e finestra su Wayland. Conservati la 0.5.0 e il suo lanciatore di riserva. [DEC-051](registro-decisioni.md#dec-051--installazione-personale-di-fedora-060)
+
+- L’11 dicembre 2026 è stata installata nel profilo Fedora personale la release 0.5.0 dall’archivio del tag `v0.5.0`. L’installatore ha riutilizzato il pacchetto già collaudato, identico alla release. Verificati versione, lanciatore GNOME e finestra su Wayland. [DEC-046](registro-decisioni.md#dec-046--installazione-personale-della-release-fedora-050)
+
 - Il 7 dicembre 2026 è stata installata la 0.4.0 nel profilo Fedora personale dal tag pubblicato. Verificati i file, la versione, il lanciatore e l’avvio su Wayland. Conservati la copia 0.3.1 e il suo lanciatore di riserva. [DEC-033](registro-decisioni.md#dec-033--installazione-personale-della-040-su-fedora)
 
 - Versione stabile Fedora: [0.6.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0). Versione Android: [0.2.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.2.0). Pubblicate l’11 dicembre 2026, con tag distinti sul commit `6406875593c286e968153bf02380c22b268697ce`. Verificati gli archivi sorgente, l’APK accettato in L4 e i 44 test Fedora offscreen. [DEC-050](registro-decisioni.md#dec-050--pubblicazione-di-fedora-060-e-android-020)
@@ -24,6 +28,8 @@ Aggiornato l'11 dicembre 2026.
 - Il 6 dicembre 2026 è stata installata la 0.3.0 nel profilo Fedora personale dal tag pubblicato. Verificati versione, corrispondenza dei file al tag, unica voce GNOME e avvio su Wayland. Conservati la copia 0.2.0 e il suo lanciatore di riserva. [DEC-023](registro-decisioni.md#dec-023--installazione-personale-della-030-su-fedora)
 
 ## Piano e autorizzazioni
+
+- [CR-019–022](backlog.md#cr-019--android--semplificare-il-menu) aperte per Android su richiesta del Product Owner. Riguardano menu, Info e licenza, colore della scheda e riordino nella stessa colonna. Priorità, release e avvio da definire. [DEC-052](registro-decisioni.md#dec-052--registrazione-delle-cr-019022-per-android)
 
 - Approvati e avviati [Fedora 0.6.0](releases/0.6.0/piano.md) (CR-015 e CR-016) e [Android 0.2.0](releases/android/0.2.0/piano.md) (CR-014, CR-017 e CR-018). Richieste registrate in [DEC-047](registro-decisioni.md#dec-047--registrazione-delle-cr-015018-per-fedora-e-android), approvazione e avvio in [DEC-048](registro-decisioni.md#dec-048--approvazione-e-avvio-di-fedora-060-e-android-020).
 

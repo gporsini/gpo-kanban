@@ -8,6 +8,8 @@ Usa **File → Nuova board** (`Ctrl+N`) oppure **Apri** (`Ctrl+O`). Alla prima m
 
 **File → Recenti** conserva tra gli avvii le board che hai aperto, a partire dalla più recente. Se un file è già aperto, selezionarlo attiva la sua scheda. Se lo hai spostato, aprilo dalla nuova posizione con **Apri**.
 
+Su Fedora 0.6.0, **File → Apri…** riparte dalla cartella dell’ultima board aperta da quel comando.
+
 ## Gestire le attività
 
 Premi **+ Aggiungi attività** nella colonna, digita il titolo e premi `Invio`. Il campo è pronto per il titolo successivo. Premi `Esc` per chiuderlo.
@@ -44,7 +46,7 @@ In caso di errore di scrittura, puoi riprovare o scegliere un altro percorso. Se
 
 ## Ricevere le bozze Android
 
-Su Fedora 0.5.0, apri **Strumenti → Avvia Coordinatore** e scegli la cartella **Board** già associata a **Scambio**. GPO Kanban ritrova la cartella **Scambio** dall’associazione locale e ricorda l’ultima cartella **Board** selezionata. Per associare cartelle nuove, segui la [configurazione iniziale](../android/README.md#cartelle-per-la-prova).
+Su Fedora 0.5.0, apri **Strumenti → Avvia Coordinatore** e scegli la cartella **Board** già associata a **Scambio**. GPO Kanban ritrova la cartella **Scambio** dall’associazione locale e ricorda l’ultima cartella **Board** selezionata. Su Fedora 0.6.0 puoi associare nuove cartelle da **Strumenti → Inizializza cartelle del coordinatore…**. Scegli prima **Board** e poi **Scambio**. Per impostare Syncthing segui la [configurazione iniziale](../android/README.md#cartelle-per-la-prova).
 
 La barra in basso mostra l’esito di avvio e arresto. **Strumenti → Ferma Coordinatore** e la chiusura dell’app arrestano il coordinatore avviato da quella finestra. Per continuare a ricevere bozze da Android, tieni Fedora acceso, Syncthing in esecuzione e GPO Kanban aperto. Puoi minimizzare la finestra o chiudere la singola scheda della board.
 

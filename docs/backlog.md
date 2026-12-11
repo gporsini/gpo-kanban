@@ -25,7 +25,11 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-011 | Verificare la fluidità del trascinamento | Prima verifica della 0.3.1 | RILASCIATA | [0.3.1](releases/0.3.1/piano.md), correzione se riproducibile | Trascinamento e indicatore di inserimento (REQ-004) |
 | CR-012 | Duplicare una scheda | Piano approvato | RILASCIATA | [0.4.0](releases/0.4.0/piano.md) | Menu contestuale (REQ-007), Annulla/Ripristina (REQ-010), scadenze (CR-008) |
 | CR-013 | Controllo del coordinatore da Fedora | Piano approvato | RILASCIATA | [0.5.0](releases/0.5.0/piano.md) | Coordinatore di salvataggio Android–Fedora (CR-007) |
-| CR-014 | Icona Android uguale a Fedora | Da definire | APERTA | Da assegnare | App Android (CR-007), icona Fedora |
+| CR-014 | Icona Android uguale a Fedora | Piano approvato | ACCETTATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007), icona Fedora |
+| CR-015 | Fedora — Ricordare l’ultima cartella di apertura | Piano approvato | ACCETTATA | [0.6.0](releases/0.6.0/piano.md) | Apertura delle board (REQ-009) |
+| CR-016 | Fedora — Inizializzare le cartelle del coordinatore | Piano approvato | ACCETTATA | [0.6.0](releases/0.6.0/piano.md) | Coordinatore (CR-007), menu Strumenti (CR-013) |
+| CR-017 | Android — Menu e stato della sincronizzazione | Piano approvato | ACCETTATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007) |
+| CR-018 | Android — Colore delle attività e gestione delle sottoattività | Piano approvato | ACCETTATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007), [formato Markdown](formato-markdown.md) |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -143,3 +147,29 @@ Verificare che **Avvia Coordinatore** metta in esecuzione il coordinatore e che 
 Usare nel launcher Android la stessa icona di GPO Kanban per Fedora, adattandola ai formati richiesti da Android per mantenere l’identità visiva dell’app. [DEC-038](registro-decisioni.md#dec-038--approvazione-delle-cr-013-e-cr-014)
 
 Verificare sul telefono che il launcher mostri l’icona di GPO Kanban con lo stesso disegno e gli stessi colori dell’icona Fedora.
+
+## CR-015 — Fedora — Ricordare l’ultima cartella di apertura
+
+**File → Apri…** riparte dalla cartella dell’ultima board aperta con successo tramite il comando, anche dopo aver riavviato GPO Kanban. Al primo uso o se la cartella è divenuta indisponibile, il selettore usa la posizione predefinita. L’annullamento del dialogo e un’apertura fallita conservano la preferenza precedente.
+
+Verificare aprendo board da due cartelle diverse, riavviando l’app e riaprendo il dialogo. Ripetere dopo avere annullato una selezione in una terza cartella e dopo avere reso indisponibile l’ultima cartella memorizzata.
+
+## CR-016 — Fedora — Inizializzare le cartelle del coordinatore
+
+Aggiungere **Strumenti → Inizializza cartelle del coordinatore…**. Il comando fa scegliere due cartelle esistenti, **Board** e **Scambio**, e riusa i controlli dell’attuale `--init`. Mostra le due cartelle e l’esito dell’associazione. Completata l’inizializzazione, **Avvia Coordinatore** propone la cartella Board appena associata. In caso di avvio su cartella non associata, il messaggio indica la voce di menu da usare.
+
+Verificare inizializzazione e successivo avvio dal menu senza terminale. Ripetere con la stessa coppia e verificare che mantenga l’associazione. Provare due cartelle coincidenti, annidate o già associate a spazi diversi e verificare che l’app segnali il problema preservando le associazioni esistenti. Annullare la scelta e verificare che l’operazione termini senza scritture.
+
+## CR-017 — Android — Menu e stato della sincronizzazione
+
+Organizzare i comandi in una barra superiore con menu mobile. In **File** inserire **Apri…**, per scegliere una board dalla cartella configurata, e **Salva bozza per Fedora**, che mette in coda la bozza. Aggiungere **Salva bozza con nome…** nei casi in cui è disponibile l’esportazione di recupero. In **Strumenti → Configurazione…** raccogliere le scelte delle cartelle **Board** e **Scambio**, con indicazione delle cartelle correnti e dei permessi mancanti. Rendere **Guida** e **Info** raggiungibili dal menu. La guida descrive configurazione, uso offline e recupero dei conflitti. Info mostra la versione installata.
+
+Collocare **Aggiorna esito** in un pulsante nella schermata principale, con il messaggio di stato subito sotto. Distinguere bozza in attesa, applicata, in conflitto ed errore. Nell’elenco **File → Apri…** aggiornare la lista delle board disponibili. Usare componenti mobile coerenti per menu, schede e selezione delle colonne. Mantenere visibili il titolo della board e la colonna attiva durante l’uso.
+
+Verificare su telefono apertura, configurazione, accodamento offline, aggiornamento dello stato e accesso al recupero in caso di conflitto. Verificare che Guida e Info si aprano senza una board caricata e che navigazione e rotazione preservino la bozza.
+
+## CR-018 — Android — Colore delle attività e gestione delle sottoattività
+
+In creazione e modifica dell’attività, consentire di scegliere o rimuovere il colore già previsto dal formato Markdown. Mostrare il colore sulla scheda e mantenere leggibili titolo e controlli. Nello stesso editor, consentire di aggiungere, rinominare e rimuovere le sottoattività della checklist a un livello. Conservare le spunte delle voci esistenti e la possibilità di spuntarle direttamente dalla board.
+
+Verificare la creazione, modifica e rimozione di colori e voci di checklist su una board aperta da Android. Salvare la bozza, riaprire la board sincronizzata su Fedora e controllare colore, testi e spunte. Ripetere partendo da una board Fedora con un colore personalizzato e voci già spuntate, verificando che le modifiche a un campo preservino gli altri.

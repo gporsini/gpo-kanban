@@ -1,5 +1,10 @@
 # Changelog
 
+## In collaudo
+
+- Fedora 0.6.0 ricorda l’ultima cartella di apertura e inizializza Board e Scambio dal menu Strumenti.
+- Android 0.2.0 aggiunge il menu mobile, l’icona Fedora e la modifica di colori e checklist.
+
 ## 0.5.0 — 2026-12-11
 
 - Avvio e arresto del coordinatore Android–Fedora dal menu Strumenti, con indicazione dell’esito e memoria dell’ultima cartella Board selezionata.

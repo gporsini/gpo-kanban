@@ -225,3 +225,20 @@ L’11 dicembre 2026 il Product Owner ha richiesto «Installa la candidata per e
 L’11 dicembre 2026 il Product Owner ha dichiarato «Autorizzo la pubblicazione» per la CR-013 accettata in DEC-043. La pubblicazione comprende l’integrazione su `main`, il tag `v0.5.0` e la GitHub Release con gli archivi sorgente. Candidata applicativa `612f3ace33c0bd425bb91d7bf29fb25bdc089fa8` sul ramo locale `release/0.5`.
 
 Pubblicazione verificata l’11 dicembre 2026. Il tag remoto `v0.5.0` punta a `44f6381711d5d737f9fde77650cf3ef0966fe327`, integrato in `main` con fast-forward. La [GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/v0.5.0) è la più recente del repository. Gli archivi sorgente ZIP e tar.gz scaricati coincidono con l’albero del tag. Nell’archivio tar.gz sono state verificate la versione e la suite offscreen di 42 test.
+
+## DEC-047 — Registrazione delle CR-015–018 per Fedora e Android
+
+L’11 dicembre 2026 il Product Owner ha chiesto di registrare due CR Fedora, per ricordare l’ultima cartella in **File → Apri…** e inizializzare le cartelle del coordinatore da **Strumenti**, e due CR Android, per il menu mobile con stato della sincronizzazione e per la modifica di colori e sottoattività. Priorità e release da definire. [Backlog](backlog.md#cr-015--fedora--ricordare-lultima-cartella-di-apertura)
+
+## DEC-048 — Approvazione e avvio di Fedora 0.6.0 e Android 0.2.0
+
+Il Product Owner ha risposto «Approvo il piano e avvialo» alla proposta di includere le CR-015 e CR-016 in Fedora 0.6.0 e le CR-014, CR-017 e CR-018 in Android 0.2.0. Base del clone di lavoro e del remoto verificata su `eb3503401ddfeea3a898d6aea4dc71c890fbd9e0`. [Piano Fedora](releases/0.6.0/piano.md) · [Piano Android](releases/android/0.2.0/piano.md)
+
+## DEC-049 — Accettazione L4 di Fedora 0.6.0 e Android 0.2.0
+
+Il Product Owner ha dichiarato «Accetto L4 per Fedora 0.6.0 e Android 0.2.0» al termine delle verifiche di sincronizzazione nei due versi e di conservazione delle versioni in conflitto.
+
+- **Fedora 0.6.0**, CR-015 e CR-016. Pacchetto di prova `0.6.0-b374fa13de851e3f`, impronta SHA-256 dei file applicativi `b374fa13de851e3f3968cc4f6d0e99ef02e5e5dccfc156db7367413c8fe10eb7`. Candidata `c26794009f5e2f53fae0c7e6cb28903e649721d3`. [Rapporto Fedora](releases/0.6.0/collaudo.md)
+- **Android 0.2.0**, CR-014, CR-017 e CR-018. APK debug, codice versione 5, SHA-256 `5def4a2493d30bb52d0535a0b94916b4c63970012a68aeacc6460d464f45869e`. Candidata `45882be2ba1614d2b59a10bd340057b5ef832d80`. [Rapporto Android](releases/android/0.2.0/collaudo.md)
+
+Base del clone di lavoro `main` al commit `eb3503401ddfeea3a898d6aea4dc71c890fbd9e0`. L’accettazione è associata alle impronte degli artefatti collaudati. Entrambi i commit delle candidate sono nel ramo locale `release/0.6`. La pubblicazione richiede autorizzazione separata.

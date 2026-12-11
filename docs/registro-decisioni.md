@@ -219,3 +219,7 @@ L’11 dicembre 2026 il Product Owner ha dichiarato «Accetto l4» per Fedora 0.
 ## DEC-044 — Installazione di prova della candidata Fedora 0.5.0
 
 L’11 dicembre 2026 il Product Owner ha richiesto «Installa la candidata per effettuare la prova». Installato nel profilo personale il pacchetto `0.5.0-f382bce8e8776c95`, con l’impronta approvata in DEC-043. Verificati versione 0.5.0, corrispondenza dei file, lanciatore GNOME e apertura della finestra su Wayland. Conservati la copia 0.4.0 e il backup del lanciatore precedente. La candidata è disponibile per la prova con il telefono. [Verifica dell’installazione](releases/0.5.0/collaudo.md#installazione-di-prova-nel-profilo-fedora)
+
+## DEC-045 — Pubblicazione di Fedora 0.5.0
+
+L’11 dicembre 2026 il Product Owner ha dichiarato «Autorizzo la pubblicazione» per la CR-013 accettata in DEC-043. La pubblicazione comprende l’integrazione su `main`, il tag `v0.5.0` e la GitHub Release con gli archivi sorgente. Candidata applicativa `612f3ace33c0bd425bb91d7bf29fb25bdc089fa8` sul ramo locale `release/0.5`.

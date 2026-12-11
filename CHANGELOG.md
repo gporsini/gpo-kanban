@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0 — Candidata accettata
+## 0.5.0 — 2026-12-11
 
 - Avvio e arresto del coordinatore Android–Fedora dal menu Strumenti, con indicazione dell’esito e memoria dell’ultima cartella Board selezionata.
 

@@ -25,4 +25,4 @@ Per la CR-014 sull’icona Android è prevista una patch Android successiva.
 
 Base verificata `main`, commit `5451e8594160d3c217f62a88363ad7912e8b236e`. Esiti e attività residue nel [rapporto di collaudo](collaudo.md).
 
-Accettazione L4 espressa dal Product Owner per il pacchetto `0.5.0-f382bce8e8776c95`. Il Product Owner ha confermato il superamento della [prova con il telefono](collaudo.md#esito-della-prova-sul-telefono). Candidata consolidata nel ramo locale `release/0.5`, commit `612f3ace33c0bd425bb91d7bf29fb25bdc089fa8`. La pubblicazione attende autorizzazione. [DEC-043](../../registro-decisioni.md#dec-043--accettazione-funzionale-della-050)
+Accettazione L4 espressa dal Product Owner per il pacchetto `0.5.0-f382bce8e8776c95`. Il Product Owner ha confermato il superamento della [prova con il telefono](collaudo.md#esito-della-prova-sul-telefono). Candidata consolidata nel ramo locale `release/0.5`, commit `612f3ace33c0bd425bb91d7bf29fb25bdc089fa8`. Pubblicazione autorizzata in [DEC-045](../../registro-decisioni.md#dec-045--pubblicazione-di-fedora-050). [DEC-043](../../registro-decisioni.md#dec-043--accettazione-funzionale-della-050)

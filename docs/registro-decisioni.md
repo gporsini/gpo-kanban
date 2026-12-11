@@ -242,3 +242,7 @@ Il Product Owner ha dichiarato «Accetto L4 per Fedora 0.6.0 e Android 0.2.0» a
 - **Android 0.2.0**, CR-014, CR-017 e CR-018. APK debug, codice versione 5, SHA-256 `5def4a2493d30bb52d0535a0b94916b4c63970012a68aeacc6460d464f45869e`. Candidata `45882be2ba1614d2b59a10bd340057b5ef832d80`. [Rapporto Android](releases/android/0.2.0/collaudo.md)
 
 Base del clone di lavoro `main` al commit `eb3503401ddfeea3a898d6aea4dc71c890fbd9e0`. L’accettazione è associata alle impronte degli artefatti collaudati. Entrambi i commit delle candidate sono nel ramo locale `release/0.6`. La pubblicazione richiede autorizzazione separata.
+
+## DEC-050 — Pubblicazione di Fedora 0.6.0 e Android 0.2.0
+
+L’11 dicembre 2026 il Product Owner ha richiesto «Pubblica» per entrambe le candidate accettate in DEC-049. La consegna comprende l’integrazione su `main`, la GitHub Release Fedora con tag `v0.6.0` e la GitHub Release Android con tag `android-v0.2.0` e APK debug di codice versione 5. I tag identificano lo stesso albero di distribuzione. Gli SHA applicativi e le impronte delle candidate sono registrati in DEC-049.

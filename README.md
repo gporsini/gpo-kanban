@@ -1,6 +1,6 @@
 # GPO Kanban
 
-Applicazione desktop per gestire board Kanban salvate come file Markdown. La [versione 0.5.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.5.0) gestisce più board in schede, ciascuna con le colonne **To Do**, **In Progress** e **Done**.
+Applicazione desktop per gestire board Kanban salvate come file Markdown. La [versione 0.6.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0) gestisce più board in schede, ciascuna con le colonne **To Do**, **In Progress** e **Done**.
 
 ## Avvio dal clone
 
@@ -14,11 +14,11 @@ python3 -m gpo_kanban
 
 Per aprire una board direttamente, passare il percorso come argomento. Per provare le modifiche, lavorare su una copia di [preparazione-prove.md](examples/preparazione-prove.md). L'applicazione funziona offline.
 
-La versione Fedora 0.5.0 aggiunge il controllo del coordinatore Android dal menu **Strumenti**. La [guida utente](docs/guida-utente.md#ricevere-le-bozze-android) descrive la configurazione e i comandi.
+Dal menu **Strumenti** puoi inizializzare le cartelle Board e Scambio e controllare il coordinatore Android. La [guida utente](docs/guida-utente.md#ricevere-le-bozze-android) descrive la configurazione e i comandi.
 
 ## Installazione per utente su Fedora GNOME
 
-Con i pacchetti Fedora indicati sopra, eseguire dalla cartella dei sorgenti della 0.5.0:
+Con i pacchetti Fedora indicati sopra, eseguire dalla cartella dei sorgenti della 0.6.0:
 
 ```bash
 /usr/bin/python3 install-fedora.py
@@ -40,12 +40,14 @@ I test Qt usano il backend offscreen per impostazione predefinita. In una sessio
 
 - [Guida utente](docs/guida-utente.md)
 - [Formato Markdown](docs/formato-markdown.md)
-- [Prototipo Android](android/README.md)
+- [GPO Kanban Android](android/README.md)
 - [Piano 0.1.0](docs/releases/0.1.0/piano.md)
 - [Piano 0.2.0](docs/releases/0.2.0/piano.md)
 - [Piano 0.3.0](docs/releases/0.3.0/piano.md)
 - [Piano 0.4.0](docs/releases/0.4.0/piano.md)
 - [Piano 0.5.0](docs/releases/0.5.0/piano.md)
+- [Piano 0.6.0](docs/releases/0.6.0/piano.md)
+- [Note di rilascio 0.6.0](docs/releases/0.6.0/note-di-rilascio.md)
 - [Note di rilascio 0.5.0](docs/releases/0.5.0/note-di-rilascio.md)
 - [Note di rilascio 0.4.0](docs/releases/0.4.0/note-di-rilascio.md)
 - [Note di rilascio 0.3.1](docs/releases/0.3.1/note-di-rilascio.md)

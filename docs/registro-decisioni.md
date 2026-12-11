@@ -246,3 +246,5 @@ Base del clone di lavoro `main` al commit `eb3503401ddfeea3a898d6aea4dc71c890fbd
 ## DEC-050 — Pubblicazione di Fedora 0.6.0 e Android 0.2.0
 
 L’11 dicembre 2026 il Product Owner ha richiesto «Pubblica» per entrambe le candidate accettate in DEC-049. La consegna comprende l’integrazione su `main`, la GitHub Release Fedora con tag `v0.6.0` e la GitHub Release Android con tag `android-v0.2.0` e APK debug di codice versione 5. I tag identificano lo stesso albero di distribuzione. Gli SHA applicativi e le impronte delle candidate sono registrati in DEC-049.
+
+Pubblicazione verificata l’11 dicembre 2026. I tag remoti `v0.6.0` e `android-v0.2.0` puntano a `6406875593c286e968153bf02380c22b268697ce`, integrato in `main` con fast-forward. Verificati gli archivi ZIP e tar.gz di entrambe le release rispetto al tag e lo SHA-256 dell’APK Android scaricato rispetto a DEC-049. Tutti i 44 test Fedora offscreen sono passati dall’archivio pubblicato. GitHub indica Fedora 0.6.0 come release più recente. [Release Fedora](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0) · [Release Android](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.2.0)

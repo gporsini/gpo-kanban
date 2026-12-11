@@ -1,5 +1,7 @@
 # Backlog — GPO Kanban
 
+Le CR-015 e CR-016 sono incluse in [Fedora 0.6.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0). Le CR-014, CR-017 e CR-018 sono incluse in [Android 0.2.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.2.0).
+
 Aggiornato l'11 dicembre 2026.
 
 Le CR da CR-001 a CR-004 derivano dallo scouting di applicazioni Kanban per Linux. L'approvazione è registrata in [DEC-006](registro-decisioni.md#dec-006--esiti-dello-scouting-linux). Il perimetro iniziale del prodotto è descritto nei [requisiti](requisiti.md). Le CR-003, CR-005 e CR-006 sono incluse nella 0.2.0 pubblicata e sono state accettate in L4 sulla candidata `d34734b1f28379a8b145171dcdf820c0a823041e`. [Rapporto di collaudo](releases/0.2.0/collaudo.md#accettazione-funzionale-l4)
@@ -25,11 +27,11 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-011 | Verificare la fluidità del trascinamento | Prima verifica della 0.3.1 | RILASCIATA | [0.3.1](releases/0.3.1/piano.md), correzione se riproducibile | Trascinamento e indicatore di inserimento (REQ-004) |
 | CR-012 | Duplicare una scheda | Piano approvato | RILASCIATA | [0.4.0](releases/0.4.0/piano.md) | Menu contestuale (REQ-007), Annulla/Ripristina (REQ-010), scadenze (CR-008) |
 | CR-013 | Controllo del coordinatore da Fedora | Piano approvato | RILASCIATA | [0.5.0](releases/0.5.0/piano.md) | Coordinatore di salvataggio Android–Fedora (CR-007) |
-| CR-014 | Icona Android uguale a Fedora | Piano approvato | ACCETTATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007), icona Fedora |
-| CR-015 | Fedora — Ricordare l’ultima cartella di apertura | Piano approvato | ACCETTATA | [0.6.0](releases/0.6.0/piano.md) | Apertura delle board (REQ-009) |
-| CR-016 | Fedora — Inizializzare le cartelle del coordinatore | Piano approvato | ACCETTATA | [0.6.0](releases/0.6.0/piano.md) | Coordinatore (CR-007), menu Strumenti (CR-013) |
-| CR-017 | Android — Menu e stato della sincronizzazione | Piano approvato | ACCETTATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007) |
-| CR-018 | Android — Colore delle attività e gestione delle sottoattività | Piano approvato | ACCETTATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007), [formato Markdown](formato-markdown.md) |
+| CR-014 | Icona Android uguale a Fedora | Piano approvato | RILASCIATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007), icona Fedora |
+| CR-015 | Fedora — Ricordare l’ultima cartella di apertura | Piano approvato | RILASCIATA | [0.6.0](releases/0.6.0/piano.md) | Apertura delle board (REQ-009) |
+| CR-016 | Fedora — Inizializzare le cartelle del coordinatore | Piano approvato | RILASCIATA | [0.6.0](releases/0.6.0/piano.md) | Coordinatore (CR-007), menu Strumenti (CR-013) |
+| CR-017 | Android — Menu e stato della sincronizzazione | Piano approvato | RILASCIATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007) |
+| CR-018 | Android — Colore delle attività e gestione delle sottoattività | Piano approvato | RILASCIATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007), [formato Markdown](formato-markdown.md) |
 
 ## CR-001 — Inserimento rapido nella colonna
 

@@ -10,3 +10,5 @@ L1 copre la regressione automatizzata, inclusi dialoghi e associazione. L2 verif
 [Rapporto di collaudo](collaudo.md)
 
 Candidata accettata in L4 e consolidata sul ramo locale `release/0.6`, commit `c26794009f5e2f53fae0c7e6cb28903e649721d3`. [DEC-049](../../registro-decisioni.md#dec-049--accettazione-l4-di-fedora-060-e-android-020)
+
+Pubblicazione verificata l’11 dicembre 2026 con tag `v0.6.0` sul commit `6406875593c286e968153bf02380c22b268697ce`. [GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0)

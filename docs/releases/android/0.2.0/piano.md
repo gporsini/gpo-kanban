@@ -11,3 +11,5 @@ L1 verifica compilazione, risorse dell’APK e regressioni Markdown. L2 verifica
 [Rapporto di collaudo](collaudo.md)
 
 Candidata accettata in L4 e consolidata sul ramo locale `release/0.6`, commit `45882be2ba1614d2b59a10bd340057b5ef832d80`. [DEC-049](../../../registro-decisioni.md#dec-049--accettazione-l4-di-fedora-060-e-android-020)
+
+Pubblicazione verificata l’11 dicembre 2026 con tag `android-v0.2.0` sul commit `6406875593c286e968153bf02380c22b268697ce`. [GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.2.0)

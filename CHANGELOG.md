@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 — Candidata accettata
+
+- Avvio e arresto del coordinatore Android–Fedora dal menu Strumenti, con indicazione dell’esito e memoria dell’ultima cartella Board selezionata.
+
 ## Android 0.1.0 — 2026-12-11
 
 - Consulta e modifica offline una board Markdown alla volta. Crea e modifica attività, aggiorna le checklist e sposta le attività tra colonne.

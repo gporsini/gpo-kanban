@@ -41,3 +41,11 @@ In **Info → Informazioni su GPO Kanban…** trovi la versione in esecuzione. L
 Quando il file associato viene modificato o eliminato all'esterno, compare un avviso e l'autosalvataggio si sospende. Scegli **Salva con nome** e indica un altro percorso per conservare la board corrente e riprendere l'autosalvataggio. Se vuoi usare la copia su disco, premi **Ricarica dal disco** e conferma l'eventuale scarto delle modifiche locali.
 
 In caso di errore di scrittura, puoi riprovare o scegliere un altro percorso. Se una scheda contiene modifiche non salvate, alla chiusura puoi salvarle, scartarle o annullare la chiusura.
+
+## Ricevere le bozze Android
+
+Su Fedora 0.5.0, apri **Strumenti → Avvia Coordinatore** e scegli la cartella **Board** già associata a **Scambio**. GPO Kanban ritrova la cartella **Scambio** dall’associazione locale e ricorda l’ultima cartella **Board** selezionata. Per associare cartelle nuove, segui la [configurazione iniziale](../android/README.md#cartelle-per-la-prova).
+
+La barra in basso mostra l’esito di avvio e arresto. **Strumenti → Ferma Coordinatore** e la chiusura dell’app arrestano il coordinatore avviato da quella finestra. Per continuare a ricevere bozze da Android, tieni Fedora acceso, Syncthing in esecuzione e GPO Kanban aperto. Puoi minimizzare la finestra o chiudere la singola scheda della board.
+
+Se hai già avviato il coordinatore dal terminale, fermalo dal terminale prima di passare al menu. Le bozze in attesa vengono elaborate quando il coordinatore riparte e può accedere alle cartelle.

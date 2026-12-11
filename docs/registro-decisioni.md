@@ -207,3 +207,15 @@ L’11 dicembre 2026 il Product Owner ha dichiarato «Accetto L4 per l’APK v4�
 L’11 dicembre 2026 il Product Owner ha richiesto «Consolida e pubblica» per la CR-007 accettata in DEC-040. La consegna comprende l’integrazione su `main`, il tag `android-v0.1.0` e la GitHub Release con l’APK debug di codice versione 4. Sorgenti consolidati in `46cb25ebdd2cfa9814a1ecd9c1e9afa836abc2bd`. La release Android usa un tag distinto dal tag desktop `v0.1.0`. La 0.4.0 resta la release più recente di GPO Kanban su GitHub.
 
 Pubblicazione verificata l’11 dicembre 2026. Il tag remoto `android-v0.1.0` punta a `a59ee30303914017388196b85f6c729fd9d591d2`, integrato su `main` con fast-forward. L’APK scaricato dalla [GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.1.0) coincide per SHA-256 con quello accettato in DEC-040. L’archivio sorgente scaricato coincide con l’albero del tag. GitHub indica ancora `v0.4.0` come release più recente.
+
+## DEC-042 — Approvazione e avvio della 0.5.0
+
+L’11 dicembre 2026 il Product Owner ha risposto «Approvo il piano e avvialo» alla proposta di realizzare la CR-013 in Fedora 0.5.0. La CR-014 è rinviata a una successiva patch Android. Base del clone di lavoro `main` su `5451e8594160d3c217f62a88363ad7912e8b236e`, allineata al `main` GitHub e pulita all’avvio. [Piano 0.5.0](releases/0.5.0/piano.md)
+
+## DEC-043 — Accettazione funzionale della 0.5.0
+
+L’11 dicembre 2026 il Product Owner ha dichiarato «Accetto l4» per Fedora 0.5.0 (CR-013), dopo il collaudo con GNOME/Wayland e Syncthing. Candidata `0.5.0-f382bce8e8776c95`, impronta completa del pacchetto `f382bce8e8776c95695973bb46c8f8a06d9dd9202e48204e96b74397f2b9f3a1`, sul ramo locale `main` con base `5451e8594160d3c217f62a88363ad7912e8b236e`. Il codice consolidato nel commit `612f3ace33c0bd425bb91d7bf29fb25bdc089fa8` del ramo locale `release/0.5` coincide con quello del pacchetto accettato. Dopo l’installazione di prova autorizzata in DEC-044, il Product Owner ha comunicato «Test superato» per la prova sul telefono. [Esito della prova](releases/0.5.0/collaudo.md#esito-della-prova-sul-telefono) [Rapporto di collaudo](releases/0.5.0/collaudo.md#accettazione-funzionale-l4)
+
+## DEC-044 — Installazione di prova della candidata Fedora 0.5.0
+
+L’11 dicembre 2026 il Product Owner ha richiesto «Installa la candidata per effettuare la prova». Installato nel profilo personale il pacchetto `0.5.0-f382bce8e8776c95`, con l’impronta approvata in DEC-043. Verificati versione 0.5.0, corrispondenza dei file, lanciatore GNOME e apertura della finestra su Wayland. Conservati la copia 0.4.0 e il backup del lanciatore precedente. La candidata è disponibile per la prova con il telefono. [Verifica dell’installazione](releases/0.5.0/collaudo.md#installazione-di-prova-nel-profilo-fedora)

@@ -6,6 +6,7 @@ L'applicazione si avvia con `python3 -m gpo_kanban`. L'ambiente di riferimento �
 - `gpo_kanban/markdown.py` rappresenta la board immutabile e conserva le righe originali dei blocchi. Le chiavi usate dall'interfaccia durano per la sessione e non entrano nel Markdown.
 - `gpo_kanban/document.py` mantiene la cronologia per board e confronta i byte sul disco con l'ultima versione letta o salvata. Verifica di nuovo il contenuto prima della sostituzione atomica attraverso un file temporaneo nella stessa directory. Il controllo rileva le modifiche osservabili prima della sostituzione. Processi esterni possono comunque scrivere contemporaneamente perché Markdown non richiede un protocollo di blocco condiviso.
 - `gpo_kanban/window.py` e `gpo_kanban/cards.py` gestiscono schede, dialoghi, riquadri e monitoraggio periodico dei file. L’elenco **Recenti** usa le preferenze Qt dell’applicazione (`QSettings`). La scadenza appartiene al blocco Markdown dell’attività e segue la cronologia della board.
+- `gpo_kanban/coordinator_menu.py` avvia il coordinatore come processo figlio della finestra con `QProcess`. Legge l’associazione locale della cartella Board per individuare Scambio, ricorda l’ultima scelta in `QSettings` e attende la conferma del processo prima di indicarlo come attivo. Il coordinatore usa un lock di processo per spazio di lavoro, distinto dal lock delle transazioni sulle board. All’arresto conclude il ciclo di lavoro in corso.
 
 La [specifica del formato Markdown](formato-markdown.md) è approvata per la 0.1.0.
 

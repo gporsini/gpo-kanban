@@ -24,7 +24,7 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-010 | Ripristinare lo sfondo bianco della board | Piano approvato | RILASCIATA | [0.3.1](releases/0.3.1/piano.md) | Vista della board (REQ-002) |
 | CR-011 | Verificare la fluidità del trascinamento | Prima verifica della 0.3.1 | RILASCIATA | [0.3.1](releases/0.3.1/piano.md), correzione se riproducibile | Trascinamento e indicatore di inserimento (REQ-004) |
 | CR-012 | Duplicare una scheda | Piano approvato | RILASCIATA | [0.4.0](releases/0.4.0/piano.md) | Menu contestuale (REQ-007), Annulla/Ripristina (REQ-010), scadenze (CR-008) |
-| CR-013 | Controllo del coordinatore da Fedora | Piano approvato | ACCETTATA | [0.5.0](releases/0.5.0/piano.md) | Coordinatore di salvataggio Android–Fedora (CR-007) |
+| CR-013 | Controllo del coordinatore da Fedora | Piano approvato | RILASCIATA | [0.5.0](releases/0.5.0/piano.md) | Coordinatore di salvataggio Android–Fedora (CR-007) |
 | CR-014 | Icona Android uguale a Fedora | Da definire | APERTA | Da assegnare | App Android (CR-007), icona Fedora |
 
 ## CR-001 — Inserimento rapido nella colonna
@@ -133,6 +133,8 @@ Aggiungere all’app Fedora il menu **Strumenti** con le voci **Avvia Coordinato
 Approvata per Fedora 0.5.0 e avviata l’11 dicembre 2026. [Piano](releases/0.5.0/piano.md) · [DEC-042](registro-decisioni.md#dec-042--approvazione-e-avvio-della-050)
 
 Il Product Owner ha espresso l’accettazione L4 per il pacchetto `0.5.0-f382bce8e8776c95` e ha confermato il superamento della prova con il telefono. Candidata consolidata nel ramo locale `release/0.5`, commit `612f3ace33c0bd425bb91d7bf29fb25bdc089fa8`. [DEC-043](registro-decisioni.md#dec-043--accettazione-funzionale-della-050)
+
+Inclusa nella [release Fedora 0.5.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.5.0), verificata l’11 dicembre 2026.
 
 Verificare che **Avvia Coordinatore** metta in esecuzione il coordinatore e che **Ferma Coordinatore** lo arresti. L’app segnala l’esito di entrambe le operazioni, anche quando il comando fallisce.
 

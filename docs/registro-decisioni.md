@@ -223,3 +223,5 @@ L’11 dicembre 2026 il Product Owner ha richiesto «Installa la candidata per e
 ## DEC-045 — Pubblicazione di Fedora 0.5.0
 
 L’11 dicembre 2026 il Product Owner ha dichiarato «Autorizzo la pubblicazione» per la CR-013 accettata in DEC-043. La pubblicazione comprende l’integrazione su `main`, il tag `v0.5.0` e la GitHub Release con gli archivi sorgente. Candidata applicativa `612f3ace33c0bd425bb91d7bf29fb25bdc089fa8` sul ramo locale `release/0.5`.
+
+Pubblicazione verificata l’11 dicembre 2026. Il tag remoto `v0.5.0` punta a `44f6381711d5d737f9fde77650cf3ef0966fe327`, integrato in `main` con fast-forward. La [GitHub Release](https://github.com/gporsini/gpo-kanban/releases/tag/v0.5.0) è la più recente del repository. Gli archivi sorgente ZIP e tar.gz scaricati coincidono con l’albero del tag. Nell’archivio tar.gz sono state verificate la versione e la suite offscreen di 42 test.

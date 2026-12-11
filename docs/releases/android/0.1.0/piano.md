@@ -2,7 +2,7 @@
 
 **Approvazione** 10 dicembre 2026, [DEC-034](../../../registro-decisioni.md#dec-034--approvazione-del-piano-android-010).
 
-**Avvio** In attesa di autorizzazione esplicita per il prototipo.
+**Avvio** Tappa 1 autorizzata l'11 dicembre 2026 in [DEC-035](../../../registro-decisioni.md#dec-035--avvio-del-prototipo-android).
 
 ## Obiettivo
 
@@ -16,6 +16,8 @@ Realizzare la [CR-007](../../../backlog.md#cr-007--app-android-per-gpo-kanban). 
 4. Verificare su telefono reale modifica esterna, scrittura interrotta e conflitto di sincronizzazione. Se il file cambia mentre l’app ha modifiche in corso, preservare la versione esterna e proporre **Salva con nome** per le modifiche locali. Verificare che un errore di scrittura lasci l’originale integro o recuperabile e che le modifiche locali si possano recuperare. In caso di conflitto Syncthing, rendere riconoscibili entrambe le versioni e preservarle.
 
 Registrare gli esiti prima di passare alla seconda tappa. L’integrità del file e il recupero delle modifiche sono criteri di passaggio. In caso di esito negativo, riportare il limite riscontrato e rivedere la strategia di salvataggio prima di usare board reali.
+
+**Strategia approvata.** La bozza si salva offline sul telefono. Syncthing trasferisce bozza ed esito attraverso una cartella separata. Il coordinatore su Fedora aggiorna lo stesso file se la base coincide. In caso di divergenza conserva entrambe le versioni. Il collaudo usa due cartelle dedicate e un solo punto di scrittura per la board condivisa. [DEC-036](../../../registro-decisioni.md#dec-036--salvataggio-coordinato-per-il-prototipo-android)
 
 ## Tappa 2 — APK 0.1.0 per uso personale
 
@@ -34,3 +36,27 @@ Registrare gli esiti prima di passare alla seconda tappa. L’integrità del fil
 | L4 | Accettazione esplicita del Product Owner sulla candidata identificata da ramo, SHA e versione dell’APK. |
 
 Documentare compilazione, uso dell’APK e limiti osservati. Registrare ramo e SHA di base all’avvio e gli esiti sullo SHA della candidata. Pubblicazione e installazione seguono le autorizzazioni previste dal processo GPO Development.
+
+## Stato della tappa 1
+
+Sorgenti e istruzioni in [android](../../../../android/README.md). Base `main` al commit `c8649a9a861c3f60fa083db92e2c338e95390acf`. Le modifiche sono locali e non costituiscono una candidata identificata da SHA.
+
+| Verifica | Esito |
+|---|---|
+| L1, regressione desktop e coordinatore | 40 test superati, inclusi 5 casi del coordinatore. |
+| L1, test Kotlin e compilazione APK | 7 test superati e APK debug `0.1.0-prototype-coordinato` compilato con JDK 17, Gradle 8.13 e SDK 36 in una copia temporanea dei sorgenti locali. |
+| L2, file condivisi e recupero | Due istanze temporanee di Syncthing 2.1.7 su Fedora hanno trasferito una bozza offline, la board aggiornata e l'esito. Riprodotto il conflitto preservando entrambe le versioni. Sulla configurazione reale il Product Owner ha confermato il trasferimento di una spunta da Android a deeporange con l'app desktop chiusa. Confermato anche il ritorno della board aggiornata e dell'esito sul telefono. Confermata anche una modifica avviata direttamente da Fedora e riletta su Android. Sulla stessa configurazione il Product Owner ha confermato il conflitto e la conservazione separata della board Fedora e della bozza Android. Ha confermato anche l'attesa della bozza con il coordinatore fermo e l'applicazione dopo il riavvio. |
+| L3, prova sul telefono | Parziale. Il Product Owner ha confermato la modifica di una spunta, lo spostamento di un'attività e il recupero della bozza dopo chiusura e riapertura dell'app in modalità aereo. Confermata anche la conservazione di una modifica da salvare durante la rotazione. |
+| L4, accettazione | Accettazione funzionale espressa l'11 dicembre per l'APK di prova identificato dal suo SHA-256. Associazione al commit della candidata in attesa. [DEC-037](../../../registro-decisioni.md#dec-037--accettazione-funzionale-del-prototipo-android) |
+
+La revisione ha rilevato che una scrittura esterna tra l'ultimo confronto e la riscrittura può andare persa. Il selettore Android espone lettura e scrittura del documento senza una sostituzione condizionata alla versione letta. Il prototipo coordinato delega la scrittura alla stessa autorità usata dal desktop. [API DocumentsContract](https://developer.android.com/reference/android/provider/DocumentsContract)
+
+Il parser ora conserva le voci di checklist con `U+2029` e i commenti descrittivi simili a una scadenza. La bozza resta nel `ViewModel` quando Android ricrea l'Activity. La prova sul telefono ha confermato che la spunta modificata e il pulsante **Salva bozza per Fedora** restano visibili dopo la rotazione.
+
+### Prova esplorativa del salvataggio coordinato
+
+In una cartella temporanea, un solo processo su Fedora ha applicato allo stesso `.md` la bozza generata dal parser Kotlin con uno spostamento e una spunta. Le prove locali hanno conservato entrambe le versioni quando la base non coincideva. Due richieste divergenti partite dalla stessa base hanno prodotto un'applicazione e un conflitto. Dopo un'interruzione simulata tra scrittura e conferma, il ripristino ha recuperato l'esito prima di accettare un'altra modifica, senza ripetere la scrittura.
+
+La prova esplorativa precede l'integrazione nel prototipo approvata in DEC-036. Le verifiche successive hanno esercitato il coordinatore effettivo, la condivisione locale e il recupero prima di un salvataggio dal normale punto di ingresso desktop.
+
+L'11 dicembre 2026 il Product Owner ha provato l'APK `0.1.0-prototype-coordinato` usando due sottocartelle della condivisione Kanban esistente. Ha modificato una spunta sul telefono e l'ha ritrovata su Fedora con GPO Kanban desktop chiuso al momento della scrittura. Dopo l'aggiornamento dell'elenco Android, ha confermato il ritorno della spunta e l'esito di bozza applicata. Nella prova di conflitto ha confermato che Android ha proposto **Salva bozza con nome**, che `prototipo-kanban.md` ha conservato la modifica Fedora e che il file esportato nella cartella Scambio conteneva la modifica Android. In una prova successiva in modalità aereo ha spostato un'attività e salvato la bozza per Fedora. Dopo la chiusura e riapertura dell'app Android, ancora offline, ha ritrovato l'attività nella nuova colonna e la bozza in attesa. Dopo aver riconnesso il telefono e ricevuto l'esito di bozza applicata, ha modificato una spunta senza salvare e ha confermato che la modifica e il pulsante di salvataggio sono rimasti visibili dopo la rotazione. In una prova con la board aperta sul desktop, ha confermato che GPO Kanban ha segnalato la modifica esterna dopo il salvataggio da Android. Con **Ricarica dal disco…** ha visualizzato la nuova spunta nella stessa board, senza chiuderla. Infine ha modificato una spunta direttamente su Fedora e ha confermato di ritrovarla sul telefono dopo la sincronizzazione e la riapertura di `prototipo-kanban.md`. A coordinatore fermo ha salvato una nuova spunta da Android e ha confermato che la bozza è rimasta in attesa. Dopo il riavvio ha verificato l'esito di bozza applicata e la spunta su Fedora.

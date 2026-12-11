@@ -174,4 +174,18 @@ Il 7 dicembre 2026 il Product Owner ha richiesto «Installa». La versione 0.4.0
 
 ## DEC-034 — Approvazione del piano Android 0.1.0
 
-Il 10 dicembre 2026 il Product Owner ha approvato il [piano Android 0.1.0](releases/android/0.1.0/piano.md) per la CR-007. Il piano prevede un prototipo di fattibilità sul telefono con board di prova sincronizzata, seguito dalla prima versione per uso personale dopo esito positivo. L’avvio del prototipo attende autorizzazione esplicita.
+Il 10 dicembre 2026 il Product Owner ha approvato il [piano Android 0.1.0](releases/android/0.1.0/piano.md) per la CR-007. Il piano prevede un prototipo di fattibilità sul telefono con board di prova sincronizzata, seguito dalla prima versione per uso personale dopo esito positivo. L’approvazione del 10 dicembre riguarda il piano.
+
+## DEC-035 — Avvio del prototipo Android
+
+L'11 dicembre 2026 il Product Owner ha risposto «Avvia» alla richiesta di autorizzazione per la tappa 1 del prototipo Android. Base del clone di lavoro: `main`, SHA `c8649a9a861c3f60fa083db92e2c338e95390acf`, verificato anche su GitHub prima dell'avvio. La creazione di `feature/cr-007` è impedita dal vincolo di sola lettura su `.git`. Sorgenti e registrazione dell'avvio sono nel working tree locale, senza commit.
+
+## DEC-036 — Salvataggio coordinato per il prototipo Android
+
+L'11 dicembre 2026 il Product Owner ha risposto «Approvo» alla proposta di salvare offline la bozza su Android e applicarla alla board condivisa quando Fedora è disponibile. Se la base coincide, Fedora aggiorna lo stesso file. In caso di modifica concorrente, preserva la board e la bozza. L’approvazione riguarda l’integrazione nel prototipo e le verifiche in cartelle Syncthing dedicate. [Piano Android 0.1.0](releases/android/0.1.0/piano.md)
+
+## DEC-037 — Accettazione funzionale del prototipo Android
+
+L'11 dicembre 2026 il Product Owner ha risposto «Accetto L4» per il prototipo di fattibilità Android della CR-007 dopo le prove riportate nel [piano di collaudo](releases/android/0.1.0/piano.md#stato-della-tappa-1). L'accettazione riguarda il salvataggio coordinato provato con la board di test. Le bozze possono essere salvate offline e vengono applicate alla board condivisa quando il coordinatore è in esecuzione su deeporange.
+
+APK provato: `gpo-kanban-0.1.0-prototype-coordinato.apk`, versione `0.1.0-prototype-coordinato`, codice versione `2`, SHA-256 `592cea4112a174e454fa0f24b3be298eefccccc93fb87b8e402442897958935a`. I sorgenti Android e la configurazione del modulo app nel clone di lavoro coincidono con quelli della copia usata per compilare l'APK. La base Git è `main` al commit `c8649a9a861c3f60fa083db92e2c338e95390acf`. Il codice del prototipo è ancora nel working tree e l'associazione a un commit di candidata resta aperta.

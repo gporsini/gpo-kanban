@@ -1,22 +1,10 @@
 """Document history, atomic writes and protection against external edits."""
 
-import os
-import stat
-import tempfile
 from pathlib import Path
 
+from .coordinator import board_transaction
 from .markdown import Board, MarkdownError
-
-
-class ExternalChange(OSError):
-    pass
-
-
-def read(path):
-    try:
-        return path.read_bytes()
-    except FileNotFoundError:
-        return None
+from .storage import ExternalChange, atomic_write, read
 
 
 def parse(data):
@@ -24,24 +12,6 @@ def parse(data):
         return Board.parse(data.decode("utf-8"))
     except UnicodeDecodeError as error:
         raise MarkdownError("Il file deve essere in UTF-8.") from error
-
-
-def atomic_write(path, data, expected):
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".gpo-kanban-", delete=False) as stream:
-            temporary = Path(stream.name)
-            if expected is not None:
-                os.fchmod(stream.fileno(), stat.S_IMODE(path.stat().st_mode))
-            stream.write(data)
-            stream.flush()
-            os.fsync(stream.fileno())
-        if read(path) != expected:
-            raise ExternalChange("Il file è cambiato durante il salvataggio.")
-        os.replace(temporary, path)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
 
 
 class Document:
@@ -97,7 +67,8 @@ class Document:
             raise ExternalChange("Il file originale è cambiato o non è accessibile.")
         if self.dirty:
             try:
-                atomic_write(self.path, self.data, self.saved)
+                with board_transaction(self.path.parent) as coordinated:
+                    atomic_write(self.path, self.data, self.saved, durable=coordinated)
             except ExternalChange:
                 self.conflict = True
                 raise
@@ -109,7 +80,8 @@ class Document:
         if self.path == path:
             self.save()
             return
-        atomic_write(path, self.data, expected)
+        with board_transaction(path.parent) as coordinated:
+            atomic_write(path, self.data, expected, durable=coordinated)
         self.path = path
         self.saved = self.data
         self.conflict = self.save_error = False

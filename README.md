@@ -38,6 +38,7 @@ I test Qt usano il backend offscreen per impostazione predefinita. In una sessio
 
 - [Guida utente](docs/guida-utente.md)
 - [Formato Markdown](docs/formato-markdown.md)
+- [Prototipo Android](android/README.md)
 - [Piano 0.1.0](docs/releases/0.1.0/piano.md)
 - [Piano 0.2.0](docs/releases/0.2.0/piano.md)
 - [Piano 0.3.0](docs/releases/0.3.0/piano.md)

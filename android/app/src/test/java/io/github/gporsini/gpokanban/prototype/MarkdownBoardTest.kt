@@ -1,0 +1,104 @@
+package io.github.gporsini.gpokanban.prototype
+
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class MarkdownBoardTest {
+    private val source = listOf(
+        "# Preparazione",
+        "",
+        "## To Do",
+        "",
+        "### Attività",
+        "<!-- gpo-color: #4A90E2 -->",
+        "<!-- gpo-due: 2026-12-12 -->",
+        "",
+        "Descrizione con spazi  ",
+        "~~~md",
+        "## Archive",
+        "### Non è una scheda",
+        "- [ ] Non è una spunta",
+        "~~~",
+        "",
+        "- [X] Prima",
+        "- [ ] Seconda",
+        "",
+        "### Attività",
+        "",
+        "## In Progress",
+        "",
+        "### In corso",
+        "",
+        "## Done",
+        "",
+        "## Archive",
+        "Archivio preesistente: testo da conservare senza interpretarlo.",
+    ).joinToString("\r\n", postfix = "\r\n")
+
+    @Test
+    fun roundTripAndTogglePreserveEveryOtherByte() {
+        val board = MarkdownBoard.parse(source.encodeToByteArray())
+        assertArrayEquals(source.encodeToByteArray(), board.bytes())
+
+        val card = board.cards.first()
+        assertEquals(2, card.checklist.size)
+        assertTrue(card.checklist.first().checked)
+        val edited = board.toggle(card, card.checklist.last())
+        val expected = source.replace("- [ ] Seconda", "- [x] Seconda")
+        assertArrayEquals(expected.encodeToByteArray(), edited.bytes())
+    }
+
+    @Test
+    fun preservesUnicodeChecklistAndDueLikeDescriptionFromDesktop() {
+        val source = source.replace("<!-- gpo-due: 2026-12-12 -->", "<!-- gpo-due: scadenza da definire -->")
+            .replace("- [X] Prima", "- [X] A\u2029B")
+        val board = MarkdownBoard.parse(source.encodeToByteArray())
+        val card = board.cards.first()
+        val entry = card.checklist.first()
+
+        assertEquals("A\u2029B", entry.title)
+        assertArrayEquals(source.encodeToByteArray(), board.bytes())
+        val expected = source.replace("- [X] A\u2029B", "- [ ] A\u2029B")
+        assertArrayEquals(expected.encodeToByteArray(), board.toggle(card, entry).bytes())
+    }
+
+    @Test
+    fun movePreservesTheCardAndAllOtherSections() {
+        val board = MarkdownBoard.parse(source.encodeToByteArray())
+        val moved = board.move(board.cards.first(), BoardColumn.DOING)
+        val rendered = moved.bytes().decodeToString()
+        val block = source.substringAfter("## To Do\r\n\r\n").substringBefore("\r\n\r\n### Attività")
+        assertTrue(rendered.contains("### In corso\r\n\r\n$block\r\n\r\n## Done"))
+        assertTrue(rendered.endsWith(source.substring(source.lastIndexOf("## Archive"))))
+        assertEquals(listOf(BoardColumn.TODO, BoardColumn.DOING, BoardColumn.DOING), moved.cards.map { it.column })
+        assertEquals(listOf("Attività", "In corso", "Attività"), moved.cards.map { it.title })
+        assertFalse(rendered.replace("\r\n", "").contains("\n"))
+    }
+
+    @Test
+    fun moveLastCardWithoutFinalNewlineToAnEarlierColumn() {
+        val source = "# Board\n\n## To Do\n\n## In Progress\n\n## Done\n\n### Ultima"
+        val board = MarkdownBoard.parse(source.encodeToByteArray())
+        val moved = board.move(board.cards.single(), BoardColumn.TODO)
+        assertEquals(BoardColumn.TODO, moved.cards.single().column)
+        assertTrue(moved.bytes().decodeToString().contains("### Ultima\n\n## In Progress"))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun refuseRepeatedColumn() {
+        MarkdownBoard.parse(source.replace("## In Progress", "## To Do").encodeToByteArray())
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun refuseMalformedColorBeforeMakingChanges() {
+        MarkdownBoard.parse(source.replace("#4A90E2", "blu").encodeToByteArray())
+    }
+
+    @Test(expected = java.nio.charset.CharacterCodingException::class)
+    fun refuseInvalidUtf8() {
+        MarkdownBoard.parse(byteArrayOf(0xc3.toByte(), 0x28))
+    }
+}

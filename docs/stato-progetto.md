@@ -1,6 +1,6 @@
 # Stato progetto — GPO Kanban
 
-Aggiornato il 10 dicembre 2026.
+Aggiornato l'11 dicembre 2026.
 
 ## Situazione
 
@@ -21,7 +21,7 @@ Aggiornato il 10 dicembre 2026.
 
 ## Piano e autorizzazioni
 
-- [Piano Android 0.1.0](releases/android/0.1.0/piano.md) approvato il 10 dicembre in [DEC-034](registro-decisioni.md#dec-034--approvazione-del-piano-android-010). La CR-007 è pianificata. Il prossimo passo è il prototipo di lettura e scrittura su una board di prova nel telefono con cartella Kanban già sincronizzata, dopo autorizzazione all’avvio.
+- [Piano Android 0.1.0](releases/android/0.1.0/piano.md) approvato il 10 dicembre in [DEC-034](registro-decisioni.md#dec-034--approvazione-del-piano-android-010). La CR-007 è in sviluppo. L'avvio della tappa 1 è autorizzato in [DEC-035](registro-decisioni.md#dec-035--avvio-del-prototipo-android).
 - [Piano 0.4.0](releases/0.4.0/piano.md) approvato il 6 dicembre in [DEC-028](registro-decisioni.md#dec-028--approvazione-del-piano-040). Avvio autorizzato il 7 dicembre in [DEC-029](registro-decisioni.md#dec-029--avvio-della-040).
 - [Piano 0.3.1](releases/0.3.1/piano.md) approvato il 6 dicembre in [DEC-024](registro-decisioni.md#dec-024--approvazione-del-piano-031). Avvio autorizzato in [DEC-025](registro-decisioni.md#dec-025--avvio-della-031).
 - [Piano 0.3.0](releases/0.3.0/piano.md) approvato il 4 dicembre in [DEC-018](registro-decisioni.md#dec-018--approvazione-del-piano-030) ed esteso il 5 dicembre alla CR-009 in [DEC-019](registro-decisioni.md#dec-019--inclusione-della-cr-009-nella-030). Avvio autorizzato il 6 dicembre in [DEC-020](registro-decisioni.md#dec-020--avvio-della-030).
@@ -47,6 +47,8 @@ Aggiornato il 10 dicembre 2026.
 Ulteriori comandi contestuali e ripristino della sessione restano da assegnare. La CR-007 segue il [piano Android 0.1.0](releases/android/0.1.0/piano.md). I contenuti della 1.0.0 restano una proposta.
 
 ## Verifiche e prossimo passo
+
+- **Android, tappa 1.** Il prototipo locale parte da `main` al commit `c8649a9a861c3f60fa083db92e2c338e95390acf`. Le modifiche sono senza commit perché la creazione del ramo è impedita dai permessi su `.git`. Salvataggio coordinato approvato in DEC-036 e integrato nel prototipo. Compilato l'APK debug `0.1.0-prototype-coordinato`, superati 7 test Kotlin e 40 test Fedora. Applicazione offline e conflitto verificati con due istanze locali di Syncthing. L'11 dicembre il Product Owner ha confermato l'arrivo su deeporange di una spunta modificata su Android, con GPO Kanban desktop chiuso. Confermato il ritorno della board aggiornata e dell'esito sul telefono. Il Product Owner ha confermato anche il conflitto sulla configurazione reale e la conservazione delle due versioni. Confermato anche il recupero di una bozza dopo la chiusura e riapertura dell'app in modalità aereo. Confermata la conservazione di una modifica ancora da salvare durante la rotazione. Confermate la segnalazione della modifica esterna con la board aperta su Fedora e la ricarica dal disco con la nuova spunta. Confermato anche il trasferimento di una modifica partita da Fedora e riletta su Android. Confermato anche il recapito della bozza dopo il riavvio del coordinatore, con la modifica visibile su Fedora. Le prove sul telefono riguardano il prototipo di fattibilità sulle sottocartelle della condivisione Kanban esistente. Accettazione L4 del prototipo espressa in [DEC-037](registro-decisioni.md#dec-037--accettazione-funzionale-del-prototipo-android). L'APK approvato è identificato dal suo SHA-256. Resta da associare il commit della candidata. [Stato della tappa 1](releases/android/0.1.0/piano.md#stato-della-tappa-1)
 
 - Candidata 0.4.0 sul ramo locale `release/0.4`, SHA `c984c28c507c69ab705b9f4bf11cd3ac4c3eee91` (CR-004 e CR-012). Revisione indipendente confermata in DEC-030. Test automatici passati offscreen e su GNOME/Wayland. Verificati la riapertura di una board 0.3.1 su Fedora e l’incolla da appunti Wayland con due board aperte. Accettazione L4 acquisita il 7 dicembre in [DEC-031](registro-decisioni.md#dec-031--accettazione-funzionale-della-040). Pubblicazione verificata in DEC-032. [Rapporto di collaudo 0.4.0](releases/0.4.0/collaudo.md)
 

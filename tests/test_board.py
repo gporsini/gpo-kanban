@@ -192,7 +192,7 @@ class DocumentTests(unittest.TestCase):
         original = self.path.read_bytes()
         self.path.chmod(0o640)
         self.doc.apply(self.doc.board.rename("Modificata"))
-        with patch("gpo_kanban.document.os.replace", side_effect=PermissionError("scrittura negata")):
+        with patch("gpo_kanban.storage.os.replace", side_effect=PermissionError("scrittura negata")):
             with self.assertRaises(PermissionError):
                 self.doc.save()
         self.assertEqual(self.path.read_bytes(), original)
@@ -215,7 +215,7 @@ class DocumentTests(unittest.TestCase):
                 with self.assertRaises(ExternalChange):
                     doc.save_as(self.path, external)
                 copy = self.path.with_name(f"copy-{dirty}.md")
-                with patch("gpo_kanban.document.os.replace", side_effect=PermissionError):
+                with patch("gpo_kanban.storage.os.replace", side_effect=PermissionError):
                     with self.assertRaises(PermissionError):
                         doc.save_as(copy, None)
                 self.assertTrue(doc.conflict)

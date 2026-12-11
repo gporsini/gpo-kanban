@@ -24,6 +24,8 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-010 | Ripristinare lo sfondo bianco della board | Piano approvato | RILASCIATA | [0.3.1](releases/0.3.1/piano.md) | Vista della board (REQ-002) |
 | CR-011 | Verificare la fluidità del trascinamento | Prima verifica della 0.3.1 | RILASCIATA | [0.3.1](releases/0.3.1/piano.md), correzione se riproducibile | Trascinamento e indicatore di inserimento (REQ-004) |
 | CR-012 | Duplicare una scheda | Piano approvato | RILASCIATA | [0.4.0](releases/0.4.0/piano.md) | Menu contestuale (REQ-007), Annulla/Ripristina (REQ-010), scadenze (CR-008) |
+| CR-013 | Controllo del coordinatore da Fedora | Da definire | APERTA | Da assegnare | Coordinatore di salvataggio Android–Fedora (CR-007) |
+| CR-014 | Icona Android uguale a Fedora | Da definire | APERTA | Da assegnare | App Android (CR-007), icona Fedora |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -71,7 +73,7 @@ Documentare e rendere ripetibile l’installazione per utente in `${XDG_DATA_HOM
 
 ## CR-007 — App Android per GPO Kanban
 
-Pianificata per [Android 0.1.0](releases/android/0.1.0/piano.md), con un prototipo di fattibilità come prima tappa. Il piano è approvato in [DEC-034](registro-decisioni.md#dec-034--approvazione-del-piano-android-010). L'avvio della tappa 1 è autorizzato in [DEC-035](registro-decisioni.md#dec-035--avvio-del-prototipo-android). Il salvataggio coordinato via Fedora è approvato in [DEC-036](registro-decisioni.md#dec-036--salvataggio-coordinato-per-il-prototipo-android). Prototipo accettato in [DEC-037](registro-decisioni.md#dec-037--accettazione-funzionale-del-prototipo-android). La tappa 2 attende l'autorizzazione di avvio.
+Pianificata per [Android 0.1.0](releases/android/0.1.0/piano.md), con un prototipo di fattibilità come prima tappa. Il piano è approvato in [DEC-034](registro-decisioni.md#dec-034--approvazione-del-piano-android-010). L'avvio della tappa 1 è autorizzato in [DEC-035](registro-decisioni.md#dec-035--avvio-del-prototipo-android). Il salvataggio coordinato via Fedora è approvato in [DEC-036](registro-decisioni.md#dec-036--salvataggio-coordinato-per-il-prototipo-android). Prototipo accettato in [DEC-037](registro-decisioni.md#dec-037--accettazione-funzionale-del-prototipo-android). La tappa 2 è stata avviata in [DEC-039](registro-decisioni.md#dec-039--avvio-della-tappa-2-android).
 
 Sviluppare un’app Android per consultare e aggiornare le board in mobilità, anche offline. L’utente apre il file `.md` dalla cartella scelta sul telefono e salva le modifiche direttamente nello stesso file. Android e Fedora condividono il [formato Markdown delle board](formato-markdown.md). La sincronizzazione della cartella tra dispositivi è gestita separatamente nel progetto GPO Sync.
 
@@ -123,3 +125,15 @@ Il Product Owner segnala un rallentamento del trascinamento nella 0.3.0. Riprodu
 Il comando **Duplica** nel menu contestuale crea una copia indipendente subito sotto l’originale, nella stessa colonna. La copia conserva titolo, descrizione, colore, checklist con le spunte e scadenza. L’operazione si annulla in un solo passaggio.
 
 Verificare che la copia conservi tutti i campi, che si possa modificare senza alterare l’originale e che Annulla/Ripristina e la riapertura della board conservino il risultato atteso. [Piano 0.4.0](releases/0.4.0/piano.md)
+
+## CR-013 — Controllo del coordinatore da Fedora
+
+Aggiungere all’app Fedora il menu **Strumenti** con le voci **Avvia Coordinatore** e **Ferma Coordinatore** per controllare il coordinatore di salvataggio Android–Fedora dall’app. [DEC-038](registro-decisioni.md#dec-038--approvazione-delle-cr-013-e-cr-014)
+
+Verificare che **Avvia Coordinatore** metta in esecuzione il coordinatore e che **Ferma Coordinatore** lo arresti. L’app segnala l’esito di entrambe le operazioni, anche quando il comando fallisce.
+
+## CR-014 — Icona Android uguale a Fedora
+
+Usare nel launcher Android la stessa icona di GPO Kanban per Fedora, adattandola ai formati richiesti da Android per mantenere l’identità visiva dell’app. [DEC-038](registro-decisioni.md#dec-038--approvazione-delle-cr-013-e-cr-014)
+
+Verificare sul telefono che il launcher mostri l’icona di GPO Kanban con lo stesso disegno e gli stessi colori dell’icona Fedora.

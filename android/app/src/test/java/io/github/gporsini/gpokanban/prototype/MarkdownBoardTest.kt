@@ -101,4 +101,33 @@ class MarkdownBoardTest {
     fun refuseInvalidUtf8() {
         MarkdownBoard.parse(byteArrayOf(0xc3.toByte(), 0x28))
     }
+
+    @Test
+    fun createsEditsAndMovesWithoutChangingOtherCardsOrArchive() {
+        val existing = "### Esistente\r\n<!-- gpo-color: #ffcc00 -->\r\n" +
+            "<!-- gpo-due: 2026-12-20 -->\r\n\r\nNote conservate\r\n- [X] Fatto\r\n"
+        val archive = "## Archive\r\n\r\n### Archiviata\r\n\r\nTesto"
+        val original = "# Board\r\n\r\n## To Do\r\n\r\n" + existing +
+            "\r\n## In Progress\r\n\r\n## Done\r\n\r\n" + archive
+        val initial = MarkdownBoard.parse(original.encodeToByteArray())
+        val created = initial.create(BoardColumn.TODO, "Nuova #1", "Prima descrizione")
+        val edited = created.edit(created.cards.last(), "Nuova #2", "Seconda descrizione")
+        val moved = edited.move(edited.cards.last(), BoardColumn.DOING)
+        val card = moved.cards.single { it.column == BoardColumn.DOING }
+        assertEquals("Nuova #2", card.title)
+        assertEquals("Seconda descrizione", card.description)
+        val output = moved.bytes().decodeToString()
+        assertTrue(existing in output)
+        assertTrue(output.endsWith(archive))
+        assertTrue('\n' !in output.replace("\r\n", ""))
+    }
+
+    @Test
+    fun editsDescriptionWithoutChangingMetadataOrChecklist() {
+        val initial = "# Board\n\n## To Do\n\n### Attività\n<!-- gpo-color: #ffcc00 -->\n" +
+            "\nTesto originale\n\n- [X] Fatto\n\n## In Progress\n\n## Done"
+        val board = MarkdownBoard.parse(initial.encodeToByteArray())
+        val output = board.edit(board.cards.single(), "Attività", "Testo nuovo").bytes().decodeToString()
+        assertEquals(initial.replace("Testo originale", "Testo nuovo"), output)
+    }
 }

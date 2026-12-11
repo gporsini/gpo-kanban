@@ -16,6 +16,9 @@ internal data class BoardCard(
     val title: String,
     val column: BoardColumn,
     val checklist: List<ChecklistEntry>,
+    val descriptionStart: Int,
+    val descriptionEnd: Int,
+    val description: String,
 )
 
 internal class MarkdownBoard private constructor(
@@ -41,14 +44,76 @@ internal class MarkdownBoard private constructor(
         var end = nextCard?.line ?: sectionEnds.getValue(card.column)
         while (end > card.line + 1 && lines[end - 1].isBlank()) end--
 
-        val eol = lines.firstOrNull { it.endsWith("\n") }?.let {
-            if (it.endsWith("\r\n")) "\r\n" else "\n"
-        } ?: "\n"
         val block = lines.subList(card.line, end).toMutableList()
         val edited = lines.toMutableList().apply { subList(card.line, end).clear() }
         val destinationEnd = sectionEnds.getValue(destination)
         val position = if (destinationEnd > card.line) destinationEnd - (end - card.line) else destinationEnd
+        return insertCard(edited, position, block, terminator())
+    }
 
+    fun create(column: BoardColumn, title: String, description: String = ""): MarkdownBoard {
+        val eol = terminator()
+        val block = mutableListOf(heading(title))
+        val body = descriptionLines(description)
+        if (body.isNotEmpty()) {
+            block[0] += eol
+            block.add(eol)
+            block.addAll(body.map { it + eol })
+        }
+        return insertCard(lines.toMutableList(), sectionEnds.getValue(column), block, eol)
+    }
+
+    fun edit(card: BoardCard, title: String, description: String): MarkdownBoard {
+        require(card in cards)
+        if (title == card.title && description == card.description) return this
+        val edited = lines.toMutableList()
+        val eol = terminator()
+        if (description != card.description) {
+            val body = descriptionLines(description)
+            edited.subList(card.descriptionStart, card.descriptionEnd).clear()
+            if (body.isNotEmpty()) {
+                val previous = card.descriptionStart - 1
+                if (!edited[previous].endsWith("\n")) edited[previous] += eol
+                edited.addAll(card.descriptionStart, listOf(eol) + body.map { it + eol })
+            }
+        }
+        if (title != card.title) {
+            val old = edited[card.line]
+            val ending = old.substring(old.trimEnd('\r', '\n').length)
+            edited[card.line] = heading(title) + ending
+        }
+        if (!lines.last().endsWith("\n")) {
+            edited[edited.lastIndex] = edited.last().trimEnd('\r', '\n')
+        }
+        return parse(edited.joinToString(""))
+    }
+
+    private fun descriptionLines(description: String): List<String> {
+        val normalized = description.replace("\r\n", "\n").replace('\r', '\n').trim('\n')
+        if (normalized.isBlank()) return emptyList()
+        val parts = normalized.split('\n')
+        val sample = "# Board\n\n## To Do\n\n### Esempio\n\n" +
+            normalized + "\n\n## In Progress\n\n## Done\n"
+        val parsed = parse(sample)
+        require(parsed.cards.size == 1 && parsed.cards.single().checklist.isEmpty() &&
+            "## Archive" !in parts) { "Usa la barra inversa davanti ai marcatori riservati." }
+        return parts
+    }
+
+    private fun heading(title: String): String {
+        require(title.isNotBlank() && '\r' !in title && '\n' !in title) { "Inserisci un titolo su una riga." }
+        return "### " + title.replace("\\", "\\\\").replace("#", "\\#")
+    }
+
+    private fun terminator(): String =
+        if (lines.firstOrNull { it.endsWith("\n") }?.endsWith("\r\n") == true) "\r\n" else "\n"
+
+    private fun insertCard(
+        edited: MutableList<String>,
+        position: Int,
+        block: MutableList<String>,
+        eol: String,
+    ): MarkdownBoard {
         if (!edited[position - 1].endsWith("\n")) edited[position - 1] += eol
         if (!edited[position - 1].isBlank()) block.add(0, eol)
 
@@ -87,12 +152,20 @@ internal class MarkdownBoard private constructor(
             var column: BoardColumn? = null
             var cardLine = -1
             var cardTitle = ""
+            var descriptionStart = 0
             val checklist = mutableListOf<ChecklistEntry>()
             var fence: String? = null
             var metadata = mutableSetOf<String>()
 
-            fun finishCard() {
-                if (cardLine >= 0) cards.add(BoardCard(cardLine, cardTitle, checkNotNull(column), checklist.toList()))
+            fun finishCard(at: Int) {
+                if (cardLine >= 0) {
+                    var end = checklist.firstOrNull()?.line ?: at
+                    while (end > descriptionStart && lines[end - 1].isBlank()) end--
+                    val description = lines.subList(descriptionStart, end).joinToString("")
+                        .replace("\r\n", "\n").trim('\n')
+                    cards.add(BoardCard(cardLine, cardTitle, checkNotNull(column), checklist.toList(),
+                        descriptionStart, end, description))
+                }
                 cardLine = -1
                 checklist.clear()
             }
@@ -112,7 +185,7 @@ internal class MarkdownBoard private constructor(
                 }
 
                 if (line.startsWith("## ")) {
-                    finishCard()
+                    finishCard(index)
                     column?.let { ends[it] = index }
                     val nextSection = BoardColumn.entries.getOrNull(ends.size)
                     if (line == "## Archive" && ends.size == BoardColumn.entries.size) {
@@ -126,8 +199,9 @@ internal class MarkdownBoard private constructor(
                 }
                 if (line.startsWith("### ")) {
                     require(column != null && line.drop(4).isNotBlank()) { "Attività non valida alla riga ${index + 1}" }
-                    finishCard()
+                    finishCard(index)
                     cardLine = index
+                    descriptionStart = index + 1
                     cardTitle = displayTitle(line.drop(4))
                     metadata = mutableSetOf()
                     continue
@@ -155,11 +229,13 @@ internal class MarkdownBoard private constructor(
                         require("fine" !in metadata && colorPattern.matches(line) && metadata.add("colore")) {
                             "Colore non valido alla riga ${index + 1}"
                         }
+                        descriptionStart = index + 1
                     }
                     due != null -> {
                         require(metadata.add("scadenza") && LocalDate.parse(due.groupValues[1]).year > 0) {
                             "Scadenza non valida alla riga ${index + 1}"
                         }
+                        descriptionStart = index + 1
                     }
                     else -> {
                         require(reserved.find(line)?.range?.first != 0) { "Marcatore riservato alla riga ${index + 1}" }
@@ -169,7 +245,7 @@ internal class MarkdownBoard private constructor(
             }
 
             require(fence == null) { "Blocco di codice senza chiusura" }
-            finishCard()
+            finishCard(lines.size)
             column?.let { ends[it] = lines.size }
             require(ends.size == BoardColumn.entries.size) { "Manca una delle tre colonne obbligatorie" }
             return MarkdownBoard(lines, ends, displayTitle(title.drop(2)), cards)

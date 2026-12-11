@@ -189,3 +189,11 @@ L'11 dicembre 2026 il Product Owner ha risposto «Approvo» alla proposta di sal
 L'11 dicembre 2026 il Product Owner ha risposto «Accetto L4» per il prototipo di fattibilità Android della CR-007 dopo le prove riportate nel [piano di collaudo](releases/android/0.1.0/piano.md#stato-della-tappa-1). L'accettazione riguarda il salvataggio coordinato provato con la board di test. Le bozze possono essere salvate offline e vengono applicate alla board condivisa quando il coordinatore è in esecuzione su deeporange.
 
 APK provato: `gpo-kanban-0.1.0-prototype-coordinato.apk`, versione `0.1.0-prototype-coordinato`, codice versione `2`, SHA-256 `592cea4112a174e454fa0f24b3be298eefccccc93fb87b8e402442897958935a`. I sorgenti Android e la configurazione del modulo app nel clone di lavoro coincidono con quelli della copia usata per compilare l'APK. La base Git è `main` al commit `c8649a9a861c3f60fa083db92e2c338e95390acf`. I sorgenti del prototipo accettato sono consolidati sul ramo locale `feature/cr-007`, commit `886da32d7dcf9f841142f62bf154a1c0d542c991`.
+
+## DEC-038 — Approvazione delle CR-013 e CR-014
+
+L’11 dicembre 2026 il Product Owner ha approvato la registrazione nel backlog del [controllo del coordinatore da Fedora](backlog.md#cr-013--controllo-del-coordinatore-da-fedora) e dell’[icona Android uguale a Fedora](backlog.md#cr-014--icona-android-uguale-a-fedora). Le priorità e le release di destinazione sono da definire.
+
+## DEC-039 — Avvio della tappa 2 Android
+
+L’11 dicembre 2026 il Product Owner ha autorizzato l’avvio della tappa 2 con «Procedi con la tappa 2», secondo il [piano Android 0.1.0](releases/android/0.1.0/piano.md#tappa-2--apk-010-per-uso-personale). Base locale `feature/cr-007`, commit `3f1b32a13d26540f1c797318b52c251df232f49c`. Le CR-013 e CR-014 attendono l’assegnazione a una release.

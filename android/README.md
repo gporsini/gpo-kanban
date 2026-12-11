@@ -1,6 +1,8 @@
-# GPO Kanban Android · Prototipo di fattibilità
+# GPO Kanban Android 0.1.0
 
-La [tappa 1](../docs/releases/android/0.1.0/piano.md#tappa-1--prototipo-di-fattibilità) prova la modifica offline di board Markdown su Android e il salvataggio coordinato su Fedora. Il telefono conserva la bozza e Syncthing la trasferisce quando torna disponibile la connessione. Fedora aggiorna lo stesso file quando la versione di partenza coincide.
+L'app per uso personale apre una board Markdown alla volta. Seleziona **To Do**, **In Progress** o **Done** per cambiare colonna. Puoi creare attività, modificare titolo e descrizione Markdown, aggiornare le spunte e usare **Sposta in…**.
+
+Android salva la bozza sul telefono dopo una breve pausa dalle modifiche. **Salva bozza per Fedora** mette la bozza in coda per il coordinatore quando hai finito di modificarla. Syncthing trasferisce la bozza e il coordinatore aggiorna la board originale quando la versione di partenza coincide.
 
 ## Compilazione su Fedora
 
@@ -12,7 +14,7 @@ Dalla radice del repository, con JDK 17 selezionato:
 gradle -p android :app:testDebugUnitTest :app:assembleDebug
 ```
 
-L'APK di prova è in `android/app/build/outputs/apk/debug/app-debug.apk` e richiede Android 8 o successivo. Il pacchetto del prototipo è `io.github.gporsini.gpokanban.prototype`.
+L'APK debug per il collaudo è in `android/app/build/outputs/apk/debug/app-debug.apk` e richiede Android 8 o successivo. L'APK conserva l'identificativo del prototipo `io.github.gporsini.gpokanban.prototype`.
 
 ## Cartelle per la prova
 
@@ -34,15 +36,15 @@ python3 -m gpo_kanban.coordinator --boards kanban-prova-board --exchange kanban-
 
 Usare GPO Kanban dal medesimo clone per modificare direttamente le board su Fedora. L'app desktop e il coordinatore serializzano i salvataggi delle cartelle associate. Usare gli altri dispositivi come repliche della board ufficiale e tenere gli editor esterni fuori dal percorso di scrittura durante il collaudo.
 
-## Prove su telefono
+## Collaudo su telefono
 
 1. Attendere la sincronizzazione iniziale. Nell'app selezionare **Cartella board** e **Cartella di scambio**. Aprire `prototipo-kanban.md` e attivare la modalità aereo.
-2. Spostare un'attività e cambiare una spunta. Ruotare il telefono e verificare che la bozza resti visibile. Premere **Salva bozza per Fedora**, chiudere l'app e riaprirla ancora offline. La bozza deve ricomparire in attesa dell'esito.
-3. Riattivare la connessione, attendere Syncthing e premere **Aggiorna elenco ed esito**. Verificare che Fedora abbia aggiornato lo stesso file e che la replica Android mostri spostamento e spunta. Modificare la stessa board dal clone Fedora e verificare che la modifica ritorni al telefono.
-4. Ripetere la modifica offline e, prima di riconnettere il telefono, cambiare la stessa board su Fedora. Al ritorno online attendere l'esito di conflitto. Verificare che la board Fedora resti intatta e che **Salva bozza con nome** esporti la versione Android nella cartella di scambio.
+2. Creare un’attività, modificarne titolo e descrizione e spostarla con **Sposta in…**. Cambiare anche una spunta. Attendere lo stato di bozza salvata, chiudere l’app e riaprirla ancora offline. Verificare che la bozza sia recuperata e ancora modificabile. Premere **Salva bozza per Fedora** per metterla in coda.
+3. Riattivare la connessione e attendere che Syncthing replichi board ed esito. **Aggiorna elenco ed esito** controlla subito entrambi. Verificare su Fedora le modifiche allo stesso file. Modificare la stessa board da Fedora e verificare che la modifica ritorni al telefono alla riapertura del file.
+4. Ripetere una modifica offline e cambiare la stessa board su Fedora prima di riconnettere il telefono. Verificare che **Salva bozza con nome** esporti la versione Android nella cartella di scambio e che la board Fedora resti intatta.
 
 ## Recupero
 
-Il prototipo conserva una bozza in coda alla volta. Se l'app viene chiusa durante la pubblicazione, **Aggiorna elenco ed esito** riprende la stessa richiesta. Su Fedora, un registro locale permette di recuperare una scrittura interrotta prima del salvataggio successivo. Il limite è 4 MiB per board.
+L’app conserva una bozza in coda alla volta. Attendere l’esito di Fedora e la replica prima di riprendere la modifica. Se l'app viene chiusa durante la pubblicazione, **Aggiorna elenco ed esito** riprende la stessa richiesta. Su Fedora, un registro locale permette di recuperare una scrittura interrotta prima del salvataggio successivo. Il limite è 4 MiB per board.
 
-Syncthing trasferisce separatamente la board e l'esito. Se l'esito arriva prima, l'app mostra l'attesa della replica. **Riapri il file presente sul telefono** apre i byte già disponibili, che possono ancora corrispondere alla versione precedente.
+Syncthing trasferisce separatamente la board e l’esito. Se l’esito arriva prima, l’app mantiene la bozza visibile fino all’arrivo della replica. Se la replica cambia prima dell’invio di una bozza in modifica, l’app sospende il salvataggio e propone **Salva bozza con nome**.

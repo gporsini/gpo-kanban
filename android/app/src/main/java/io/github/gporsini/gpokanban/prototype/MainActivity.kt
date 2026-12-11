@@ -18,6 +18,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
@@ -28,6 +33,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -38,6 +45,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -75,12 +83,46 @@ class MainActivity : ComponentActivity() {
     private fun PrototypeScreen() = with(model) {
         val current = editor
         val dirty = current?.dirty == true
+        val editable = !busy && pending == null && current?.file?.isSyncConflict == false && !externalChange
+        var selected by rememberSaveable { mutableStateOf(BoardColumn.TODO) }
+        var editingLine by rememberSaveable { mutableStateOf<Int?>(null) }
+        var title by rememberSaveable { mutableStateOf("") }
+        var description by rememberSaveable { mutableStateOf("") }
+        if (current != null && editingLine != null) {
+            val card = current.board.cards.firstOrNull { it.line == editingLine }
+            val creating = editingLine == -1
+            AlertDialog(
+                onDismissRequest = { editingLine = null },
+                title = { Text(if (creating) "Nuova attività" else "Modifica attività") },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedTextField(title, { title = it }, singleLine = true, label = { Text("Titolo") })
+                        OutlinedTextField(description, { description = it }, maxLines = 5, label = { Text("Descrizione Markdown") })
+                        if (status.startsWith("Modifica interrotta.")) Text(status, color = MaterialTheme.colorScheme.error)
+                    }
+                },
+                confirmButton = {
+                    TextButton(
+                        enabled = editable && title.isNotBlank() && '\n' !in title && '\r' !in title &&
+                            (creating || card != null),
+                        onClick = {
+                            val saved = edit(current) {
+                                if (creating) current.board.create(selected, title, description)
+                                else current.board.edit(checkNotNull(card), title, description)
+                            }
+                            if (saved) editingLine = null
+                        },
+                    ) { Text("Salva") }
+                },
+                dismissButton = { TextButton(onClick = { editingLine = null }) { Text("Annulla") } },
+            )
+        }
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item {
-                Text("GPO Kanban · Prototipo", style = MaterialTheme.typography.headlineSmall)
+                Text("GPO Kanban", style = MaterialTheme.typography.headlineSmall)
                 OutlinedButton(
                     onClick = { selectFolder.launch(tree) },
                     enabled = !busy && !dirty,
@@ -98,16 +140,12 @@ class MainActivity : ComponentActivity() {
                         Text("Esporta recupero del prototipo precedente")
                     }
                 }
-                if (conflict) {
+                if (conflict || externalChange) {
                     Button(onClick = { exportConflict() }, enabled = !busy) {
                         Text("Salva bozza con nome")
                     }
                 }
-                if (appliedAwaitingReplica) {
-                    TextButton(onClick = { reopenReplica() }, enabled = !busy) {
-                        Text("Riapri il file presente sul telefono")
-                    }
-                }
+
             }
             items(files, key = { "file:${it.uri}" }) { file ->
                 TextButton(
@@ -122,34 +160,62 @@ class MainActivity : ComponentActivity() {
                     if (dirty) {
                         Button(
                             onClick = { queue(current) },
-                            enabled = !busy && pending == null && exchangeTree != null && !current.file.isSyncConflict,
+                            enabled = editable && exchangeTree != null,
                         ) { Text("Salva bozza per Fedora") }
-                        TextButton(onClick = { open(current.file) }, enabled = !busy && pending == null) {
+                        TextButton(onClick = { open(current.file) }, enabled = !busy && pending == null && files.any { it.uri == current.file.uri }) {
                             Text("Abbandona modifiche e rileggi")
                         }
                     }
                 }
-                for (column in BoardColumn.entries) {
-                    item { Text(column.heading, style = MaterialTheme.typography.titleMedium) }
-                    items(current.board.cards.filter { it.column == column }, key = { "card:${it.line}" }) { card ->
-                        Card(Modifier.fillMaxWidth()) {
-                            Column(Modifier.padding(12.dp)) {
-                                Text(card.title)
-                                for (entry in card.checklist) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Checkbox(
-                                            checked = entry.checked,
-                                            onCheckedChange = { edit(current) { current.board.toggle(card, entry) } },
-                                            enabled = !busy && pending == null && !current.file.isSyncConflict,
-                                        )
-                                        Text(entry.title)
-                                    }
+                item {
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        for (column in BoardColumn.entries) {
+                            FilterChip(
+                                selected = selected == column,
+                                onClick = { selected = column },
+                                label = { Text(column.heading) },
+                            )
+                        }
+                    }
+                    TextButton(enabled = editable, onClick = {
+                        title = ""
+                        description = ""
+                        editingLine = -1
+                    }) { Text("Nuova attività") }
+                }
+                items(current.board.cards.filter { it.column == selected }, key = { "card:${it.line}" }) { card ->
+                    var moving by remember { mutableStateOf(false) }
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp)) {
+                            Text(card.title)
+                            if (card.description.isNotBlank()) Text(card.description)
+                            for (entry in card.checklist) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Checkbox(
+                                        checked = entry.checked,
+                                        onCheckedChange = { edit(current) { current.board.toggle(card, entry) } },
+                                        enabled = editable,
+                                    )
+                                    Text(entry.title)
                                 }
-                                for (destination in BoardColumn.entries.filter { it != column }) {
-                                    TextButton(
-                                        onClick = { edit(current) { current.board.move(card, destination) } },
-                                        enabled = !busy && pending == null && !current.file.isSyncConflict,
-                                    ) { Text("Sposta in ${destination.heading}") }
+                            }
+                            Row {
+                                TextButton(enabled = editable, onClick = {
+                                    title = card.title
+                                    description = card.description
+                                    editingLine = card.line
+                                }) { Text("Modifica") }
+                                Column {
+                                    TextButton(enabled = editable, onClick = { moving = true }) { Text("Sposta in…") }
+                                    DropdownMenu(expanded = moving, onDismissRequest = { moving = false }) {
+                                        for (destination in BoardColumn.entries.filter { it != selected }) {
+                                            DropdownMenuItem(text = { Text(destination.heading) }, onClick = {
+                                                moving = false
+                                                edit(current) { current.board.move(card, destination) }
+                                                selected = destination
+                                            })
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -174,14 +240,16 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
         private set
     var pending by mutableStateOf<PendingDraft?>(null)
         private set
-    var status by mutableStateOf("Scegli le due cartelle di prova.")
+    var status by mutableStateOf("Scegli la cartella delle board e quella di scambio.")
         private set
     var busy by mutableStateOf(false)
         private set
     var conflict by mutableStateOf(false)
         private set
-    var appliedAwaitingReplica by mutableStateOf(false)
+    var externalChange by mutableStateOf(false)
         private set
+    private var lastEdit = 0L
+    private var attemptedEdit: OpenBoard? = null
     var previousRecovery by mutableStateOf(false)
         private set
 
@@ -191,6 +259,19 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
             exchangeTree = preferences.getString("exchange", null)?.let(Uri::parse)
             previousRecovery = withContext(Dispatchers.IO) { storage.hasPreviousRecovery() }
             update()
+        }
+        viewModelScope.launch {
+            while (true) {
+                delay(2000)
+                val current = editor
+                when {
+                    busy || conflict || externalChange -> Unit
+                    pending != null -> refresh()
+                    current?.dirty == true && attemptedEdit !== current &&
+                        android.os.SystemClock.elapsedRealtime() - lastEdit >= 750 -> saveLocal(current)
+                    current?.dirty == true && attemptedEdit === current -> perform { detectExternalChange(current) }
+                }
+            }
         }
     }
 
@@ -230,6 +311,7 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
     fun open(file: BoardFile) = perform {
         check(pending == null) { "Attendi l'esito della bozza in coda." }
         load(file)
+        withContext(Dispatchers.IO) { storage.clearWorkingCopy() }
     }
 
     fun refresh() = perform { update() }
@@ -243,13 +325,25 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
             storage.list(boards)
         }
         if (draft != null) {
+            withContext(Dispatchers.IO) { storage.clearWorkingCopy() }
             showDraft(draft)
             checkResult(draft)
+        } else if (editor?.dirty == true) {
+            detectExternalChange(checkNotNull(editor))
         } else if (editor == null) {
             val last = preferences.getString("file", null)
             val file = files.firstOrNull { it.uri.toString() == last }
-            if (file != null) load(file)
-            else if (boards != null && exchangeTree != null) status = "Apri una board di prova."
+            val copy = withContext(Dispatchers.IO) { storage.workingCopy() }
+            if (copy != null && boards != null) {
+                val source = files.firstOrNull { it.name == copy.name }
+                    ?: BoardFile(boards, copy.name)
+                val restored = withContext(Dispatchers.IO) { MarkdownBoard.parse(copy.draft) }
+                val current = OpenBoard(source, copy.original, restored, dirty = true)
+                editor = current
+                attemptedEdit = current
+                if (!detectExternalChange(current)) status = "Bozza locale recuperata."
+            } else if (file != null) load(file)
+            else if (boards != null && exchangeTree != null) status = "Apri una board."
         }
     }
 
@@ -259,10 +353,37 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
         editor = OpenBoard(file, draft.bytes, board)
     }
 
+    private fun saveLocal(current: OpenBoard) = perform {
+        attemptedEdit = current
+        withContext(Dispatchers.IO) {
+            storage.saveWorkingCopy(WorkingCopy(current.file.name, current.original, current.board.bytes()))
+        }
+        if (!detectExternalChange(current)) status = "Bozza salvata sul telefono."
+    }
+
+    private suspend fun detectExternalChange(current: OpenBoard): Boolean {
+        externalChange = withContext(Dispatchers.IO) {
+            val file = files.firstOrNull { it.name == current.file.name }
+            file == null || !storage.read(file).contentEquals(current.original)
+        }
+        if (externalChange) {
+            withContext(Dispatchers.IO) {
+                storage.saveWorkingCopy(WorkingCopy(current.file.name, current.original, current.board.bytes()))
+            }
+            status = "La board è cambiata. Puoi salvare la bozza con un altro nome."
+        }
+        return externalChange
+    }
+
     fun queue(current: OpenBoard) = perform {
+        if (editor !== current || pending != null || !current.dirty || externalChange) return@perform
+        attemptedEdit = current
+        if (detectExternalChange(current)) return@perform
         val draft = withContext(Dispatchers.IO) {
             val workspace = pairedWorkspace()
-            storage.saveDraft(workspace, current.file, current.original, current.board.bytes())
+            storage.saveDraft(workspace, current.file, current.original, current.board.bytes()).also {
+                storage.clearWorkingCopy()
+            }
         }
         pending = draft
         editor = current.copy(dirty = false)
@@ -290,7 +411,6 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
             receipt
         }
         conflict = result == DraftResult.CONFLICT
-        appliedAwaitingReplica = result == DraftResult.APPLIED
         when (result) {
             null -> status = "Bozza salvata. In attesa dell'esito di Fedora."
             DraftResult.CONFLICT -> status =
@@ -307,26 +427,26 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
         }
     }
 
-    fun reopenReplica() = perform {
-        check(appliedAwaitingReplica)
-        val draft = checkNotNull(pending)
-        val file = files.firstOrNull { it.name == draft.name }
-            ?: throw IllegalStateException("La board non è ancora visibile sul telefono.")
-        val bytes = withContext(Dispatchers.IO) { storage.read(file) }
-        acceptReplica(file, bytes)
-        if (fingerprint(bytes) == draft.base) status =
-            "Fedora ha applicato la bozza. Hai riaperto la versione attualmente presente sul telefono."
-    }
-
     private suspend fun acceptReplica(file: BoardFile, bytes: ByteArray) {
         load(file, bytes)
         withContext(Dispatchers.IO) { storage.clearPending() }
         pending = null
-        appliedAwaitingReplica = false
         status = "Fedora ha applicato la bozza di ${file.name}."
     }
 
     fun exportConflict() = perform {
+        if (externalChange) {
+            val current = checkNotNull(editor)
+            val exchange = checkNotNull(exchangeTree)
+            val name = withContext(Dispatchers.IO) {
+                pairedWorkspace()
+                storage.saveCopy(exchange, current.file.name, current.board.bytes()).also { storage.clearWorkingCopy() }
+            }
+            externalChange = false
+            editor = null
+            status = "Bozza esportata nella cartella di scambio come $name."
+            return@perform
+        }
         check(conflict)
         val draft = checkNotNull(pending)
         val exchange = checkNotNull(exchangeTree)
@@ -357,17 +477,24 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
             preferences.edit().putString("file", file.uri.toString()).apply()
             OpenBoard(file, bytes, board)
         }
+        externalChange = false
         status = "Aperta ${file.name}."
     }
 
-    fun edit(current: OpenBoard, operation: () -> MarkdownBoard) {
-        if (pending != null) return
-        try {
+    fun edit(current: OpenBoard, operation: () -> MarkdownBoard): Boolean {
+        if (busy || pending != null || externalChange || editor !== current || current.file.isSyncConflict) return false
+        return try {
             val board = operation()
             editor = current.copy(board = board, dirty = !board.bytes().contentEquals(current.original))
+            lastEdit = android.os.SystemClock.elapsedRealtime()
+            if (editor?.dirty == false) perform {
+                withContext(Dispatchers.IO) { storage.clearWorkingCopy() }
+            }
             status = "Modifiche in memoria."
+            true
         } catch (error: Exception) {
             status = "Modifica interrotta. ${error.message.orEmpty()}"
+            false
         }
     }
 

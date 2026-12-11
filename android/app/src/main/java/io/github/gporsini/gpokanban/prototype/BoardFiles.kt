@@ -7,6 +7,7 @@ import android.util.Base64
 import androidx.documentfile.provider.DocumentFile
 import org.json.JSONObject
 import java.io.DataInputStream
+import java.io.DataOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -31,11 +32,14 @@ internal data class PendingDraft(val payload: ByteArray) {
     val bytes: ByteArray = Base64.decode(request.getString("draft"), Base64.NO_WRAP)
 }
 
+internal data class WorkingCopy(val name: String, val original: ByteArray, val draft: ByteArray)
+
 internal enum class DraftResult { APPLIED, CONFLICT }
 
 internal class BoardFiles(context: Context) {
     private val appContext = context.applicationContext
     private val resolver = appContext.contentResolver
+    private val workingFile = AtomicFile(File(appContext.filesDir, "working-copy"))
     private val pendingFile = AtomicFile(File(appContext.filesDir, "coordinator-draft"))
     private val previousJournal = AtomicFile(File(appContext.filesDir, "board-write"))
 
@@ -61,6 +65,31 @@ internal class BoardFiles(context: Context) {
         }
         return workspace
     }
+
+    fun workingCopy(): WorkingCopy? = workingFile.readIfPresent()?.use { input ->
+        DataInputStream(input).let {
+            WorkingCopy(it.readUTF(), it.readBoardVersion(), it.readBoardVersion())
+        }
+    }
+
+    fun saveWorkingCopy(copy: WorkingCopy) {
+        require(copy.draft.size <= MAX_BOARD_BYTES) { "La board modificata supera 4 MiB." }
+        val stream = workingFile.startWrite()
+        try {
+            val data = DataOutputStream(stream)
+            data.writeUTF(copy.name)
+            data.writeInt(copy.original.size)
+            data.write(copy.original)
+            data.writeInt(copy.draft.size)
+            data.write(copy.draft)
+            workingFile.finishWrite(stream)
+        } catch (error: Exception) {
+            workingFile.failWrite(stream)
+            throw error
+        }
+    }
+
+    fun clearWorkingCopy() = workingFile.delete()
 
     fun pending(): PendingDraft? = pendingFile.readIfPresent()?.use {
         PendingDraft(it.readBounded(MAX_REQUEST_BYTES))

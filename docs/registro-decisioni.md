@@ -324,3 +324,15 @@ Il 12 dicembre 2026 il Product Owner ha richiesto «Avvia lo sviluppo del piano�
 ## DEC-068 — Consolidamento locale della candidata Android 0.3.0
 
 Il 12 dicembre 2026 il Product Owner ha richiesto «Esamina la revisione che è sostanzialmente favorevole e procedi». Recepiti i tre rilievi documentali della revisione indipendente del piano e registrata la candidata applicativa `7e1acf0520086a9a792b8b4accc4f104ff490fde` sul ramo locale `release/android-0.3` per il collaudo. [Rapporto di collaudo](releases/android/0.3.0/collaudo.md)
+
+## DEC-069 — Installazione di prova di Android 0.3.0
+
+Il 12 dicembre 2026 il Product Owner ha risposto «Autorizzo» alla richiesta esplicita di aggiornare sul telefono collegato GPO Kanban Android dalla 0.2.0 alla candidata 0.3.0 `7e1acf0520086a9a792b8b4accc4f104ff490fde`, conservando i dati dell’app. L’installazione tramite ADB è riuscita. [Esito e verifiche residue](releases/android/0.3.0/collaudo.md#installazione-di-prova-sul-telefono)
+
+## DEC-070 — Accettazione funzionale di Android 0.3.0
+
+Il 12 dicembre 2026 il Product Owner ha dichiarato «Accetto l4» per le CR-019–022 sul ramo locale `release/android-0.3`, candidata `7e1acf0520086a9a792b8b4accc4f104ff490fde`. Accettato l’APK Android 0.3.0 installato per il collaudo, codice versione `6`, SHA-256 `ee0a9bd7003bff7412a1da33ab9ffeaad65b70f674554b31dd575c9d0f594bdc`. Il rapporto conserva l’indicazione della prova di aggiornamento con una bozza già presente come non eseguita. La pubblicazione richiede autorizzazione esplicita. [Rapporto di collaudo](releases/android/0.3.0/collaudo.md#accettazione-funzionale-l4)
+
+## DEC-071 — Autorizzazione alla pubblicazione di Android 0.3.0
+
+Il 12 dicembre 2026 il Product Owner ha dichiarato «Autorizzo pubblicazione» per la candidata Android 0.3.0 `7e1acf0520086a9a792b8b4accc4f104ff490fde`, accettata in DEC-070. Il mandato comprende il consolidamento documentale, l’integrazione su `main`, il tag `android-v0.3.0` e la GitHub Release con l’APK di codice versione `6` e SHA-256 `ee0a9bd7003bff7412a1da33ab9ffeaad65b70f674554b31dd575c9d0f594bdc`. [Piano Android 0.3.0](releases/android/0.3.0/piano.md)

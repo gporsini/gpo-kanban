@@ -1,6 +1,6 @@
 # Piano release Android 0.3.0
 
-**Stato** — Approvato il 12 dicembre 2026 in [DEC-066](../../../registro-decisioni.md#dec-066--approvazione-del-piano-android-030). Avvio autorizzato in [DEC-067](../../../registro-decisioni.md#dec-067--avvio-di-android-030). La candidata applicativa `7e1acf0520086a9a792b8b4accc4f104ff490fde` su `release/android-0.3` è in collaudo.
+**Stato** — Approvato il 12 dicembre 2026 in [DEC-066](../../../registro-decisioni.md#dec-066--approvazione-del-piano-android-030). Avvio autorizzato in [DEC-067](../../../registro-decisioni.md#dec-067--avvio-di-android-030). Candidata applicativa `7e1acf0520086a9a792b8b4accc4f104ff490fde` su `release/android-0.3` accettata in L4 il 12 dicembre 2026 in [DEC-070](../../../registro-decisioni.md#dec-070--accettazione-funzionale-di-android-030). Pubblicazione autorizzata in [DEC-071](../../../registro-decisioni.md#dec-071--autorizzazione-alla-pubblicazione-di-android-030).
 
 **Obiettivo** — Semplificare l’uso della board sul telefono: comandi più facili da trovare, schede leggibili e riordinabili nella stessa colonna, informazioni e licenza disponibili offline. Le quattro CR, registrate in [DEC-052](../../../registro-decisioni.md#dec-052--registrazione-delle-cr-019022-per-android) e destinate al ciclo Android 0.3.0 in [DEC-055](../../../registro-decisioni.md#dec-055--approvazione-e-avvio-fedora-070), sono implementate sul ramo di sviluppo. Le [verifiche preliminari](collaudo.md) registrano l’APK di prova e gli esiti prima del collaudo sul telefono.
 

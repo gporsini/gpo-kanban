@@ -312,3 +312,15 @@ Il 12 dicembre 2026 il Product Owner ha autorizzato consolidamento, commit docum
 ## DEC-065 — Installazione personale Fedora 0.7.0
 
 Il 12 dicembre 2026 il Product Owner ha autorizzato l’installazione della Fedora 0.7.0 pubblicata nel profilo personale. Verificare versione, file e lanciatore GNOME.
+
+## DEC-066 — Approvazione del piano Android 0.3.0
+
+Il 12 dicembre 2026 il Product Owner ha approvato il [piano Android 0.3.0](releases/android/0.3.0/piano.md) per le CR-019–022. Le quattro CR sono pianificate e la CR-027 resta aperta per una pianificazione separata. L’autorizzazione all’avvio è da acquisire.
+
+## DEC-067 — Avvio di Android 0.3.0
+
+Il 12 dicembre 2026 il Product Owner ha richiesto «Avvia lo sviluppo del piano» per le CR-019–022 del [piano Android 0.3.0](releases/android/0.3.0/piano.md). Ramo `release/android-0.3` in un clone isolato creato dalla base `3ae3720f77bdf31020cc5281a544449ab173afdd`, verificata anche su GitHub. Il clone originale ha `.git` in sola lettura e contiene i documenti locali dell’approvazione, riportati nella copia di lavoro.
+
+## DEC-068 — Consolidamento locale della candidata Android 0.3.0
+
+Il 12 dicembre 2026 il Product Owner ha richiesto «Esamina la revisione che è sostanzialmente favorevole e procedi». Recepiti i tre rilievi documentali della revisione indipendente del piano e registrata la candidata applicativa `7e1acf0520086a9a792b8b4accc4f104ff490fde` sul ramo locale `release/android-0.3` per il collaudo. [Rapporto di collaudo](releases/android/0.3.0/collaudo.md)

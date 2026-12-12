@@ -36,11 +36,9 @@ Aggiornato il 12 dicembre 2026.
 
 ## Piano e autorizzazioni
 
-- [CR-025](backlog.md#cr-025--fedora--adeguare-il-menu-strumenti-al-coordinatore-sul-nas) aperta dopo la CR-023. Adeguare il menu Fedora al servizio automatico sul NAS e mantenere il comando di inizializzazione con associazione su deepviolet. [DEC-054](registro-decisioni.md#dec-054--registrazione-della-cr-025-per-il-menu-strumenti-fedora)
+- [Android 0.3.0](releases/android/0.3.0/piano.md). Piano approvato per le CR-019–022 in [DEC-066](registro-decisioni.md#dec-066--approvazione-del-piano-android-030). Avvio autorizzato in [DEC-067](registro-decisioni.md#dec-067--avvio-di-android-030). La CR-027 resta aperta per una pianificazione separata.
 
-- [CR-023 e CR-024](backlog.md#cr-023--nas--eseguire-il-coordinatore-automaticamente-su-deepviolet) aperte. Prima la prova del coordinatore automatico su deepviolet con una board dedicata, poi il salvataggio da più PC tramite bozze al NAS. Per il collaudo corrente vale DEC-058. [DEC-053](registro-decisioni.md#dec-053--registrazione-del-coordinatore-su-nas-e-del-salvataggio-da-più-pc)
-
-- [CR-019–022](backlog.md#cr-019--android--semplificare-il-menu) aperte per Android su richiesta del Product Owner. Riguardano menu, Info e licenza, colore della scheda e riordino nella stessa colonna. Priorità, release e avvio da definire. [DEC-052](registro-decisioni.md#dec-052--registrazione-delle-cr-019022-per-android)
+- [Fedora 0.7.0](releases/0.7.0/piano.md). CR-023–026 rilasciate. Pubblicazione e installazione personale registrate in [DEC-064](registro-decisioni.md#dec-064--pubblicazione-fedora-070) e [DEC-065](registro-decisioni.md#dec-065--installazione-personale-fedora-070).
 
 - Approvati e avviati [Fedora 0.6.0](releases/0.6.0/piano.md) (CR-015 e CR-016) e [Android 0.2.0](releases/android/0.2.0/piano.md) (CR-014, CR-017 e CR-018). Richieste registrate in [DEC-047](registro-decisioni.md#dec-047--registrazione-delle-cr-015018-per-fedora-e-android), approvazione e avvio in [DEC-048](registro-decisioni.md#dec-048--approvazione-e-avvio-di-fedora-060-e-android-020).
 
@@ -72,6 +70,8 @@ Aggiornato il 12 dicembre 2026.
 Ulteriori comandi contestuali e ripristino della sessione restano da assegnare. La CR-007 segue il [piano Android 0.1.0](releases/android/0.1.0/piano.md). I contenuti della 1.0.0 restano una proposta.
 
 ## Verifiche e prossimo passo
+
+- **Android 0.3.0.** CR-019–022 in collaudo sulla candidata `7e1acf0520086a9a792b8b4accc4f104ff490fde`, ramo locale `release/android-0.3`, base `3ae3720f77bdf31020cc5281a544449ab173afdd`. Recepiti i tre rilievi documentali della revisione indipendente del piano. Assemblato dall’archivio del commit l’APK di prova `0.3.0`, codice `6`, con il certificato della 0.2.0 e SHA-256 `ee0a9bd7003bff7412a1da33ab9ffeaad65b70f674554b31dd575c9d0f594bdc`. Superati 16 test Kotlin e 60 test Fedora offscreen. Verificati localmente l’applicazione della bozza riordinata e il conflitto con replica simulata. Prossimo passo: aggiornare dalla 0.2.0 sul telefono di prova e svolgere l’integrazione con deepviolet e il collaudo sul dispositivo. Nessun telefono rilevato da ADB nella sessione. [Verifiche preliminari](releases/android/0.3.0/collaudo.md)
 
 - **Fedora 0.6.0 e Android 0.2.0.** Candidate consolidate sul ramo locale `release/0.6` dalla base `eb3503401ddfeea3a898d6aea4dc71c890fbd9e0`. Commit Fedora `c26794009f5e2f53fae0c7e6cb28903e649721d3`, commit Android `45882be2ba1614d2b59a10bd340057b5ef832d80`. Superati 44 test Fedora offscreen, 44 su GNOME/Wayland e 13 JUnit. Verificati nella copia Fedora temporanea la memoria della cartella e il menu di inizializzazione, oltre al trasferimento della bozza Kotlin, al ritorno della board e alla conservazione delle versioni in conflitto con due istanze Syncthing isolate. Il Product Owner ha confermato sul telefono bozza in attesa e applicazione al riavvio del coordinatore, iconografia e menu, rotazione e recupero del conflitto con entrambe le versioni conservate. Confermata sul telefono anche la modifica Fedora nella board originale. Il Product Owner ha accettato in L4 entrambe le candidate identificate dalle impronte degli artefatti ([DEC-049](registro-decisioni.md#dec-049--accettazione-l4-di-fedora-060-e-android-020)). Le impronte verificate sono associate ai rispettivi commit. Entrambe le release sono pubblicate. [Collaudo Fedora](releases/0.6.0/collaudo.md) · [Collaudo Android](releases/android/0.2.0/collaudo.md)
 

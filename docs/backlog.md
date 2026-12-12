@@ -4,6 +4,8 @@ Le CR-015 e CR-016 sono incluse in [Fedora 0.6.0](https://github.com/gporsini/gp
 
 Aggiornato il 12 dicembre 2026. [Fedora 0.7.0 accettata in L4](releases/0.7.0/piano.md).
 
+Le CR-019–022 sono in collaudo per [Android 0.3.0](releases/android/0.3.0/piano.md), con piano approvato in [DEC-066](registro-decisioni.md#dec-066--approvazione-del-piano-android-030) e avvio autorizzato in [DEC-067](registro-decisioni.md#dec-067--avvio-di-android-030). Candidata `7e1acf0520086a9a792b8b4accc4f104ff490fde` sul ramo `release/android-0.3`. [Rapporto di collaudo](releases/android/0.3.0/collaudo.md)
+
 Le CR da CR-001 a CR-004 derivano dallo scouting di applicazioni Kanban per Linux. L'approvazione è registrata in [DEC-006](registro-decisioni.md#dec-006--esiti-dello-scouting-linux). Il perimetro iniziale del prodotto è descritto nei [requisiti](requisiti.md). Le CR-003, CR-005 e CR-006 sono incluse nella 0.2.0 pubblicata e sono state accettate in L4 sulla candidata `d34734b1f28379a8b145171dcdf820c0a823041e`. [Rapporto di collaudo](releases/0.2.0/collaudo.md#accettazione-funzionale-l4)
 
 Le CR-010 e CR-011 sono incluse nella [0.3.1 pubblicata](https://github.com/gporsini/gpo-kanban/releases/tag/v0.3.1). [Collaudo e accettazione L4](releases/0.3.1/collaudo.md#accettazione-funzionale-l4)
@@ -32,10 +34,10 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-016 | Fedora — Inizializzare le cartelle del coordinatore | Piano approvato | RILASCIATA | [0.6.0](releases/0.6.0/piano.md) | Coordinatore (CR-007), menu Strumenti (CR-013) |
 | CR-017 | Android — Menu e stato della sincronizzazione | Piano approvato | RILASCIATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007) |
 | CR-018 | Android — Colore delle attività e gestione delle sottoattività | Piano approvato | RILASCIATA | [Android 0.2.0](releases/android/0.2.0/piano.md) | App Android (CR-007), [formato Markdown](formato-markdown.md) |
-| CR-019 | Android — Semplificare il menu | Da definire | APERTA | Da assegnare | Menu Android (CR-017) |
-| CR-020 | Android — Informazioni e licenza GPL v3 | Da definire | APERTA | Da assegnare | Menu Android (CR-017) |
-| CR-021 | Android — Colore su tutta la scheda | Da definire | APERTA | Da assegnare | Colore delle attività Android (CR-018) |
-| CR-022 | Android — Riordinare le schede nella stessa colonna | Da definire | APERTA | Da assegnare | Spostamento attività Android (CR-007), [formato Markdown](formato-markdown.md) |
+| CR-019 | Android — Semplificare il menu | Piano approvato | IN COLLAUDO | [Android 0.3.0](releases/android/0.3.0/piano.md) | Menu Android (CR-017) |
+| CR-020 | Android — Informazioni e licenza GPL v3 | Piano approvato | IN COLLAUDO | [Android 0.3.0](releases/android/0.3.0/piano.md) | Menu Android (CR-017) |
+| CR-021 | Android — Colore su tutta la scheda | Piano approvato | IN COLLAUDO | [Android 0.3.0](releases/android/0.3.0/piano.md) | Colore delle attività Android (CR-018) |
+| CR-022 | Android — Riordinare le schede nella stessa colonna | Piano approvato | IN COLLAUDO | [Android 0.3.0](releases/android/0.3.0/piano.md) | Spostamento attività Android (CR-007), [formato Markdown](formato-markdown.md) |
 | CR-023 | NAS — Eseguire il coordinatore automaticamente su deepviolet | Prima della CR-024 | RILASCIATA | 0.7.0 | Coordinatore (CR-007), Syncthing e Container Manager |
 | CR-024 | Fedora — Salvare da più PC tramite il coordinatore sul NAS | Dopo la CR-023 | RILASCIATA | 0.7.0 | CR-023, salvataggio delle board Fedora e protocollo delle bozze |
 | CR-025 | Fedora — Adeguare il menu Strumenti al coordinatore sul NAS | Dopo la CR-023 | RILASCIATA | 0.7.0 | CR-023 e inizializzazione delle cartelle (CR-016) |

@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .coordinator import board_transaction
 from .markdown import Board, MarkdownError
+from .outbox import replica
 from .storage import ExternalChange, atomic_write, read
 
 
@@ -18,6 +19,9 @@ class Document:
     def __init__(self, path=None):
         self.path = Path(path).resolve() if path is not None else None
         self.saved = self.path.read_bytes() if self.path is not None else None
+        self.outbox = replica(self.path)
+        if self.outbox and self.outbox.latest is not None:
+            self.saved = self.outbox.latest
         self.board = parse(self.saved) if self.saved is not None else Board.new()
         self.pristine = self.board.render().encode("utf-8")
         self.past = []
@@ -53,6 +57,10 @@ class Document:
             self.board = self.future.pop()
 
     def check_external(self):
+        if self.outbox and self.outbox.request:
+            if not self.conflict and self.outbox.poll() == "conflict":
+                self.conflict = True
+            return self.conflict
         if self.path is not None and not self.conflict:
             try:
                 self.conflict = read(self.path) != self.saved
@@ -67,8 +75,14 @@ class Document:
             raise ExternalChange("Il file originale è cambiato o non è accessibile.")
         if self.dirty:
             try:
-                with board_transaction(self.path.parent) as coordinated:
-                    atomic_write(self.path, self.data, self.saved, durable=coordinated)
+                if self.outbox:
+                    self.outbox.queue(self.data, self.saved)
+                    self.check_external()
+                else:
+                    if replica(self.path):
+                        raise ExternalChange("Nuova associazione sul NAS. Riapri la board.")
+                    with board_transaction(self.path.parent) as coordinated:
+                        atomic_write(self.path, self.data, self.saved, durable=coordinated)
             except ExternalChange:
                 self.conflict = True
                 raise
@@ -80,8 +94,13 @@ class Document:
         if self.path == path:
             self.save()
             return
+        if replica(path):
+            raise OSError("Salva la copia fuori dalla cartella Board coordinata.")
         with board_transaction(path.parent) as coordinated:
             atomic_write(path, self.data, expected, durable=coordinated)
+        if self.outbox and self.conflict and self.outbox.request:
+            self.outbox.clear()
+        self.outbox = None
         self.path = path
         self.saved = self.data
         self.conflict = self.save_error = False
@@ -89,6 +108,11 @@ class Document:
     def reload(self):
         data = self.path.read_bytes()
         board = parse(data)
+        updated = replica(self.path)
+        if self.outbox and self.outbox.request:
+            self.outbox.clear()
+            updated = replica(self.path)
+        self.outbox = updated
         self.board = board
         self.saved = data
         self.conflict = self.save_error = False

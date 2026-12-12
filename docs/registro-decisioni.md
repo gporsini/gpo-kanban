@@ -268,3 +268,31 @@ Il Product Owner ha approvato la registrazione di due CR collegate. La CR-023 ri
 ## DEC-054 — Registrazione della CR-025 per il menu Strumenti Fedora
 
 Il Product Owner ha chiesto di registrare la rimozione dei comandi di avvio e arresto dal menu Fedora dopo la verifica della CR-023. Il comando di inizializzazione resta nel menu e delega l’associazione della coppia Board e Scambio a deepviolet. Release e avvio da definire. [CR-025](backlog.md#cr-025--fedora--adeguare-il-menu-strumenti-al-coordinatore-sul-nas)
+
+## DEC-055 — Approvazione e avvio Fedora 0.7.0
+
+Il 12 dicembre 2026 il Product Owner ha approvato il [piano](releases/0.7.0/piano.md) e autorizzato l'avvio. Prima verificare la CR-023 su deepviolet. Solo dopo esito positivo procedere con CR-024 e CR-025. Android 0.2.0 partecipa alla prova, con eventuali soli adeguamenti indispensabili alla compatibilità. CR-019–022 rinviate al ciclo Android 0.3.0.
+
+## DEC-056 — Più coppie gestite da un unico coordinatore
+
+Il 12 dicembre 2026 il Product Owner ha approvato la gestione di più coppie sotto Kanban senza riconfigurare il NAS per ogni inizializzazione. Registrata CR-026. Inclusione nella 0.7.0 e avvio dell’estensione proposti, distinti dal mandato DEC-055.
+
+## DEC-057 — Inclusione della CR-026 in Fedora 0.7.0
+
+Il 12 dicembre 2026 il Product Owner ha approvato l’inclusione della CR-026 nel [piano 0.7.0](releases/0.7.0/piano.md). La gestione di più coppie con un unico servizio entra nel perimetro della candidata. Avvio della sola estensione da autorizzare. Restano valide le evidenze preliminari per le versioni già provate.
+
+## DEC-058 — Perimetro del collaudo Fedora 0.7.0
+
+Il 12 dicembre 2026 il Product Owner ha escluso deepbrown dalle prove della 0.7.0. Restano deeporange, deepviolet e Android. Il requisito di salvataggio da più PC resta valido. Le prove automatiche con due repliche simulate coprono alternanza e conflitto. Nessun esito attribuito a deepbrown.
+
+## DEC-059 — Avvio della CR-026
+
+Il 12 dicembre 2026 il Product Owner ha autorizzato l’implementazione della CR-026 nella 0.7.0, la revisione e il collaudo delle CR-023–026 e la preparazione del pacchetto per deepviolet. Confermato il perimetro di DEC-058. Le operazioni sul NAS saranno guidate passo per passo. Installazione e pubblicazione della release richiedono autorizzazione esplicita.
+
+## DEC-060 — Prova di riaccensione di deepviolet
+
+Il 12 dicembre 2026 il Product Owner ha chiesto di saltare la prova di spegnimento e riaccensione di deepviolet perché il NAS deve restare disponibile. Per il pacchetto con più coppie la prova è registrata come non eseguita. Il [rapporto](releases/0.7.0/collaudo.md) distingue il riavvio del solo servizio dalla precedente prova a freddo sul prototipo.
+
+## DEC-061 — Commit locale della candidata Fedora 0.7.0
+
+Il 12 dicembre 2026 il Product Owner ha autorizzato il commit locale delle CR-023–026 su `release/0.7` per identificare la candidata da collaudare. Pubblicazione e installazione richiedono autorizzazioni distinte.

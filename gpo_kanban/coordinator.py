@@ -1,4 +1,4 @@
-"""Apply Android drafts on the Fedora authority for a dedicated workspace."""
+"""Apply Android and Fedora drafts on the coordinator for a dedicated workspace."""
 
 import argparse
 import base64
@@ -37,6 +37,8 @@ def encode(data):
 
 
 def bounded_read(path, limit):
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise ValueError(f"{path.name} non è un file regolare")
     with path.open("rb") as stream:
         data = stream.read(limit + 1)
     if len(data) > limit:
@@ -89,6 +91,8 @@ def valid_board_name(name):
 
 def workspace_marker(root, role):
     path = root / MARKER
+    if path.is_symlink():
+        raise ValueError("Marcatore simbolico non consentito")
     if not path.exists():
         return None
     content = json.loads(bounded_read(path, 1024))
@@ -103,10 +107,19 @@ def workspace_marker(root, role):
 class Workspace:
     boards: Path
     identifier: str
+    state_root: Path | None = None
 
     @property
     def state(self):
-        return self.boards.parent / f".gpo-kanban-{self.identifier}"
+        return (self.state_root or self.boards.parent) / f".gpo-kanban-{self.identifier}"
+
+    def binding(self, exchange):
+        # The prototype mounted Prova-NAS directly under /data.
+        if self.state_root and self.boards.parent.name == "Prova-NAS":
+            legacy = encode({"boards": "/data/Board", "exchange": "/data/Scambio"})
+            if read(self.state / "binding.json") == legacy:
+                return legacy
+        return encode({"boards": str(self.boards), "exchange": str(exchange)})
 
     @contextmanager
     def transaction(self):
@@ -116,10 +129,17 @@ class Workspace:
             binding = None
         except ValueError as error:
             raise OSError("Configurazione locale del coordinatore illeggibile") from error
-        if not isinstance(binding, dict) or binding.get("boards") != str(self.boards):
-            raise OSError("La cartella è una replica. Apri la board sul Fedora che la gestisce.")
+        if self.state_root:
+            valid = encode(binding) == self.binding(self.boards.parent / "Scambio")
+        else:
+            valid = isinstance(binding, dict) and binding.get("boards") == str(self.boards)
+        if not valid:
+            raise OSError("Il percorso della board non coincide con la registrazione privata.")
         with (self.state / "lock").open("a") as stream:
-            fcntl.flock(stream, fcntl.LOCK_EX)
+            flags = fcntl.LOCK_EX
+            if self.state_root:
+                flags |= fcntl.LOCK_NB
+            fcntl.flock(stream, flags)
             try:
                 self.recover()
             except ValueError as error:
@@ -136,7 +156,8 @@ class Workspace:
         receipt = self.state / f"result-{proposal.identifier}.json"
         previous = read(receipt)
         if previous is not None:
-            if json.loads(previous)["request"] != digest(proposal.raw):
+            recorded = json.loads(previous)
+            if not isinstance(recorded, dict) or recorded.get("request") != digest(proposal.raw):
                 raise ValueError("Identificativo già usato per una bozza diversa")
             return previous
         board = self.boards / proposal.board
@@ -181,7 +202,7 @@ def board_transaction(boards):
             yield True
 
 
-def setup(boards, exchange):
+def setup(boards, exchange, state_root=None, *, request_id=None):
     if boards == exchange or boards in exchange.parents or exchange in boards.parents:
         raise ValueError("Usa due cartelle di prova distinte e non annidate")
     if not boards.is_dir() or not exchange.is_dir():
@@ -191,17 +212,29 @@ def setup(boards, exchange):
     identifier = board_id or exchange_id or uuid4().hex
     if board_id and exchange_id and board_id != exchange_id:
         raise ValueError("Le due cartelle appartengono a prove diverse")
-    workspace = Workspace(boards, identifier)
-    binding = encode({"boards": str(boards), "exchange": str(exchange)})
+    workspace = Workspace(boards, identifier, state_root)
+    binding = workspace.binding(exchange)
     if board_id or exchange_id:
         if read(workspace.state / "binding.json") != binding:
             raise ValueError("Le cartelle sono già associate a un altro coordinatore")
     else:
         workspace.state.mkdir(mode=0o700, exist_ok=True)
+        if state_root:
+            if request_id:
+                write_once(workspace.state / "first-request", request_id.encode("ascii"))
+            write_once(workspace.state / "initializing.json", binding)
         write_once(workspace.state / "binding.json", binding)
-    for root, role in ((exchange, "exchange"), (boards, "boards")):
-        write_once(root / MARKER, encode({"protocol": PROTOCOL, "workspace": identifier, "role": role}))
+    publish_markers(workspace, exchange)
     return workspace
+
+
+def publish_markers(workspace, exchange):
+    for root, role in ((exchange, "exchange"), (workspace.boards, "boards")):
+        if (root / MARKER).is_symlink():
+            raise ValueError("Marcatore simbolico non consentito")
+        write_once(root / MARKER, encode({"protocol": PROTOCOL, "workspace": workspace.identifier, "role": role}))
+    if workspace.state_root:
+        (workspace.state / "initializing.json").unlink(missing_ok=True)
 
 
 def poll(workspace, exchange):
@@ -216,10 +249,12 @@ def poll(workspace, exchange):
             with workspace.transaction():
                 receipt = workspace.apply(proposal)
                 result = exchange / f"result-{proposal.identifier}.json"
+                if result.is_symlink():
+                    raise ValueError("Ricevuta simbolica non consentita")
                 if not result.exists():
                     write_once(result, receipt)
                     print(f"{proposal.board}: {json.loads(receipt)['status']}", flush=True)
-                elif read(result) != receipt:
+                elif bounded_read(result, 2048) != receipt:
                     raise ValueError("L'esito sincronizzato è diverso da quello registrato su Fedora")
         except (OSError, ValueError) as error:
             print(f"{path.name}: {error}", file=sys.stderr)
@@ -269,13 +304,13 @@ def main():
         parser.exit(1, f"{error}\n")
 
 
-def existing_workspace(boards, exchange):
+def existing_workspace(boards, exchange, state_root=None):
     identifier = workspace_marker(boards, "boards")
     if identifier is None or workspace_marker(exchange, "exchange") != identifier:
         raise ValueError("Associa prima le due cartelle di prova con --init")
-    workspace = Workspace(boards, identifier)
-    if read(workspace.state / "binding.json") != encode({"boards": str(boards), "exchange": str(exchange)}):
-        raise ValueError("Esegui il coordinatore dal Fedora che ha associato le cartelle")
+    workspace = Workspace(boards, identifier, state_root)
+    if read(workspace.state / "binding.json") != workspace.binding(exchange):
+        raise ValueError("La coppia non corrisponde alla registrazione privata del coordinatore")
     return workspace
 
 

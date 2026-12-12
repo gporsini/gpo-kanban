@@ -1,0 +1,14 @@
+services:
+  coordinatore:
+    image: python:3.13-slim
+    user: "${GPO_UID:?Impostare GPO_UID}:${GPO_GID:?Impostare GPO_GID}"
+    restart: unless-stopped
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    working_dir: /app
+    volumes:
+      - ./gpo_kanban:/app/gpo_kanban:ro
+      - ./stato:/data
+      - ${GPO_KANBAN:?Impostare GPO_KANBAN}:/kanban
+    command: ["python", "-B", "-u", "-m", "gpo_kanban.nas"]

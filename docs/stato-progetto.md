@@ -1,8 +1,12 @@
 # Stato progetto — GPO Kanban
 
-Aggiornato l'11 dicembre 2026.
+Aggiornato il 12 dicembre 2026.
 
 ## Situazione
+
+- 12 dicembre 2026 — Collaudo 0.7.0 limitato a deeporange, deepviolet e Android. Alternanza e conflitti tra PC restano coperti da due repliche simulate in L1 (DEC-058).
+
+- 12 dicembre 2026 — [Fedora 0.7.0](releases/0.7.0/piano.md), CR-023–026 in collaudo preliminare. Avvio della CR-026 registrato in DEC-059. Ramo locale `release/0.7`, candidata basata sul commit `7036f3ecb0f92294227a0156e989dae128e42a42` verificata su main remoto. Prototipo verificato con Android e due bozze da deeporange. Nuovo pacchetto provato in isolamento su copia di Prova-NAS e due nuove coppie. [Rapporto e impronta](releases/0.7.0/collaudo.md). La [prova su deepviolet](releases/0.7.0/prova-nas.md) ha confermato Prova-NAS, l’associazione a caldo di Test-A e Test-B e i salvataggi distinti da deeporange. Verificata la modifica Android sulla sola Test-A con ritorno su deeporange. Con coordinatore fermo verificati recupero della bozza Test-B e scadenza della richiesta Test-A. Dopo il riavvio del servizio verificati recapito di Test-B, chiusura della bozza locale, conservazione delle tre associazioni e mancata conferma della richiesta scaduta. Prova a freddo del NAS saltata su indicazione del Product Owner (DEC-060). Commit locale della candidata autorizzato in DEC-061. Restano il collaudo sulla candidata, L3 interattivo e L4. Pubblicazione e installazione richiedono autorizzazione esplicita.
 
 - L’11 dicembre 2026 è stata installata nel profilo Fedora personale la [release 0.6.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0) dall’archivio del tag `v0.6.0`. Verificati versione, lanciatore GNOME e finestra su Wayland. Conservati la 0.5.0 e il suo lanciatore di riserva. [DEC-051](registro-decisioni.md#dec-051--installazione-personale-di-fedora-060)
 
@@ -31,7 +35,7 @@ Aggiornato l'11 dicembre 2026.
 
 - [CR-025](backlog.md#cr-025--fedora--adeguare-il-menu-strumenti-al-coordinatore-sul-nas) aperta dopo la CR-023. Adeguare il menu Fedora al servizio automatico sul NAS e mantenere il comando di inizializzazione con associazione su deepviolet. [DEC-054](registro-decisioni.md#dec-054--registrazione-della-cr-025-per-il-menu-strumenti-fedora)
 
-- [CR-023 e CR-024](backlog.md#cr-023--nas--eseguire-il-coordinatore-automaticamente-su-deepviolet) aperte. Prima la prova del coordinatore automatico su deepviolet con una board dedicata, poi il salvataggio da deeporange e deepbrown tramite bozze al NAS. Release e avvio da definire. [DEC-053](registro-decisioni.md#dec-053--registrazione-del-coordinatore-su-nas-e-del-salvataggio-da-più-pc)
+- [CR-023 e CR-024](backlog.md#cr-023--nas--eseguire-il-coordinatore-automaticamente-su-deepviolet) aperte. Prima la prova del coordinatore automatico su deepviolet con una board dedicata, poi il salvataggio da più PC tramite bozze al NAS. Per il collaudo corrente vale DEC-058. [DEC-053](registro-decisioni.md#dec-053--registrazione-del-coordinatore-su-nas-e-del-salvataggio-da-più-pc)
 
 - [CR-019–022](backlog.md#cr-019--android--semplificare-il-menu) aperte per Android su richiesta del Product Owner. Riguardano menu, Info e licenza, colore della scheda e riordino nella stessa colonna. Priorità, release e avvio da definire. [DEC-052](registro-decisioni.md#dec-052--registrazione-delle-cr-019022-per-android)
 

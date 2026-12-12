@@ -1,5 +1,9 @@
 # Changelog
 
+## Fedora 0.7.0 — in sviluppo
+
+- Unico coordinatore NAS per più coppie Board/Scambio, bozze locali recuperabili e richiesta di associazione dal menu Strumenti.
+
 ## Fedora 0.6.0 — 2026-12-11
 
 - Ricorda l’ultima cartella di apertura e inizializza Board e Scambio dal menu Strumenti.

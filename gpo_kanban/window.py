@@ -46,10 +46,11 @@ riquadri e i comandi del menu <b>Visualizza</b> mostrano o nascondono i dettagli
 attiva. In <b>Done</b>, il menu della scheda permette di archiviare l’attività.
 Il menu <b>Archivio</b> permette di archiviare tutte le attività in Done o
 consultare e ripristinare quelle archiviate.</p>
-<p>Per ricevere le bozze Android, scegli <b>Strumenti → Avvia Coordinatore</b>
-e indica la cartella Board già associata a Scambio. Verifica lo stato nella barra
-in basso. <b>Ferma Coordinatore</b> arresta il processo avviato da questa finestra.
-Per lasciarlo attivo, tieni aperta l’app, anche minimizzata.</p>
+<p>Per una nuova coppia già predisposta sul NAS usa <b>Strumenti → Inizializza
+cartelle del coordinatore…</b>. Seleziona Board e Scambio e attendi la conferma.
+Le modifiche sono salvate localmente e inviate al NAS. Riapri la stessa board
+per riprendere le bozze in attesa. In caso di conflitto scegli <b>Salva con nome…</b>
+fuori da Board per conservare la tua versione.</p>
 """
 
 
@@ -126,6 +127,7 @@ class BoardView(QWidget):
         notice_row.setContentsMargins(0, 0, 0, 0)
         self.message = QLabel()
         self.message.setWordWrap(True)
+        self.message.setTextFormat(Qt.TextFormat.PlainText)
         self.save_copy = QPushButton("Salva con nome…")
         self.save_copy.clicked.connect(lambda: self.window.save_as(self))
         self.reload = QPushButton("Ricarica dal disco…")
@@ -156,13 +158,17 @@ class BoardView(QWidget):
 
     def update_status(self):
         doc = self.document
-        if doc.conflict:
+        if doc.conflict and doc.outbox and doc.outbox.request:
+            self.message.setText(doc.outbox.status)
+        elif doc.conflict:
             self.message.setText("Il file è cambiato sul disco o non è accessibile. Autosalvataggio sospeso.")
         elif doc.save_error:
             self.message.setText("Salvataggio non riuscito. Le modifiche sono ancora nella scheda.")
+        elif doc.outbox:
+            self.message.setText(doc.outbox.status)
         else:
             self.message.setText("La board ha modifiche in memoria. Scegli un file per salvarle.")
-        self.notice.setVisible(doc.conflict or doc.save_error or (doc.path is None and doc.dirty))
+        self.notice.setVisible(bool(doc.outbox) or doc.conflict or doc.save_error or (doc.path is None and doc.dirty))
         self.reload.setVisible(doc.conflict)
         self.retry.setVisible(doc.save_error and not doc.conflict and doc.path is not None)
         self.window.update_tab(self)
@@ -286,7 +292,7 @@ class BoardView(QWidget):
         self.refresh()
 
     def reload_file(self):
-        if self.document.dirty:
+        if self.document.dirty or (self.document.outbox and self.document.outbox.request):
             answer = QMessageBox.question(self, "Ricarica dal disco", "Scartare le modifiche locali?")
             if answer != QMessageBox.StandardButton.Yes:
                 return
@@ -470,7 +476,9 @@ class Window(QMainWindow):
     def save_as(self, view):
         doc = view.document
         suggestion = str(doc.path) if doc.path else "board.md"
-        if doc.conflict and doc.path:
+        if doc.outbox:
+            suggestion = str(Path.home() / (doc.path.stem + "-copia.md"))
+        elif doc.conflict and doc.path:
             suggestion = str(doc.path.with_name(doc.path.stem + "-copia.md"))
         filename, _ = QFileDialog.getSaveFileName(
             self, "Salva con nome", suggestion, "Markdown (*.md)",
@@ -502,7 +510,7 @@ class Window(QMainWindow):
 
     def check_files(self):
         for view in self.views():
-            if not view.document.conflict and view.document.check_external():
+            if not view.document.conflict and (view.document.check_external() or view.document.outbox):
                 view.update_status()
 
     def check_day(self):
@@ -539,7 +547,7 @@ class Window(QMainWindow):
 
     def closeEvent(self, event):
         self.check_files()
-        if all(self.can_close(view) for view in self.views()) and self.coordinator.shutdown():
+        if all(self.can_close(view) for view in self.views()):
             event.accept()
         else:
             event.ignore()

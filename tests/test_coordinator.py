@@ -29,6 +29,20 @@ class CoordinatorTests(unittest.TestCase):
         self.draft = self.base.replace(b"# ", b"# Android - ", 1)
         self.board.write_bytes(self.base)
 
+    def test_restart_with_queued_draft_and_missing_result(self):
+        from gpo_kanban.coordinator import existing_workspace
+        proposal = self.stage(self.draft)
+        poll(existing_workspace(self.boards, self.exchange), self.exchange)
+        self.assertEqual(self.status(proposal), "applied")
+        self.assertEqual(self.board.read_bytes(), self.draft)
+        result = self.exchange / f"result-{proposal.identifier}.json"
+        receipt = result.read_bytes()
+        result.unlink()
+        self.board.write_bytes(self.base)
+        poll(existing_workspace(self.boards, self.exchange), self.exchange)
+        self.assertEqual(result.read_bytes(), receipt)
+        self.assertEqual(self.board.read_bytes(), self.base)
+
     def stage(self, draft, base=None):
         identifier = uuid4().hex
         request = self.exchange / f"draft-{identifier}.json"

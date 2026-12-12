@@ -336,3 +336,5 @@ Il 12 dicembre 2026 il Product Owner ha dichiarato «Accetto l4» per le CR-019�
 ## DEC-071 — Autorizzazione alla pubblicazione di Android 0.3.0
 
 Il 12 dicembre 2026 il Product Owner ha dichiarato «Autorizzo pubblicazione» per la candidata Android 0.3.0 `7e1acf0520086a9a792b8b4accc4f104ff490fde`, accettata in DEC-070. Il mandato comprende il consolidamento documentale, l’integrazione su `main`, il tag `android-v0.3.0` e la GitHub Release con l’APK di codice versione `6` e SHA-256 `ee0a9bd7003bff7412a1da33ab9ffeaad65b70f674554b31dd575c9d0f594bdc`. [Piano Android 0.3.0](releases/android/0.3.0/piano.md)
+
+Pubblicazione verificata il 12 dicembre 2026. Il tag remoto `android-v0.3.0` punta a `53880f8b12f85756f24b9326ba7e6829f6d6ecf7`, integrato in `main` con fast-forward. La GitHub Release [Android 0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.3.0) include l’APK di codice versione `6` accettato in DEC-070. Lo SHA-256 dell’APK scaricato coincide con quello accettato. Verificati anche gli archivi ZIP e tar.gz rispetto all’albero del tag. Fedora `v0.7.0` resta la release più recente del repository.

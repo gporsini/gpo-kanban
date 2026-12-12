@@ -2,7 +2,7 @@
 
 Le CR-015 e CR-016 sono incluse in [Fedora 0.6.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0). Le CR-014, CR-017 e CR-018 sono incluse in [Android 0.2.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.2.0).
 
-Aggiornato il 12 dicembre 2026. [Fedora 0.7.0 accettata in L4](releases/0.7.0/piano.md).
+Aggiornato il 12 dicembre 2026. CR-028–031 Android registrate come aperte in [DEC-072](registro-decisioni.md#dec-072--registrazione-di-quattro-cr-android). [Fedora 0.7.0 accettata in L4](releases/0.7.0/piano.md).
 
 Le CR-019–022 sono incluse nella release [Android 0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.3.0), con piano approvato in [DEC-066](registro-decisioni.md#dec-066--approvazione-del-piano-android-030) e avvio autorizzato in [DEC-067](registro-decisioni.md#dec-067--avvio-di-android-030). Candidata `7e1acf0520086a9a792b8b4accc4f104ff490fde` sul ramo `release/android-0.3`. [Accettazione L4, DEC-070](registro-decisioni.md#dec-070--accettazione-funzionale-di-android-030).
 
@@ -43,6 +43,10 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-025 | Fedora — Adeguare il menu Strumenti al coordinatore sul NAS | Dopo la CR-023 | RILASCIATA | 0.7.0 | CR-023 e inizializzazione delle cartelle (CR-016) |
 | CR-026 | NAS — Gestire più coppie Board e Scambio con un solo coordinatore | Dopo CR-025 | RILASCIATA | 0.7.0 | CR-023, CR-024, CR-025 e Syncthing |
 | CR-027 | Android e coordinatore — Indicare il NAS come destinatario delle bozze | Da definire | APERTA | Da assegnare | CR-019 e CR-023 |
+| CR-028 | Android — Rendere più evidenti le frecce di spostamento tra colonne | Da definire | APERTA | Da assegnare | CR-030, spostamento tra colonne Android (CR-007) |
+| CR-029 | Android — Eliminare un’attività | Da definire | APERTA | Da assegnare | Gestione delle attività Android (CR-007) |
+| CR-030 | Android — Spostare le attività con frecce tra colonne | Da definire | APERTA | Da assegnare | Spostamento tra colonne Android (CR-007); distinto dal riordino nella stessa colonna (CR-022) |
+| CR-031 | Android — Comprimere ed espandere le sottoattività | Da definire | APERTA | Da assegnare | Checklist Android (CR-018) |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -234,6 +238,31 @@ Verificare che dal menu Fedora si possa inizializzare una coppia di cartelle di 
 Dopo un unico adeguamento del servizio su deepviolet, consentire a Fedora di inizializzare più coppie di cartelle sorelle Board e Scambio sotto Kanban tramite **Strumenti → Inizializza cartelle del coordinatore…**. Nessun nuovo container, montaggio o riavvio per ciascuna coppia. Associare solo su richiesta esplicita, lasciando intatte le altre cartelle e le board locali. Mantenere stato privato e ricevute separati per associazione, preservando Prova-NAS, gli identificativi e le bozze pendenti. Evitare due coordinatori attivi sulla stessa coppia.
 
 Verificare due coppie con board omonime, inizializzate da deeporange mentre il servizio resta attivo. Controllare isolamento di modifiche, conflitti ed esiti e recupero dopo il riavvio del NAS. Ripetere una richiesta senza duplicare l’associazione. Rifiutare coppie incrociate, percorsi esterni alla radice e collegamenti simbolici che la oltrepassano. Con una coppia indisponibile, l’altra deve continuare a funzionare. Verificare su copia la transizione dal prototipo prima di intervenire sul NAS.
+
+
+## CR-028 — Android — Rendere più evidenti le frecce di spostamento tra colonne
+
+Rendere le frecce orizzontali per spostare una scheda tra colonne immediatamente riconoscibili e facilmente azionabili sul telefono, con dimensione, contrasto e area di tocco adeguati. Applicare l’intervento ai comandi di spostamento definiti dalla CR-030, mantenendo etichette accessibili e stato disabilitato ai limiti della board.
+
+Verificare la visibilità e l’azionabilità delle frecce su schermo di telefono, con tema chiaro e scuro se supportati. Controllare che la freccia non disponibile ai bordi resti chiaramente disabilitata e che le frecce verticali della CR-022 per il riordino nella stessa colonna rimangano distinguibili.
+
+## CR-029 — Android — Eliminare un’attività
+
+Aggiungere all’app Android un comando per eliminare l’attività selezionata. Prima dell’eliminazione chiedere conferma, indicando l’attività interessata; annullando la conferma la scheda e i suoi dati devono rimanere invariati. L’eliminazione confermata deve essere registrata tramite il flusso di bozza Android già esistente.
+
+Verificare eliminazione e annullamento della conferma su una scheda con descrizione, colore, scadenza e checklist. Controllare che l’attività eliminata non ricompaia dopo salvataggio e riapertura della board su Android e Fedora e che le altre schede restino intatte. Verificare anche la gestione di una modifica esterna o di un conflitto secondo il flusso esistente.
+
+## CR-030 — Android — Spostare le attività con frecce tra colonne
+
+Sostituire il comando testuale **Sposta in…** con comandi a freccia orizzontali tra le colonne. Nella colonna **To Do** mostrare solo la freccia verso destra; in **In Progress** mostrare frecce verso sinistra e verso destra; in **Done** mostrare solo la freccia verso sinistra. Le frecce spostano la scheda alla colonna adiacente. Questa funzione riguarda il passaggio tra colonne e resta distinta dal riordino ↑/↓ nella stessa colonna previsto dalla CR-022.
+
+Verificare i comandi e i risultati in tutte e tre le colonne, inclusi i limiti della board e una board con una sola attività. Dopo ogni spostamento controllare colonna e posizione secondo il comportamento previsto, quindi salvare la bozza e verificare su Fedora l’ordine e la conservazione di descrizione, colore, scadenza, checklist e spunte. Controllare che **Sposta in…** non sia più presente.
+
+## CR-031 — Android — Comprimere ed espandere le sottoattività
+
+Consentire di comprimere ed espandere la checklist di una singola attività direttamente dalla board. Lo stato compresso deve nascondere le righe della checklist senza modificare testi o spunte; lo stato espanso deve renderle nuovamente accessibili. Il comando deve avere un indicatore visivo e un’etichetta accessibile che comunichino lo stato e l’azione disponibile.
+
+Verificare compressione ed espansione di checklist vuote, con una voce e con più voci, incluse voci spuntate. Controllare che la visualizzazione di una scheda non modifichi quella delle altre e che testi, spunte e formato Markdown restino invariati dopo salvataggio, chiusura e riapertura della board.
 
 ## CR-027 — Indicare il NAS come destinatario delle bozze
 

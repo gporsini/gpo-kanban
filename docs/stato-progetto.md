@@ -4,7 +4,7 @@ Aggiornato il 12 dicembre 2026.
 
 ## Situazione
 
-- 12 dicembre 2026 — Fedora 0.7.0 pubblicata su GitHub. Tag `v0.7.0` su `683f663d82100b900a2ed80f02570e3414e36793`, candidata applicativa accettata `9a23b21be06270b152b58bcd4e626aca9ab55071`. Verificati release, tag, main remoto e archivio sorgente. Installazione personale da autorizzare.
+- 12 dicembre 2026 — Fedora 0.7.0 pubblicata su GitHub. Tag `v0.7.0` su `683f663d82100b900a2ed80f02570e3414e36793`, candidata applicativa accettata `9a23b21be06270b152b58bcd4e626aca9ab55071`. Verificati release, tag, main remoto e archivio sorgente. Installata nel profilo Fedora personale in DEC-065. Verificati versione 0.7.0, hash dei file, lanciatore GNOME e avvio Wayland.
 
 
 - 12 dicembre 2026 — Collaudo 0.7.0 limitato a deeporange, deepviolet e Android. Alternanza e conflitti tra PC restano coperti da due repliche simulate in L1 (DEC-058).

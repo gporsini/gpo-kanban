@@ -308,3 +308,7 @@ Il 12 dicembre 2026 il Product Owner ha dichiarato «L3 superato, approvo L4» p
 ## DEC-064 — Pubblicazione Fedora 0.7.0
 
 Il 12 dicembre 2026 il Product Owner ha autorizzato consolidamento, commit documentale, integrazione in main, push, tag v0.7.0 e GitHub Release. L’installazione personale richiede autorizzazione distinta.
+
+## DEC-065 — Installazione personale Fedora 0.7.0
+
+Il 12 dicembre 2026 il Product Owner ha autorizzato l’installazione della Fedora 0.7.0 pubblicata nel profilo personale. Verificare versione, file e lanciatore GNOME.

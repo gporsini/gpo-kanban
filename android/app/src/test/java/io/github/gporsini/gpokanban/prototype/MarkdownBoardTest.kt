@@ -3,6 +3,7 @@ package io.github.gporsini.gpokanban.prototype
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -106,6 +107,40 @@ class MarkdownBoardTest {
         assertEquals(listOf(BoardColumn.TODO, BoardColumn.DOING, BoardColumn.DOING), moved.cards.map { it.column })
         assertEquals(listOf("Attività", "In corso", "Attività"), moved.cards.map { it.title })
         assertFalse(rendered.replace("\r\n", "").contains("\n"))
+    }
+
+    @Test
+    fun reordersCardsWithTheSameTitleWithoutRewritingTheirContent() {
+        val board = MarkdownBoard.parse(source.encodeToByteArray())
+        val firstBlock = source.substringAfter("## To Do\r\n\r\n")
+            .substringBefore("\r\n\r\n### Attività\r\n\r\n## In Progress")
+        val reordered = board.reorder(board.cards.first(), 1)
+        val expected = source.replace("$firstBlock\r\n\r\n### Attività", "### Attività\r\n\r\n$firstBlock")
+        assertArrayEquals(expected.encodeToByteArray(), reordered.bytes())
+        assertEquals(listOf("Attività", "Attività"), reordered.cards.take(2).map { it.title })
+        assertEquals("#4A90E2", reordered.cards[1].color)
+        assertEquals(listOf(true, false), reordered.cards[1].checklist.map { it.checked })
+        assertArrayEquals(source.encodeToByteArray(), reordered.reorder(reordered.cards[1], -1).bytes())
+    }
+
+    @Test
+    fun neverReordersAcrossColumns() {
+        val board = MarkdownBoard.parse(source.encodeToByteArray())
+        assertSame(board, board.reorder(board.cards[0], -1))
+        assertSame(board, board.reorder(board.cards[1], 1))
+        assertSame(board, board.reorder(board.cards[2], -1))
+        assertSame(board, board.reorder(board.cards[2], 1))
+    }
+
+    @Test
+    fun reordersAtEndOfFileWithoutAddingAFinalNewline() {
+        val header = "# Board\r\n\r\n## To Do\r\n\r\n## In Progress\r\n\r\n## Done\r\n\r\n"
+        val source = header + "### Prima\r\nDescrizione\r\n\r\n### Ultima\r\n- [X] Fatto"
+        val board = MarkdownBoard.parse(source.encodeToByteArray())
+        val reordered = board.reorder(board.cards.last(), -1)
+        val expected = header + "### Ultima\r\n- [X] Fatto\r\n\r\n### Prima\r\nDescrizione"
+        assertArrayEquals(expected.encodeToByteArray(), reordered.bytes())
+        assertArrayEquals(source.encodeToByteArray(), reordered.reorder(reordered.cards.first(), 1).bytes())
     }
 
     @Test

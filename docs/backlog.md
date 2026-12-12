@@ -43,7 +43,7 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-025 | Fedora — Adeguare il menu Strumenti al coordinatore sul NAS | Dopo la CR-023 | RILASCIATA | 0.7.0 | CR-023 e inizializzazione delle cartelle (CR-016) |
 | CR-026 | NAS — Gestire più coppie Board e Scambio con un solo coordinatore | Dopo CR-025 | RILASCIATA | 0.7.0 | CR-023, CR-024, CR-025 e Syncthing |
 | CR-027 | Android e coordinatore — Indicare il NAS come destinatario delle bozze | Da definire | APERTA | Da assegnare | CR-019 e CR-023 |
-| CR-028 | Android — Rendere più evidenti le frecce di spostamento tra colonne | Da definire | APERTA | Da assegnare | CR-030, spostamento tra colonne Android (CR-007) |
+| CR-028 | Android — Rendere più evidenti le frecce di spostamento | Da definire | APERTA | Da assegnare | Riordino nella colonna (CR-022) e spostamento tra colonne (CR-030) |
 | CR-029 | Android — Eliminare un’attività | Da definire | APERTA | Da assegnare | Gestione delle attività Android (CR-007) |
 | CR-030 | Android — Spostare le attività con frecce tra colonne | Da definire | APERTA | Da assegnare | Spostamento tra colonne Android (CR-007); distinto dal riordino nella stessa colonna (CR-022) |
 | CR-031 | Android — Comprimere ed espandere le sottoattività | Da definire | APERTA | Da assegnare | Checklist Android (CR-018) |
@@ -240,11 +240,11 @@ Dopo un unico adeguamento del servizio su deepviolet, consentire a Fedora di ini
 Verificare due coppie con board omonime, inizializzate da deeporange mentre il servizio resta attivo. Controllare isolamento di modifiche, conflitti ed esiti e recupero dopo il riavvio del NAS. Ripetere una richiesta senza duplicare l’associazione. Rifiutare coppie incrociate, percorsi esterni alla radice e collegamenti simbolici che la oltrepassano. Con una coppia indisponibile, l’altra deve continuare a funzionare. Verificare su copia la transizione dal prototipo prima di intervenire sul NAS.
 
 
-## CR-028 — Android — Rendere più evidenti le frecce di spostamento tra colonne
+## CR-028 — Android — Rendere più evidenti le frecce di spostamento
 
-Rendere le frecce orizzontali per spostare una scheda tra colonne immediatamente riconoscibili e facilmente azionabili sul telefono, con dimensione, contrasto e area di tocco adeguati. Applicare l’intervento ai comandi di spostamento definiti dalla CR-030, mantenendo etichette accessibili e stato disabilitato ai limiti della board.
+Rendere più evidenti e facilmente azionabili sul telefono sia le frecce verticali ↑/↓ per riordinare le schede nella stessa colonna, già previste dalla CR-022, sia le frecce orizzontali per spostarle tra colonne, previste dalla CR-030. Usare per entrambi i gruppi lo stesso spessore visivo e un’evidenza coerente, con dimensione, contrasto e area di tocco adeguati. Mantenere etichette accessibili e indicare chiaramente i comandi disabilitati ai limiti della board.
 
-Verificare la visibilità e l’azionabilità delle frecce su schermo di telefono, con tema chiaro e scuro se supportati. Controllare che la freccia non disponibile ai bordi resti chiaramente disabilitata e che le frecce verticali della CR-022 per il riordino nella stessa colonna rimangano distinguibili.
+Verificare su schermo di telefono che frecce verticali e orizzontali abbiano lo stesso spessore percepito e risultino chiaramente riconoscibili e azionabili, con tema chiaro e scuro se supportati. Controllare che i comandi non disponibili ai limiti della board restino chiaramente disabilitati e che le funzioni di riordino nella colonna e di spostamento tra colonne continuino a operare correttamente.
 
 ## CR-029 — Android — Eliminare un’attività
 

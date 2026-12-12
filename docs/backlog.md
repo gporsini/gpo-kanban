@@ -36,10 +36,10 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-020 | Android — Informazioni e licenza GPL v3 | Da definire | APERTA | Da assegnare | Menu Android (CR-017) |
 | CR-021 | Android — Colore su tutta la scheda | Da definire | APERTA | Da assegnare | Colore delle attività Android (CR-018) |
 | CR-022 | Android — Riordinare le schede nella stessa colonna | Da definire | APERTA | Da assegnare | Spostamento attività Android (CR-007), [formato Markdown](formato-markdown.md) |
-| CR-023 | NAS — Eseguire il coordinatore automaticamente su deepviolet | Prima della CR-024 | ACCETTATA | 0.7.0 | Coordinatore (CR-007), Syncthing e Container Manager |
-| CR-024 | Fedora — Salvare da più PC tramite il coordinatore sul NAS | Dopo la CR-023 | ACCETTATA | 0.7.0 | CR-023, salvataggio delle board Fedora e protocollo delle bozze |
-| CR-025 | Fedora — Adeguare il menu Strumenti al coordinatore sul NAS | Dopo la CR-023 | ACCETTATA | 0.7.0 | CR-023 e inizializzazione delle cartelle (CR-016) |
-| CR-026 | NAS — Gestire più coppie Board e Scambio con un solo coordinatore | Dopo CR-025 | ACCETTATA | 0.7.0 | CR-023, CR-024, CR-025 e Syncthing |
+| CR-023 | NAS — Eseguire il coordinatore automaticamente su deepviolet | Prima della CR-024 | RILASCIATA | 0.7.0 | Coordinatore (CR-007), Syncthing e Container Manager |
+| CR-024 | Fedora — Salvare da più PC tramite il coordinatore sul NAS | Dopo la CR-023 | RILASCIATA | 0.7.0 | CR-023, salvataggio delle board Fedora e protocollo delle bozze |
+| CR-025 | Fedora — Adeguare il menu Strumenti al coordinatore sul NAS | Dopo la CR-023 | RILASCIATA | 0.7.0 | CR-023 e inizializzazione delle cartelle (CR-016) |
+| CR-026 | NAS — Gestire più coppie Board e Scambio con un solo coordinatore | Dopo CR-025 | RILASCIATA | 0.7.0 | CR-023, CR-024, CR-025 e Syncthing |
 | CR-027 | Android e coordinatore — Indicare il NAS come destinatario delle bozze | Da definire | APERTA | Da assegnare | CR-019 e CR-023 |
 
 ## CR-001 — Inserimento rapido nella colonna

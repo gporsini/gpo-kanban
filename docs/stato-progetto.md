@@ -4,6 +4,9 @@ Aggiornato il 12 dicembre 2026.
 
 ## Situazione
 
+
+- 12 dicembre 2026 — Registrate in [DEC-072](registro-decisioni.md#dec-072--registrazione-di-quattro-cr-android) le CR Android 028–031: frecce di spostamento più evidenti, eliminazione delle attività, spostamento tra colonne con frecce orizzontali e checklist comprimibili. Sono aperte e senza release assegnata. CR-030 resta distinta dal riordino nella stessa colonna della CR-022. Prossimo passo: analizzare il backlog Android e proporre un piano; il piano e l’avvio non sono approvati.
+
 - 12 dicembre 2026 — [Android 0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.3.0) pubblicata. Tag `android-v0.3.0` su `53880f8b12f85756f24b9326ba7e6829f6d6ecf7`, integrato in `main`. APK di codice versione `6` verificato per SHA-256 rispetto alla candidata accettata. Archivi ZIP e tar.gz coincidenti con il tag. Fedora 0.7.0 resta la release più recente del repository. [DEC-071](registro-decisioni.md#dec-071--autorizzazione-alla-pubblicazione-di-android-030)
 
 - 12 dicembre 2026 — Fedora 0.7.0 pubblicata su GitHub. Tag `v0.7.0` su `683f663d82100b900a2ed80f02570e3414e36793`, candidata applicativa accettata `9a23b21be06270b152b58bcd4e626aca9ab55071`. Verificati release, tag, main remoto e archivio sorgente. Installata nel profilo Fedora personale in DEC-065. Verificati versione 0.7.0, hash dei file, lanciatore GNOME e avvio Wayland.

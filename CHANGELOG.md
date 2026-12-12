@@ -1,5 +1,11 @@
 # Changelog
 
+## Android 0.3.0 — 2026-12-12
+
+- Riunisce i comandi in un solo menu e mantiene accessibili i recuperi delle bozze.
+- Mostra versione e licenza GPL v3 in Info, anche offline.
+- Estende il colore a tutta la scheda e permette di riordinare le attività nella stessa colonna con le frecce.
+
 ## Fedora 0.7.0 — 2026-12-12
 
 - Unico coordinatore NAS per più coppie Board/Scambio, bozze locali recuperabili e richiesta di associazione dal menu Strumenti.

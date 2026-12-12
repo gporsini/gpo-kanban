@@ -53,14 +53,45 @@ internal class MarkdownBoard private constructor(
         if (card.column == destination) return this
 
         val nextCard = cards.firstOrNull { it.line > card.line && it.column == card.column }
-        var end = nextCard?.line ?: sectionEnds.getValue(card.column)
-        while (end > card.line + 1 && lines[end - 1].isBlank()) end--
+        val end = cardEnd(card, nextCard?.line ?: sectionEnds.getValue(card.column))
 
         val block = lines.subList(card.line, end).toMutableList()
         val edited = lines.toMutableList().apply { subList(card.line, end).clear() }
         val destinationEnd = sectionEnds.getValue(destination)
         val position = if (destinationEnd > card.line) destinationEnd - (end - card.line) else destinationEnd
         return insertCard(edited, position, block, terminator())
+    }
+
+    fun reorder(card: BoardCard, offset: Int): MarkdownBoard {
+        require(offset == -1 || offset == 1)
+        val index = cards.indexOf(card)
+        require(index >= 0)
+        val neighbor = cards.getOrNull(index + offset)?.takeIf { it.column == card.column } ?: return this
+        val (first, second) = if (offset > 0) card to neighbor else neighbor to card
+        val firstEnd = cardEnd(first, second.line)
+        val afterSecond = cards.getOrNull(maxOf(index, index + offset) + 1)
+            ?.takeIf { it.column == card.column }?.line ?: sectionEnds.getValue(card.column)
+        val secondEnd = cardEnd(second, afterSecond)
+        val firstBlock = lines.subList(first.line, firstEnd).toMutableList()
+        val secondBlock = lines.subList(second.line, secondEnd).toMutableList()
+
+        // The last line can lose or gain its terminator when it changes position at EOF.
+        if (secondEnd == lines.size && !secondBlock.last().endsWith('\n')) {
+            val lastLine = firstBlock.last()
+            val ending = if (lastLine.endsWith("\r\n")) "\r\n" else "\n"
+            secondBlock[secondBlock.lastIndex] += ending
+            firstBlock[firstBlock.lastIndex] = lastLine.removeSuffix(ending)
+        }
+        val reordered = lines.toMutableList()
+        reordered.subList(first.line, secondEnd).clear()
+        reordered.addAll(first.line, secondBlock + lines.subList(firstEnd, second.line) + firstBlock)
+        return parse(reordered.joinToString(""))
+    }
+
+    private fun cardEnd(card: BoardCard, boundary: Int): Int {
+        var end = boundary
+        while (end > card.line + 1 && lines[end - 1].isBlank()) end--
+        return end
     }
 
     fun create(

@@ -316,3 +316,25 @@ Il 12 dicembre 2026 il Product Owner ha autorizzato l’installazione della Fedo
 ## DEC-066 — Approvazione del piano Android 0.3.0
 
 Il 12 dicembre 2026 il Product Owner ha approvato il [piano Android 0.3.0](releases/android/0.3.0/piano.md) per le CR-019–022. Le quattro CR sono pianificate e la CR-027 resta aperta per una pianificazione separata. L’autorizzazione all’avvio è da acquisire.
+
+## DEC-067 — Avvio di Android 0.3.0
+
+Il 12 dicembre 2026 il Product Owner ha richiesto «Avvia lo sviluppo del piano» per le CR-019–022 del [piano Android 0.3.0](releases/android/0.3.0/piano.md). Ramo `release/android-0.3` in un clone isolato creato dalla base `3ae3720f77bdf31020cc5281a544449ab173afdd`, verificata anche su GitHub. Il clone originale ha `.git` in sola lettura e contiene i documenti locali dell’approvazione, riportati nella copia di lavoro.
+
+## DEC-068 — Consolidamento locale della candidata Android 0.3.0
+
+Il 12 dicembre 2026 il Product Owner ha richiesto «Esamina la revisione che è sostanzialmente favorevole e procedi». Recepiti i tre rilievi documentali della revisione indipendente del piano e registrata la candidata applicativa `7e1acf0520086a9a792b8b4accc4f104ff490fde` sul ramo locale `release/android-0.3` per il collaudo. [Rapporto di collaudo](releases/android/0.3.0/collaudo.md)
+
+## DEC-069 — Installazione di prova di Android 0.3.0
+
+Il 12 dicembre 2026 il Product Owner ha risposto «Autorizzo» alla richiesta esplicita di aggiornare sul telefono collegato GPO Kanban Android dalla 0.2.0 alla candidata 0.3.0 `7e1acf0520086a9a792b8b4accc4f104ff490fde`, conservando i dati dell’app. L’installazione tramite ADB è riuscita. [Esito e verifiche residue](releases/android/0.3.0/collaudo.md#installazione-di-prova-sul-telefono)
+
+## DEC-070 — Accettazione funzionale di Android 0.3.0
+
+Il 12 dicembre 2026 il Product Owner ha dichiarato «Accetto l4» per le CR-019–022 sul ramo locale `release/android-0.3`, candidata `7e1acf0520086a9a792b8b4accc4f104ff490fde`. Accettato l’APK Android 0.3.0 installato per il collaudo, codice versione `6`, SHA-256 `ee0a9bd7003bff7412a1da33ab9ffeaad65b70f674554b31dd575c9d0f594bdc`. Il rapporto conserva l’indicazione della prova di aggiornamento con una bozza già presente come non eseguita. La pubblicazione richiede autorizzazione esplicita. [Rapporto di collaudo](releases/android/0.3.0/collaudo.md#accettazione-funzionale-l4)
+
+## DEC-071 — Autorizzazione alla pubblicazione di Android 0.3.0
+
+Il 12 dicembre 2026 il Product Owner ha dichiarato «Autorizzo pubblicazione» per la candidata Android 0.3.0 `7e1acf0520086a9a792b8b4accc4f104ff490fde`, accettata in DEC-070. Il mandato comprende il consolidamento documentale, l’integrazione su `main`, il tag `android-v0.3.0` e la GitHub Release con l’APK di codice versione `6` e SHA-256 `ee0a9bd7003bff7412a1da33ab9ffeaad65b70f674554b31dd575c9d0f594bdc`. [Piano Android 0.3.0](releases/android/0.3.0/piano.md)
+
+Pubblicazione verificata il 12 dicembre 2026. Il tag remoto `android-v0.3.0` punta a `53880f8b12f85756f24b9326ba7e6829f6d6ecf7`, integrato in `main` con fast-forward. La GitHub Release [Android 0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.3.0) include l’APK di codice versione `6` accettato in DEC-070. Lo SHA-256 dell’APK scaricato coincide con quello accettato. Verificati anche gli archivi ZIP e tar.gz rispetto all’albero del tag. Fedora `v0.7.0` resta la release più recente del repository.

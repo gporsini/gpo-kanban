@@ -4,6 +4,8 @@ Aggiornato il 12 dicembre 2026.
 
 ## Situazione
 
+- 12 dicembre 2026 — [Android 0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.3.0) pubblicata. Tag `android-v0.3.0` su `53880f8b12f85756f24b9326ba7e6829f6d6ecf7`, integrato in `main`. APK di codice versione `6` verificato per SHA-256 rispetto alla candidata accettata. Archivi ZIP e tar.gz coincidenti con il tag. Fedora 0.7.0 resta la release più recente del repository. [DEC-071](registro-decisioni.md#dec-071--autorizzazione-alla-pubblicazione-di-android-030)
+
 - 12 dicembre 2026 — Fedora 0.7.0 pubblicata su GitHub. Tag `v0.7.0` su `683f663d82100b900a2ed80f02570e3414e36793`, candidata applicativa accettata `9a23b21be06270b152b58bcd4e626aca9ab55071`. Verificati release, tag, main remoto e archivio sorgente. Installata nel profilo Fedora personale in DEC-065. Verificati versione 0.7.0, hash dei file, lanciatore GNOME e avvio Wayland.
 
 
@@ -17,7 +19,7 @@ Aggiornato il 12 dicembre 2026.
 
 - Il 7 dicembre 2026 è stata installata la 0.4.0 nel profilo Fedora personale dal tag pubblicato. Verificati i file, la versione, il lanciatore e l’avvio su Wayland. Conservati la copia 0.3.1 e il suo lanciatore di riserva. [DEC-033](registro-decisioni.md#dec-033--installazione-personale-della-040-su-fedora)
 
-- Versione stabile Fedora: [0.6.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0). Versione Android: [0.2.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.2.0). Pubblicate l’11 dicembre 2026, con tag distinti sul commit `6406875593c286e968153bf02380c22b268697ce`. Verificati gli archivi sorgente, l’APK accettato in L4 e i 44 test Fedora offscreen. [DEC-050](registro-decisioni.md#dec-050--pubblicazione-di-fedora-060-e-android-020)
+- Versione precedente Fedora: [0.6.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0). Versione precedente Android: [0.2.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.2.0). Pubblicate l’11 dicembre 2026, con tag distinti sul commit `6406875593c286e968153bf02380c22b268697ce`. Verificati gli archivi sorgente, l’APK accettato in L4 e i 44 test Fedora offscreen. [DEC-050](registro-decisioni.md#dec-050--pubblicazione-di-fedora-060-e-android-020)
 
 - Versione precedente: [0.5.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.5.0), pubblicata l’11 dicembre 2026. Tag `v0.5.0` su `44f6381711d5d737f9fde77650cf3ef0966fe327`. Archivi sorgente ZIP e tar.gz verificati rispetto al tag, 42 test offscreen superati dall’archivio pubblicato. [DEC-045](registro-decisioni.md#dec-045--pubblicazione-di-fedora-050)
 
@@ -36,9 +38,9 @@ Aggiornato il 12 dicembre 2026.
 
 ## Piano e autorizzazioni
 
-- [Android 0.3.0](releases/android/0.3.0/piano.md). Piano approvato per le CR-019–022 in [DEC-066](registro-decisioni.md#dec-066--approvazione-del-piano-android-030). Prossimo passo: autorizzazione all’avvio. La CR-027 resta aperta per una pianificazione separata.
+- [Android 0.3.0](releases/android/0.3.0/piano.md). Piano approvato per le CR-019–022 in [DEC-066](registro-decisioni.md#dec-066--approvazione-del-piano-android-030). Avvio autorizzato in [DEC-067](registro-decisioni.md#dec-067--avvio-di-android-030). La CR-027 resta aperta per una pianificazione separata.
 
-- [Fedora 0.7.0](releases/0.7.0/piano.md). CR-023–026 rilasciate. Pubblicazione e installazione personale registrate in [DEC-064 e DEC-065](registro-decisioni.md#dec-064--pubblicazione-di-fedora-070).
+- [Fedora 0.7.0](releases/0.7.0/piano.md). CR-023–026 rilasciate. Pubblicazione e installazione personale registrate in [DEC-064](registro-decisioni.md#dec-064--pubblicazione-fedora-070) e [DEC-065](registro-decisioni.md#dec-065--installazione-personale-fedora-070).
 
 - Approvati e avviati [Fedora 0.6.0](releases/0.6.0/piano.md) (CR-015 e CR-016) e [Android 0.2.0](releases/android/0.2.0/piano.md) (CR-014, CR-017 e CR-018). Richieste registrate in [DEC-047](registro-decisioni.md#dec-047--registrazione-delle-cr-015018-per-fedora-e-android), approvazione e avvio in [DEC-048](registro-decisioni.md#dec-048--approvazione-e-avvio-di-fedora-060-e-android-020).
 
@@ -70,6 +72,8 @@ Aggiornato il 12 dicembre 2026.
 Ulteriori comandi contestuali e ripristino della sessione restano da assegnare. La CR-007 segue il [piano Android 0.1.0](releases/android/0.1.0/piano.md). I contenuti della 1.0.0 restano una proposta.
 
 ## Verifiche e prossimo passo
+
+- **Android 0.3.0.** CR-019–022 accettate in L4 il 12 dicembre 2026 in [DEC-070](registro-decisioni.md#dec-070--accettazione-funzionale-di-android-030) sulla candidata `7e1acf0520086a9a792b8b4accc4f104ff490fde`, ramo locale `release/android-0.3`, base `3ae3720f77bdf31020cc5281a544449ab173afdd`. Recepiti i tre rilievi documentali della revisione indipendente del piano. Assemblato dall’archivio del commit l’APK di prova `0.3.0`, codice `6`, con il certificato della 0.2.0 e SHA-256 `ee0a9bd7003bff7412a1da33ab9ffeaad65b70f674554b31dd575c9d0f594bdc`. Superati 16 test Kotlin e 60 test Fedora offscreen. Verificati localmente l’applicazione della bozza riordinata e il conflitto con replica simulata. Aggiornamento dalla 0.2.0 alla candidata eseguito sul telefono dopo autorizzazione esplicita, con preferenze conservate e APK installato verificato. Su una coppia dedicata in deepviolet verificati il riordino offline, la replica di ritorno e la conservazione delle versioni in conflitto, sia prima sia dopo l’accodamento. Sul telefono verificati menu, licenza senza rete, colori, frecce e recuperi, compreso il caso di ricevuta in attesa della replica. Il passaggio dalla 0.2.0 con bozza già presente resta non eseguito perché il telefono non ne aveva prima dell’aggiornamento. Pubblicazione verificata in [DEC-071](registro-decisioni.md#dec-071--autorizzazione-alla-pubblicazione-di-android-030). [Verifiche preliminari](releases/android/0.3.0/collaudo.md)
 
 - **Fedora 0.6.0 e Android 0.2.0.** Candidate consolidate sul ramo locale `release/0.6` dalla base `eb3503401ddfeea3a898d6aea4dc71c890fbd9e0`. Commit Fedora `c26794009f5e2f53fae0c7e6cb28903e649721d3`, commit Android `45882be2ba1614d2b59a10bd340057b5ef832d80`. Superati 44 test Fedora offscreen, 44 su GNOME/Wayland e 13 JUnit. Verificati nella copia Fedora temporanea la memoria della cartella e il menu di inizializzazione, oltre al trasferimento della bozza Kotlin, al ritorno della board e alla conservazione delle versioni in conflitto con due istanze Syncthing isolate. Il Product Owner ha confermato sul telefono bozza in attesa e applicazione al riavvio del coordinatore, iconografia e menu, rotazione e recupero del conflitto con entrambe le versioni conservate. Confermata sul telefono anche la modifica Fedora nella board originale. Il Product Owner ha accettato in L4 entrambe le candidate identificate dalle impronte degli artefatti ([DEC-049](registro-decisioni.md#dec-049--accettazione-l4-di-fedora-060-e-android-020)). Le impronte verificate sono associate ai rispettivi commit. Entrambe le release sono pubblicate. [Collaudo Fedora](releases/0.6.0/collaudo.md) · [Collaudo Android](releases/android/0.2.0/collaudo.md)
 

@@ -7,6 +7,31 @@ from PySide6.QtCore import QObject, QTimer
 from PySide6.QtWidgets import QFileDialog, QMessageBox
 
 from .association import confirmed, request_pair
+from .coordinator import existing_workspace
+
+
+def check_selection(boards, exchange):
+    if boards.is_symlink() or exchange.is_symlink():
+        raise ValueError("Seleziona le cartelle reali, senza collegamenti simbolici.")
+    if not boards.is_dir() or not exchange.is_dir():
+        raise ValueError("Una delle cartelle selezionate manca o è inaccessibile.")
+    if boards.parent != exchange.parent:
+        raise ValueError("Board e Scambio devono avere la stessa cartella superiore.")
+    try:
+        existing_workspace(boards, exchange)
+    except ValueError:
+        pass
+    else:
+        raise ValueError(
+            "Questa coppia è già gestita dal coordinatore locale Fedora. "
+            "Per usarla sul NAS occorre migrare l’associazione. "
+            "Per la prova scegli una coppia dedicata."
+        )
+    if boards.name != "Board" or exchange.name != "Scambio":
+        raise ValueError(
+            f"Hai selezionato «{boards.name}» e «{exchange.name}». "
+            "Il NAS richiede prima «Board» e poi «Scambio», con le iniziali maiuscole."
+        )
 
 
 class CoordinatorMenu(QObject):
@@ -28,6 +53,7 @@ class CoordinatorMenu(QObject):
             return
         try:
             self.boards, self.exchange = Path(selected), Path(other)
+            check_selection(self.boards, self.exchange)
             self.token, self.expires = request_pair(self.boards, self.exchange)
         except (OSError, RuntimeError, ValueError) as exc:
             QMessageBox.warning(self.window, "Inizializzazione non avviata", str(exc))

@@ -110,6 +110,23 @@ class WindowTests(unittest.TestCase):
             self.assertEqual(warn.call_count, 2)
             self.assertEqual(marker.read_bytes(), initial)
 
+    def test_pairing_distinguishes_lowercase_and_local_coordinator(self):
+        from gpo_kanban.coordinator import setup
+
+        boards = self.path.parent / "board"
+        exchange = self.path.parent / "scambio"
+        boards.mkdir()
+        exchange.mkdir()
+        with patch.object(QFileDialog, "getExistingDirectory") as choose, patch.object(QMessageBox, "warning") as warn:
+            choose.side_effect = [str(boards), str(exchange)] * 2
+            self.window.coordinator.init_action.trigger()
+            self.assertIn("iniziali maiuscole", warn.call_args.args[2])
+            setup(boards, exchange)
+            self.window.coordinator.init_action.trigger()
+            self.assertIn("coordinatore locale Fedora", warn.call_args.args[2])
+            self.assertFalse(list(exchange.glob("init-*.json")))
+            self.assertTrue(self.window.coordinator.init_action.isEnabled())
+
     def test_replica_status(self):
         from shutil import copytree
         from gpo_kanban.coordinator import setup

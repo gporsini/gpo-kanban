@@ -1,6 +1,6 @@
 # Fedora 0.7.0 — verifiche preliminari del 12 dicembre 2026
 
-Working tree 0.7.0 sul ramo locale `release/0.7`, base `7036f3ecb0f92294227a0156e989dae128e42a42`, verificata anche su GitHub. Candidata da identificare con un commit. Android 0.2.0. Ambiente di prova su deeporange: Fedora 45, Python 3.15.2, PySide6 6.11.2.
+Working tree 0.7.0 sul ramo locale `release/0.7`, base `7036f3ecb0f92294227a0156e989dae128e42a42`, verificata anche su GitHub. Le prove preliminari precedono il commit della candidata. Android 0.2.0. Ambiente di prova su deeporange: Fedora 45, Python 3.15.2, PySide6 6.11.2.
 
 | Livello | Prova | Esito ed evidenza |
 |---|---|---|
@@ -42,3 +42,17 @@ I volumi del prototipo comunicati dal Product Owner confermano la coppia Prova-N
 - CR-025, richiesta ripetuta su Test-A `e64921c9e2d04783bb2eca05ab17d6e4` replicata nelle due directory. Dopo 180,4 secondi il menu ha segnalato «Inizializzazione non confermata» e riabilitato il comando. Marcatori conservati. Verificata sul NAS l’assenza di conferma alla scadenza.
 - CR-024–026, riavvio del servizio confermato dal Product Owner. Verificata una sola ricevuta applied per la bozza offline di Test-B. Il Markdown corrisponde alla bozza su deepviolet e deeporange. Alla prima riapertura con il profilo temporaneo Fedora ha mostrato «Bozza applicata dal NAS.» e rimosso la copia in attesa. Alla seconda riapertura nessun nuovo invio o conflitto. Test-A conserva la modifica Android, la richiesta scaduta è rimasta senza conferma e Prova-NAS conserva la versione iniziale. Verificate le 11 ricevute con le rispettive impronte e i tre identificativi distinti su entrambi i dispositivi.
 - CR-023 e CR-026, prova a freddo saltata (DEC-060). Sul nuovo pacchetto restano senza verifica l’avvio automatico dopo la riaccensione del NAS e il recapito della bozza Android accodata durante lo spegnimento. Il collaudo è preliminare sul working tree.
+
+## Candidata Fedora 0.7.0 del 12 dicembre 2026
+
+Ramo locale `release/0.7`, commit `f00a6e89c3f83ded767d3800282875076ea02290` (DEC-061). Verifiche da estrazione pulita con `git archive` su deeporange.
+
+- L1 OK. Superati 59 test offscreen e 59 su Wayland, incluse le due repliche simulate.
+- Pacchetto NAS ricostruito dal commit con SHA-256 `b58711d5438dacf573f7f559583bc041a264599ec64948a4d4a8cb830500a2b6`, coincidente con l’archivio preparato per deepviolet. Le prove L2 sul NAS descritte sopra precedono il commit. Prova a freddo esclusa per DEC-060.
+- L3 interattivo e L4 da eseguire su questo SHA.
+
+### L3 — Segnalazione sulla selezione delle cartelle
+
+Su f00a6e8 il messaggio sulle cartelle sorelle è fuorviante. Riprodotto con `Kanban/board` e `Kanban/scambio`, già associate su Fedora. CR-025 riaperta. Correzione locale nel menu per distinguere associazione locale, nomi, percorsi e collegamenti. Verificata la selezione di Test-A. Superati 60 test offscreen e 60 Wayland sul working tree. Da consolidare e ripetere L3 sulla nuova candidata.
+
+Il Product Owner ha confermato l’associazione interattiva di Test-A dal menu corretto su Wayland. Verificata la risposta alla richiesta `1132fd0d67524b518c58df2cc1c6550b` sia su deeporange sia su deepviolet. Identificativo originale e impronta del Markdown conservati, richiesta scaduta ancora priva di risposta. Esito positivo per questa prova sul working tree. Restano da verificare la modifica e la riapertura di una board locale sulla candidata corretta.

@@ -296,3 +296,7 @@ Il 12 dicembre 2026 il Product Owner ha chiesto di saltare la prova di spegnimen
 ## DEC-061 — Commit locale della candidata Fedora 0.7.0
 
 Il 12 dicembre 2026 il Product Owner ha autorizzato il commit locale delle CR-023–026 su `release/0.7` per identificare la candidata da collaudare. Pubblicazione e installazione richiedono autorizzazioni distinte.
+
+## DEC-062 — Commit locale della correzione CR-025
+
+Il 12 dicembre 2026 il Product Owner ha autorizzato il commit locale della correzione dei messaggi di selezione delle cartelle su `release/0.7` per completare il collaudo sulla candidata aggiornata.

@@ -56,3 +56,10 @@ Ramo locale `release/0.7`, commit `f00a6e89c3f83ded767d3800282875076ea02290` (DE
 Su f00a6e8 il messaggio sulle cartelle sorelle è fuorviante. Riprodotto con `Kanban/board` e `Kanban/scambio`, già associate su Fedora. CR-025 riaperta. Correzione locale nel menu per distinguere associazione locale, nomi, percorsi e collegamenti. Verificata la selezione di Test-A. Superati 60 test offscreen e 60 Wayland sul working tree. Da consolidare e ripetere L3 sulla nuova candidata.
 
 Il Product Owner ha confermato l’associazione interattiva di Test-A dal menu corretto su Wayland. Verificata la risposta alla richiesta `1132fd0d67524b518c58df2cc1c6550b` sia su deeporange sia su deepviolet. Identificativo originale e impronta del Markdown conservati, richiesta scaduta ancora priva di risposta. Esito positivo per questa prova sul working tree. Restano da verificare la modifica e la riapertura di una board locale sulla candidata corretta.
+
+## Candidata aggiornata dopo la correzione CR-025
+
+Ramo locale `release/0.7`, commit `9a23b21be06270b152b58bcd4e626aca9ab55071` (DEC-062). Su estrazione pulita del commit superati 60 test offscreen e 60 su Wayland. Il pacchetto NAS ricostruito ha la stessa impronta del precedente.
+
+- L3 superato su deeporange. Il Product Owner ha confermato la prova interattiva su GNOME/Wayland con modifica e riapertura di `Collaudo-9a23b21.md`. Verificata sul file locale la spunta salvata «Preparare la copia per gli attori».
+- L4 approvato dal Product Owner il 12 dicembre 2026 sulla stessa candidata (DEC-063). Accettate le CR-023–026. Prova a freddo esclusa per DEC-060.

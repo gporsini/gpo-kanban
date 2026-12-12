@@ -1,6 +1,6 @@
 # GPO Kanban
 
-Applicazione desktop per gestire board Kanban salvate come file Markdown. La [versione 0.6.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0) gestisce più board in schede, ciascuna con le colonne **To Do**, **In Progress** e **Done**.
+Applicazione desktop per gestire board Kanban salvate come file Markdown. La [versione 0.7.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.7.0) gestisce più board in schede, ciascuna con le colonne **To Do**, **In Progress** e **Done**.
 
 ## Avvio dal clone
 
@@ -14,11 +14,11 @@ python3 -m gpo_kanban
 
 Per aprire una board direttamente, passare il percorso come argomento. Per provare le modifiche, lavorare su una copia di [preparazione-prove.md](examples/preparazione-prove.md). L'applicazione funziona offline.
 
-Nel clone 0.7.0 un unico coordinatore NAS gestisce più coppie sotto Kanban. Dal menu **Strumenti** puoi richiedere l’associazione delle cartelle Board e Scambio. La [guida utente](docs/guida-utente.md#ricevere-le-bozze-android) descrive la configurazione e i comandi.
+Un unico coordinatore NAS gestisce più coppie sotto Kanban. Dal menu **Strumenti** puoi richiedere l’associazione delle cartelle Board e Scambio. La [guida utente](docs/guida-utente.md#ricevere-le-bozze-android) descrive la configurazione e i comandi.
 
 ## Installazione per utente su Fedora GNOME
 
-Con i pacchetti Fedora indicati sopra, eseguire dalla cartella dei sorgenti della 0.6.0:
+Con i pacchetti Fedora indicati sopra, eseguire dalla cartella dei sorgenti della 0.7.0:
 
 ```bash
 /usr/bin/python3 install-fedora.py
@@ -57,6 +57,6 @@ I test Qt usano il backend offscreen per impostazione predefinita. In una sessio
 - [Stato del progetto](docs/stato-progetto.md)
 - [Istruzioni operative](AGENTS.md)
 
-## Sviluppo Fedora 0.7.0
+## Coordinatore NAS
 
 [Prova isolata del coordinatore su NAS](docs/releases/0.7.0/prova-nas.md) e [verifiche per Fedora 0.7.0](docs/releases/0.7.0/collaudo.md).

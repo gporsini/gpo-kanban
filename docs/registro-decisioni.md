@@ -300,3 +300,11 @@ Il 12 dicembre 2026 il Product Owner ha autorizzato il commit locale delle CR-02
 ## DEC-062 — Commit locale della correzione CR-025
 
 Il 12 dicembre 2026 il Product Owner ha autorizzato il commit locale della correzione dei messaggi di selezione delle cartelle su `release/0.7` per completare il collaudo sulla candidata aggiornata.
+
+## DEC-063 — Accettazione funzionale di Fedora 0.7.0
+
+Il 12 dicembre 2026 il Product Owner ha dichiarato «L3 superato, approvo L4» per la candidata `9a23b21be06270b152b58bcd4e626aca9ab55071` sul ramo locale `release/0.7`. Accettate le CR-023–026 nel perimetro di DEC-058 e DEC-060. Pubblicazione e installazione richiedono autorizzazioni distinte. [Rapporto di collaudo](releases/0.7.0/collaudo.md)
+
+## DEC-064 — Pubblicazione Fedora 0.7.0
+
+Il 12 dicembre 2026 il Product Owner ha autorizzato consolidamento, commit documentale, integrazione in main, push, tag v0.7.0 e GitHub Release. L’installazione personale richiede autorizzazione distinta.

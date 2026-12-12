@@ -2,7 +2,7 @@
 
 Le CR-015 e CR-016 sono incluse in [Fedora 0.6.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0). Le CR-014, CR-017 e CR-018 sono incluse in [Android 0.2.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.2.0).
 
-Aggiornato il 12 dicembre 2026. [Fedora 0.7.0 in sviluppo](releases/0.7.0/piano.md).
+Aggiornato il 12 dicembre 2026. [Fedora 0.7.0 accettata in L4](releases/0.7.0/piano.md).
 
 Le CR da CR-001 a CR-004 derivano dallo scouting di applicazioni Kanban per Linux. L'approvazione è registrata in [DEC-006](registro-decisioni.md#dec-006--esiti-dello-scouting-linux). Il perimetro iniziale del prodotto è descritto nei [requisiti](requisiti.md). Le CR-003, CR-005 e CR-006 sono incluse nella 0.2.0 pubblicata e sono state accettate in L4 sulla candidata `d34734b1f28379a8b145171dcdf820c0a823041e`. [Rapporto di collaudo](releases/0.2.0/collaudo.md#accettazione-funzionale-l4)
 
@@ -36,10 +36,11 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-020 | Android — Informazioni e licenza GPL v3 | Da definire | APERTA | Da assegnare | Menu Android (CR-017) |
 | CR-021 | Android — Colore su tutta la scheda | Da definire | APERTA | Da assegnare | Colore delle attività Android (CR-018) |
 | CR-022 | Android — Riordinare le schede nella stessa colonna | Da definire | APERTA | Da assegnare | Spostamento attività Android (CR-007), [formato Markdown](formato-markdown.md) |
-| CR-023 | NAS — Eseguire il coordinatore automaticamente su deepviolet | Prima della CR-024 | IN COLLAUDO | 0.7.0 | Coordinatore (CR-007), Syncthing e Container Manager |
-| CR-024 | Fedora — Salvare da più PC tramite il coordinatore sul NAS | Dopo la CR-023 | IN COLLAUDO | 0.7.0 | CR-023, salvataggio delle board Fedora e protocollo delle bozze |
-| CR-025 | Fedora — Adeguare il menu Strumenti al coordinatore sul NAS | Dopo la CR-023 | IN COLLAUDO | 0.7.0 | CR-023 e inizializzazione delle cartelle (CR-016) |
-| CR-026 | NAS — Gestire più coppie Board e Scambio con un solo coordinatore | Dopo CR-025 | IN COLLAUDO | 0.7.0 | CR-023, CR-024, CR-025 e Syncthing |
+| CR-023 | NAS — Eseguire il coordinatore automaticamente su deepviolet | Prima della CR-024 | ACCETTATA | 0.7.0 | Coordinatore (CR-007), Syncthing e Container Manager |
+| CR-024 | Fedora — Salvare da più PC tramite il coordinatore sul NAS | Dopo la CR-023 | ACCETTATA | 0.7.0 | CR-023, salvataggio delle board Fedora e protocollo delle bozze |
+| CR-025 | Fedora — Adeguare il menu Strumenti al coordinatore sul NAS | Dopo la CR-023 | ACCETTATA | 0.7.0 | CR-023 e inizializzazione delle cartelle (CR-016) |
+| CR-026 | NAS — Gestire più coppie Board e Scambio con un solo coordinatore | Dopo CR-025 | ACCETTATA | 0.7.0 | CR-023, CR-024, CR-025 e Syncthing |
+| CR-027 | Android e coordinatore — Indicare il NAS come destinatario delle bozze | Da definire | APERTA | Da assegnare | CR-019 e CR-023 |
 
 ## CR-001 — Inserimento rapido nella colonna
 
@@ -231,3 +232,9 @@ Verificare che dal menu Fedora si possa inizializzare una coppia di cartelle di 
 Dopo un unico adeguamento del servizio su deepviolet, consentire a Fedora di inizializzare più coppie di cartelle sorelle Board e Scambio sotto Kanban tramite **Strumenti → Inizializza cartelle del coordinatore…**. Nessun nuovo container, montaggio o riavvio per ciascuna coppia. Associare solo su richiesta esplicita, lasciando intatte le altre cartelle e le board locali. Mantenere stato privato e ricevute separati per associazione, preservando Prova-NAS, gli identificativi e le bozze pendenti. Evitare due coordinatori attivi sulla stessa coppia.
 
 Verificare due coppie con board omonime, inizializzate da deeporange mentre il servizio resta attivo. Controllare isolamento di modifiche, conflitti ed esiti e recupero dopo il riavvio del NAS. Ripetere una richiesta senza duplicare l’associazione. Rifiutare coppie incrociate, percorsi esterni alla radice e collegamenti simbolici che la oltrepassano. Con una coppia indisponibile, l’altra deve continuare a funzionare. Verificare su copia la transizione dal prototipo prima di intervenire sul NAS.
+
+## CR-027 — Indicare il NAS come destinatario delle bozze
+
+Sostituire «Fedora» con «NAS» nelle voci, nella guida e nei messaggi che attribuiscono al PC il ruolo del coordinatore su deepviolet. Verificare anche la diagnostica del coordinatore. Conservare i riferimenti a Fedora quando identificano il sistema operativo o il PC dal quale si richiede l’inizializzazione.
+
+Su Android usare «Salva bozza per il NAS» dove la voce indica la destinazione. Nel menu semplificato della CR-019 mantenere «Salva bozza» e «Salva bozza con nome…». Verificare invio, attesa («Bozza salvata. In attesa dell’esito del NAS.»), conflitto, esito positivo con replica ancora in arrivo e conferma finale («Il NAS ha applicato la bozza di Prova.md.» con il nome effettivo del file). Controllare che guida e comandi coincidano e che restino invariati il protocollo e il comportamento delle bozze.

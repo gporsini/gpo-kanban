@@ -143,7 +143,7 @@ class Workspace:
             try:
                 self.recover()
             except ValueError as error:
-                raise OSError("La bozza da recuperare su Fedora è illeggibile") from error
+                raise OSError("La bozza da recuperare dal giornale del coordinatore è illeggibile") from error
             yield
 
     def recover(self):
@@ -255,7 +255,8 @@ def poll(workspace, exchange):
                     write_once(result, receipt)
                     print(f"{proposal.board}: {json.loads(receipt)['status']}", flush=True)
                 elif bounded_read(result, 2048) != receipt:
-                    raise ValueError("L'esito sincronizzato è diverso da quello registrato su Fedora")
+                    source = "sul NAS" if workspace.state_root else "dal coordinatore locale"
+                    raise ValueError(f"L'esito sincronizzato è diverso da quello registrato {source}")
         except (OSError, ValueError) as error:
             print(f"{path.name}: {error}", file=sys.stderr)
 

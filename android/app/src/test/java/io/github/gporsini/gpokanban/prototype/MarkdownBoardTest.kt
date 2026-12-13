@@ -152,6 +152,68 @@ class MarkdownBoardTest {
         assertTrue(moved.bytes().decodeToString().contains("### Ultima\n\n## In Progress"))
     }
 
+    @Test
+    fun singleCardCanMoveThroughAdjacentColumnsAndBack() {
+        var board = MarkdownBoard.parse(("# Board\n\n## To Do\n\n" +
+            "### Prova\n<!-- gpo-color: #4A90E2 -->\n<!-- gpo-due: 2026-12-13 -->\n\n" +
+            "Descrizione\n\n- [x] Fatto\n\n## In Progress\n\n## Done").encodeToByteArray())
+        val originalId = board.cards.single().id
+        assertEquals(null, BoardColumn.TODO.adjacent(-1))
+        assertEquals(null, BoardColumn.DONE.adjacent(1))
+
+        for ((offset, expected) in listOf(
+            1 to BoardColumn.DOING, 1 to BoardColumn.DONE, -1 to BoardColumn.DOING, -1 to BoardColumn.TODO,
+        )) {
+            val card = board.cards.single()
+            board = board.move(card, checkNotNull(card.column.adjacent(offset)))
+            val moved = board.cards.single()
+            assertEquals(expected, moved.column)
+            assertEquals(originalId, moved.id)
+            assertEquals("#4A90E2", moved.color)
+            assertEquals("Descrizione", moved.description)
+            assertEquals(listOf(ChecklistItem("Fatto", true)), moved.checklistItems())
+            assertTrue("<!-- gpo-due: 2026-12-13 -->" in board.bytes().decodeToString())
+        }
+    }
+
+    @Test
+    fun deletingOneOfTwoIdenticalCardsLeavesTheOtherAndTheArchiveIntact() {
+        val block = "### Attività\r\n<!-- gpo-color: #4A90E2 -->\r\n<!-- gpo-due: 2026-12-13 -->\r\n" +
+            "\r\nDescrizione\r\n\r\n- [X] Fatto\r\n"
+        val before = "# Board\r\n\r\n## To Do\r\n\r\n"
+        val after = "\r\n## In Progress\r\n\r\n## Done\r\n\r\n## Archive\r\nTesto da conservare"
+        val original = before + block + "\r\n" + block + after
+        val board = MarkdownBoard.parse(original.encodeToByteArray())
+        val deleted = board.delete(board.cards.first())
+
+        assertArrayEquals((before + "\r\n" + block + after).encodeToByteArray(), deleted.bytes())
+        assertEquals(board.cards.last().id, deleted.cards.single().id)
+        assertEquals("Attività", MarkdownBoard.parse(deleted.bytes()).cards.single().title)
+    }
+
+    @Test
+    fun cardIdentityFollowsTheChecklistAcrossEditsAndDoesNotTransferToANewCard() {
+        val initial = MarkdownBoard.parse(source.encodeToByteArray())
+        val first = initial.cards.first()
+        val second = initial.cards[1]
+        val reordered = initial.reorder(first, 1)
+        assertEquals(listOf(second.id, first.id), reordered.cards.take(2).map { it.id })
+
+        val edited = reordered.edit(reordered.cards[0], second.title, "Descrizione\nSu due righe")
+        val moved = edited.move(edited.cards[1], BoardColumn.DOING)
+        val movedCard = moved.cards.last()
+        assertEquals(first.id, movedCard.id)
+        val toggled = moved.toggle(movedCard, movedCard.checklist.last())
+        assertEquals(first.id, toggled.cards.last().id)
+        assertTrue(toggled.cards.last().checklist.all { it.checked })
+
+        val created = toggled.create(BoardColumn.TODO, "Nuova", checklist = listOf(ChecklistItem("Una voce", true)))
+        val newCard = created.cards[1]
+        val replaced = created.delete(newCard).create(BoardColumn.TODO, "Nuova")
+        assertTrue(replaced.cards.none { it.id == newCard.id })
+        assertEquals(second.id, replaced.cards.first().id)
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun refuseRepeatedColumn() {
         MarkdownBoard.parse(source.replace("## In Progress", "## To Do").encodeToByteArray())

@@ -10,6 +10,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
@@ -36,6 +38,10 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonColors
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -49,11 +55,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -106,6 +117,7 @@ class MainActivity : ComponentActivity() {
         val canDiscard = current != null && current.dirty && pending == null && files.any { it.uri == current.file.uri }
         var selected by rememberSaveable { mutableStateOf(BoardColumn.TODO) }
         var editingLine by rememberSaveable { mutableStateOf<Int?>(null) }
+        var deleteTarget by remember(current) { mutableStateOf<BoardCard?>(null) }
         var title by rememberSaveable { mutableStateOf("") }
         var description by rememberSaveable { mutableStateOf("") }
         var color by rememberSaveable { mutableStateOf("") }
@@ -181,6 +193,23 @@ class MainActivity : ComponentActivity() {
             )
         }
 
+        deleteTarget?.let { card ->
+            if (current != null) AlertDialog(
+                onDismissRequest = { deleteTarget = null },
+                title = { Text("Eliminare l’attività?") },
+                text = { Text(card.title) },
+                confirmButton = {
+                    TextButton(
+                        enabled = editable,
+                        onClick = {
+                            if (deleteCard(current, card)) deleteTarget = null
+                        },
+                    ) { Text("Elimina", color = if (editable) MaterialTheme.colorScheme.error else Color.Unspecified) }
+                },
+                dismissButton = { TextButton(onClick = { deleteTarget = null }) { Text("Annulla") } },
+            )
+        }
+
         val closeDialog = { dialog = null }
         when (dialog) {
             "open" -> AlertDialog(
@@ -222,10 +251,11 @@ class MainActivity : ComponentActivity() {
                 title = { Text("Guida") },
                 text = { Text(
                     "In Fedora inizializza le cartelle Board e Scambio dal menu Strumenti, poi seleziona le " +
-                    "repliche sul telefono da Menu → Configurazione…. Scegli Apri… per aprire una board. " +
-                    "Puoi modificare le attività offline e riordinarle con ↑ e ↓. Salva bozza la mette in coda. " +
-                    "Aggiorna esito verifica la risposta. Quando è disponibile, usa Salva bozza con nome… " +
-                    "per conservare una copia nella cartella Scambio."
+                    "repliche sul telefono da Menu → Configurazione…. Apri una board con Apri…. " +
+                    "Usa ↑ e ↓ per riordinare le attività e ← e → per cambiare colonna. " +
+                    "Tocca Sottoattività per mostrare o nascondere la checklist. Elimina chiede conferma. " +
+                    "Menu → Salva bozza mette la bozza in coda per il NAS. Aggiorna esito verifica la risposta. " +
+                    "Quando è disponibile, Salva bozza con nome… conserva una copia nella cartella Scambio."
                 ) },
                 confirmButton = { TextButton(onClick = closeDialog) { Text("Chiudi") } },
             )
@@ -292,7 +322,9 @@ class MainActivity : ComponentActivity() {
                             )
                         } else {
                             DropdownMenuItem(
-                                text = { Text("Salva bozza") },
+                                text = { Text("Salva bozza", Modifier.clearAndSetSemantics {
+                                    contentDescription = "Salva bozza per il NAS"
+                                }) },
                                 enabled = dirty && editable && exchangeTree != null,
                                 onClick = { menu = false; current?.let { queue(it) } },
                             )
@@ -343,8 +375,8 @@ class MainActivity : ComponentActivity() {
                         }) { Text("Nuova attività") }
                     }
                     val columnCards = current.board.cards.filter { it.column == selected }
-                    itemsIndexed(columnCards, key = { _, card -> "card:${card.line}" }) { index, card ->
-                        var moving by remember { mutableStateOf(false) }
+                    itemsIndexed(columnCards, key = { _, card -> "card:${card.id}" }) { index, card ->
+                        val expanded = card.id !in collapsedChecklists
                         val background = card.color?.let { Color(0xFF000000L or it.drop(1).toLong(16)) }
                         val foreground = background?.let { if (it.luminance() >= 0.179f) Color.Black else Color.White }
                         val disabled = if (background != null && foreground != null) {
@@ -359,6 +391,12 @@ class MainActivity : ComponentActivity() {
                         val buttonColors = if (foreground != null && disabled != null) {
                             ButtonDefaults.textButtonColors(contentColor = foreground, disabledContentColor = disabled)
                         } else ButtonDefaults.textButtonColors()
+                        val arrowColors = if (background != null && foreground != null) {
+                            IconButtonDefaults.iconButtonColors(
+                                contentColor = foreground,
+                                disabledContentColor = lerp(foreground, background, 0.60f),
+                            )
+                        } else IconButtonDefaults.iconButtonColors()
                         val checkboxColors = if (background != null && foreground != null && disabled != null) {
                             CheckboxDefaults.colors(
                                 checkedColor = foreground,
@@ -372,15 +410,30 @@ class MainActivity : ComponentActivity() {
                             Column(Modifier.padding(12.dp)) {
                                 Text(card.title)
                                 if (card.description.isNotBlank()) Text(card.description)
-                                for (entry in card.checklist) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Checkbox(
-                                            checked = entry.checked,
-                                            onCheckedChange = { edit(current) { current.board.toggle(card, entry) } },
-                                            enabled = editable,
-                                            colors = checkboxColors,
-                                        )
-                                        Text(entry.title)
+                                TextButton(
+                                    onClick = { toggleChecklist(current, card) },
+                                    modifier = Modifier.semantics {
+                                        stateDescription = if (expanded) "Espansa" else "Compressa"
+                                    },
+                                    colors = buttonColors,
+                                ) {
+                                    val label = if (expanded) "Comprimi sottoattività" else "Espandi sottoattività"
+                                    Text(
+                                        "${if (expanded) "▾" else "▸"}  Sottoattività (${card.checklist.size})",
+                                        Modifier.clearAndSetSemantics { contentDescription = label },
+                                    )
+                                }
+                                if (expanded) {
+                                    for (entry in card.checklist) {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Checkbox(
+                                                checked = entry.checked,
+                                                onCheckedChange = { edit(current) { current.board.toggle(card, entry) } },
+                                                enabled = editable,
+                                                colors = checkboxColors,
+                                            )
+                                            Text(entry.title)
+                                        }
                                     }
                                 }
                                 FlowRow {
@@ -391,31 +444,23 @@ class MainActivity : ComponentActivity() {
                                         checklist = ArrayList(card.checklist.map { (if (it.checked) "x" else " ") + it.title })
                                         editingLine = card.line
                                     }) { Text("Modifica") }
-                                    TextButton(
-                                        enabled = editable && index > 0,
-                                        colors = buttonColors,
-                                        onClick = { edit(current) { current.board.reorder(card, -1) } },
-                                    ) {
-                                        Text("↑", Modifier.clearAndSetSemantics { contentDescription = "Sposta in alto" })
-                                    }
-                                    TextButton(
-                                        enabled = editable && index < columnCards.lastIndex,
-                                        colors = buttonColors,
-                                        onClick = { edit(current) { current.board.reorder(card, 1) } },
-                                    ) {
-                                        Text("↓", Modifier.clearAndSetSemantics { contentDescription = "Sposta in basso" })
-                                    }
-                                    Box {
-                                        TextButton(enabled = editable, colors = buttonColors, onClick = { moving = true }) {
-                                            Text("Sposta in…")
+                                    TextButton(enabled = editable, colors = buttonColors, onClick = {
+                                        deleteTarget = card
+                                    }) { Text("Elimina…") }
+                                    Row {
+                                        MoveArrow("Sposta in alto", -90f, editable && index > 0, arrowColors) {
+                                            edit(current) { current.board.reorder(card, -1) }
                                         }
-                                        DropdownMenu(expanded = moving, onDismissRequest = { moving = false }) {
-                                            for (destination in BoardColumn.entries.filter { it != selected }) {
-                                                DropdownMenuItem(text = { Text(destination.heading) }, onClick = {
-                                                    moving = false
-                                                    edit(current) { current.board.move(card, destination) }
+                                        MoveArrow("Sposta in basso", 90f, editable && index < columnCards.lastIndex, arrowColors) {
+                                            edit(current) { current.board.reorder(card, 1) }
+                                        }
+                                        for (offset in listOf(-1, 1)) {
+                                            val destination = card.column.adjacent(offset) ?: continue
+                                            MoveArrow("Sposta in ${destination.heading}",
+                                                if (offset < 0) 180f else 0f, editable, arrowColors) {
+                                                if (edit(current) { current.board.move(card, destination) }) {
                                                     selected = destination
-                                                })
+                                                }
                                             }
                                         }
                                     }
@@ -424,6 +469,27 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    @Composable
+    private fun MoveArrow(
+        label: String,
+        rotation: Float,
+        enabled: Boolean,
+        colors: IconButtonColors,
+        onClick: () -> Unit,
+    ) {
+        IconButton(onClick, modifier = Modifier.size(48.dp), enabled = enabled, colors = colors) {
+            val color = LocalContentColor.current
+            Canvas(Modifier.size(24.dp).rotate(rotation)
+                .clearAndSetSemantics { contentDescription = label }) {
+                val tip = Offset(size.width * 0.83f, center.y)
+                val stroke = 3.dp.toPx()
+                drawLine(color, Offset(size.width * 0.17f, center.y), tip, stroke, StrokeCap.Round)
+                drawLine(color, Offset(center.x, size.height * 0.17f), tip, stroke, StrokeCap.Round)
+                drawLine(color, Offset(center.x, size.height * 0.83f), tip, stroke, StrokeCap.Round)
             }
         }
     }
@@ -463,6 +529,8 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
     var externalChange by mutableStateOf(false)
         private set
     var awaitingReplica by mutableStateOf(false)
+        private set
+    var collapsedChecklists by mutableStateOf(emptySet<Int>())
         private set
     private var lastEdit = 0L
     private var persistedEdit: OpenBoard? = null
@@ -520,6 +588,7 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
         if (boards) {
             tree = uri
             editor = null
+            collapsedChecklists = emptySet()
         } else {
             exchangeTree = uri
         }
@@ -573,6 +642,7 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
         ) return
         val board = withContext(Dispatchers.IO) { MarkdownBoard.parse(draft.bytes) }
         editor = OpenBoard(file, draft.bytes, board)
+        collapsedChecklists = emptySet()
     }
 
     private fun saveLocal(current: OpenBoard) = perform(showBusy = false) {
@@ -611,8 +681,16 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
         if (editor !== current || pending != null || !current.dirty || externalChange) return@perform
         persistWorkingCopy(current)
         if (detectExternalChange(current)) return@perform
+        val workspace = try {
+            withContext(Dispatchers.IO) { pairedWorkspace() }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            status = "Bozza salvata sul telefono. Controlla Scambio e la sua associazione con Board, " +
+                "poi riprova con Salva bozza. ${error.message.orEmpty()}"
+            return@perform
+        }
         val draft = withContext(Dispatchers.IO) {
-            val workspace = pairedWorkspace()
             storage.saveDraft(workspace, current.file, current.original, current.board.bytes()).also {
                 storage.clearWorkingCopy()
             }
@@ -635,28 +713,35 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
     private suspend fun checkResult(draft: PendingDraft) {
         val exchange = exchangeTree
         if (exchange == null) {
-            status = "Bozza di ${draft.name} salvata sul telefono."
+            status = "Bozza di ${draft.name} in coda. Scegli la cartella Scambio e usa Aggiorna esito."
             return
         }
-        val result = withContext(Dispatchers.IO) {
-            require(pairedWorkspace() == draft.workspace) { "La bozza appartiene a un'altra prova." }
-            val receipt = storage.result(exchange, draft)
-            if (receipt == null) storage.publish(exchange, draft)
-            receipt
+        val result = try {
+            withContext(Dispatchers.IO) {
+                require(pairedWorkspace() == draft.workspace) { "La bozza appartiene a un'altra prova." }
+                val receipt = storage.result(exchange, draft)
+                if (receipt == null) storage.publish(exchange, draft)
+                receipt
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            status = "Bozza in coda. Controlla la cartella Scambio, poi usa Aggiorna esito. ${error.message.orEmpty()}"
+            return
         }
         conflict = result == DraftResult.CONFLICT
         awaitingReplica = result == DraftResult.APPLIED
         when (result) {
-            null -> status = "Bozza salvata. In attesa dell'esito di Fedora."
+            null -> status = "Bozza salvata. In attesa dell’esito del NAS."
             DraftResult.CONFLICT -> status =
-                "La board ${draft.name} è cambiata su Fedora. Puoi salvare la bozza con un altro nome."
+                "La board ${draft.name} è cambiata sul NAS. Puoi salvare la bozza con un altro nome."
             DraftResult.APPLIED -> {
                 val file = files.firstOrNull { it.name == draft.name }
                 val data = file?.let { withContext(Dispatchers.IO) { storage.read(it) } }
                 if (file != null && data != null && fingerprint(data) != draft.base) {
                     acceptReplica(file, data)
                 } else {
-                    status = "Fedora ha applicato la bozza. Attendi Syncthing o salva una copia della bozza."
+                    status = "Il NAS ha applicato la bozza. Attendi Syncthing o salva una copia della bozza."
                 }
             }
         }
@@ -667,7 +752,7 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
         withContext(Dispatchers.IO) { storage.clearPending() }
         pending = null
         awaitingReplica = false
-        status = "Fedora ha applicato la bozza di ${file.name}."
+        status = "Il NAS ha applicato la bozza di ${file.name}."
     }
 
     fun exportDraft() = perform {
@@ -714,8 +799,24 @@ internal class PrototypeModel(application: Application) : AndroidViewModel(appli
             preferences.edit().putString("file", file.uri.toString()).apply()
             OpenBoard(file, bytes, board)
         }
+        collapsedChecklists = emptySet()
         externalChange = false
         status = "Aperta ${file.name}."
+    }
+
+    fun toggleChecklist(current: OpenBoard, card: BoardCard) {
+        if (editor !== current) return
+        collapsedChecklists = if (card.id in collapsedChecklists) {
+            collapsedChecklists - card.id
+        } else {
+            collapsedChecklists + card.id
+        }
+    }
+
+    fun deleteCard(current: OpenBoard, card: BoardCard): Boolean {
+        val deleted = edit(current) { current.board.delete(card) }
+        if (deleted) collapsedChecklists = collapsedChecklists - card.id
+        return deleted
     }
 
     fun edit(current: OpenBoard, operation: () -> MarkdownBoard): Boolean {

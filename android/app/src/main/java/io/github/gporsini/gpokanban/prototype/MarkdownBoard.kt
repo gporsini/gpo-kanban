@@ -7,6 +7,9 @@ internal enum class BoardColumn(val heading: String) {
     TODO("To Do"),
     DOING("In Progress"),
     DONE("Done"),
+    ;
+
+    fun adjacent(offset: Int): BoardColumn? = entries.getOrNull(ordinal + offset)
 }
 
 internal data class ChecklistEntry(val line: Int, val title: String, val checked: Boolean)
@@ -20,6 +23,7 @@ internal data class ChecklistItem(val title: String, val checked: Boolean) {
 }
 
 internal data class BoardCard(
+    val id: Int,
     val line: Int,
     val title: String,
     val column: BoardColumn,
@@ -38,6 +42,7 @@ internal class MarkdownBoard private constructor(
     private val sectionEnds: Map<BoardColumn, Int>,
     val title: String,
     val cards: List<BoardCard>,
+    private val nextCardId: Int = cards.size,
 ) {
     fun bytes(): ByteArray = lines.joinToString("").encodeToByteArray()
 
@@ -45,7 +50,7 @@ internal class MarkdownBoard private constructor(
         require(card in cards && entry in card.checklist)
         val edited = lines.toMutableList()
         edited[entry.line] = edited[entry.line].replaceRange(3, 4, if (entry.checked) " " else "x")
-        return parse(edited.joinToString(""))
+        return reparse(edited)
     }
 
     fun move(card: BoardCard, destination: BoardColumn): MarkdownBoard {
@@ -59,7 +64,11 @@ internal class MarkdownBoard private constructor(
         val edited = lines.toMutableList().apply { subList(card.line, end).clear() }
         val destinationEnd = sectionEnds.getValue(destination)
         val position = if (destinationEnd > card.line) destinationEnd - (end - card.line) else destinationEnd
-        return insertCard(edited, position, block, terminator())
+        val ordered = cards.filter { it != card }.toMutableList()
+        val following = ordered.indexOfFirst { it.column > destination }
+        ordered.add(if (following < 0) ordered.size else following, card)
+        insertCard(edited, position, block, terminator())
+        return reparse(edited, ordered.map { it.id })
     }
 
     fun reorder(card: BoardCard, offset: Int): MarkdownBoard {
@@ -85,7 +94,18 @@ internal class MarkdownBoard private constructor(
         val reordered = lines.toMutableList()
         reordered.subList(first.line, secondEnd).clear()
         reordered.addAll(first.line, secondBlock + lines.subList(firstEnd, second.line) + firstBlock)
-        return parse(reordered.joinToString(""))
+        val ids = cards.map { it.id }.toMutableList()
+        ids[index] = neighbor.id
+        ids[index + offset] = card.id
+        return reparse(reordered, ids)
+    }
+
+    fun delete(card: BoardCard): MarkdownBoard {
+        require(card in cards)
+        val nextCard = cards.firstOrNull { it.line > card.line && it.column == card.column }
+        val end = cardEnd(card, nextCard?.line ?: sectionEnds.getValue(card.column))
+        val edited = lines.toMutableList().apply { subList(card.line, end).clear() }
+        return reparse(edited, cards.filter { it != card }.map { it.id })
     }
 
     private fun cardEnd(card: BoardCard, boundary: Int): Int {
@@ -113,7 +133,12 @@ internal class MarkdownBoard private constructor(
             block.add(eol)
             block.addAll(checklist.map { it.markdown() + eol })
         }
-        return insertCard(lines.toMutableList(), sectionEnds.getValue(column), block, eol)
+        val edited = lines.toMutableList()
+        insertCard(edited, sectionEnds.getValue(column), block, eol)
+        val ids = cards.map { it.id }.toMutableList()
+        val following = cards.indexOfFirst { it.column > column }
+        ids.add(if (following < 0) ids.size else following, nextCardId)
+        return reparse(edited, ids, nextCardId + 1)
     }
 
     fun edit(
@@ -170,7 +195,7 @@ internal class MarkdownBoard private constructor(
         if (!lines.last().endsWith("\n")) {
             edited[edited.lastIndex] = edited.last().trimEnd('\r', '\n')
         }
-        return parse(edited.joinToString(""))
+        return reparse(edited)
     }
 
     private fun descriptionLines(description: String): List<String> {
@@ -203,7 +228,7 @@ internal class MarkdownBoard private constructor(
         position: Int,
         block: MutableList<String>,
         eol: String,
-    ): MarkdownBoard {
+    ) {
         if (!edited[position - 1].endsWith("\n")) edited[position - 1] += eol
         if (!edited[position - 1].isBlank()) block.add(0, eol)
 
@@ -216,7 +241,18 @@ internal class MarkdownBoard private constructor(
             block[block.lastIndex] = block.last().trimEnd('\r', '\n')
         }
         edited.addAll(position, block)
-        return parse(edited.joinToString(""))
+    }
+
+    // Markdown stores no card IDs. Carry them across local edits so UI state follows each card.
+    private fun reparse(
+        edited: List<String>,
+        ids: List<Int> = cards.map { it.id },
+        nextId: Int = nextCardId,
+    ): MarkdownBoard {
+        val parsed = parse(edited.joinToString(""))
+        check(parsed.cards.size == ids.size)
+        return MarkdownBoard(parsed.lines, parsed.sectionEnds, parsed.title,
+            parsed.cards.mapIndexed { index, card -> card.copy(id = ids[index]) }, nextId)
     }
 
     companion object {
@@ -256,7 +292,7 @@ internal class MarkdownBoard private constructor(
                     while (end > descriptionStart && lines[end - 1].isBlank()) end--
                     val description = lines.subList(descriptionStart, end).joinToString("")
                         .replace("\r\n", "\n").trim('\n')
-                    cards.add(BoardCard(cardLine, cardTitle, checkNotNull(column), checklist.toList(),
+                    cards.add(BoardCard(cards.size, cardLine, cardTitle, checkNotNull(column), checklist.toList(),
                         descriptionStart, end, description, color, colorLine))
                 }
                 cardLine = -1

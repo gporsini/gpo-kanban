@@ -54,9 +54,11 @@ Dopo [l’adeguamento del servizio sul NAS](releases/0.7.0/prova-nas.md) crea pe
 
 Su una replica le modifiche sono salvate sul PC e inviate come bozze. Attendi **Bozza applicata dal NAS**. Se chiudi la scheda prima della conferma, riapri lo stesso file per riprendere la verifica e inoltrare eventuali modifiche successive. In conflitto conserva la versione locale con **Salva con nome…** fuori dalla cartella Board. **Ricarica dal disco** rinuncia alla versione locale dopo conferma. Una richiesta già inoltrata può ancora essere elaborata. Le board locali mantengono il salvataggio diretto.
 
+Su Android, **Menu → Salva bozza** mette in coda per il NAS le modifiche, comprese le eliminazioni confermate. **Aggiorna esito** verifica la risposta. Quando il file aggiornato è arrivato sul telefono, l’app mostra **Il NAS ha applicato la bozza di Prova.md.** con il nome della board. Vedi la [guida Android](../android/README.md) per i comandi e il recupero delle bozze.
+
 ### Versioni precedenti
 
-Su Fedora 0.5.0, apri **Strumenti → Avvia Coordinatore** e scegli la cartella **Board** già associata a **Scambio**. GPO Kanban ritrova la cartella **Scambio** dall’associazione locale e ricorda l’ultima cartella **Board** selezionata. Su Fedora 0.6.0 puoi associare nuove cartelle da **Strumenti → Inizializza cartelle del coordinatore…**. Scegli prima **Board** e poi **Scambio**. Per impostare Syncthing segui la [configurazione iniziale](../android/README.md#cartelle-per-la-prova).
+Su Fedora 0.5.0, apri **Strumenti → Avvia Coordinatore** e scegli la cartella **Board** già associata a **Scambio**. GPO Kanban ritrova la cartella **Scambio** dall’associazione locale e ricorda l’ultima cartella **Board** selezionata. Su Fedora 0.6.0 puoi associare nuove cartelle da **Strumenti → Inizializza cartelle del coordinatore…**. Scegli prima **Board** e poi **Scambio**. Per impostare Syncthing segui la [configurazione per il coordinatore locale](../android/README.md#cartelle-per-la-prova-con-il-coordinatore-locale).
 
 La barra in basso mostra l’esito di avvio e arresto. **Strumenti → Ferma Coordinatore** e la chiusura dell’app arrestano il coordinatore avviato da quella finestra. Per continuare a ricevere bozze da Android, tieni Fedora acceso, Syncthing in esecuzione e GPO Kanban aperto. Puoi minimizzare la finestra o chiudere la singola scheda della board.
 

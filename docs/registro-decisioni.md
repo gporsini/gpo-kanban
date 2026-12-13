@@ -343,3 +343,15 @@ Pubblicazione verificata il 12 dicembre 2026. Il tag remoto `android-v0.3.0` pun
 ## DEC-072 — Registrazione di quattro CR Android
 
 Il 12 dicembre 2026 il Product Owner ha richiesto la registrazione nel backlog delle CR-028–031 per GPO Kanban Android: rendere più evidenti, con lo stesso spessore visivo, le frecce verticali di riordino nella colonna (CR-022) e quelle orizzontali di spostamento tra colonne (CR-030); aggiungere l’eliminazione di un’attività; sostituire **Sposta in…** con frecce verso le colonne adiacenti (**To Do**: destra; **In Progress**: sinistra e destra; **Done**: sinistra); rendere comprimibili ed espandibili le sottoattività. Le CR sono aperte e non assegnate a una release. La CR-030 riguarda il passaggio tra colonne e resta distinta dalla CR-022, che riordina le schede nella stessa colonna. Questa registrazione non approva un piano di release né autorizza l’avvio dello sviluppo. [Backlog](backlog.md#cr-028--android--rendere-più-evidenti-le-frecce-di-spostamento)
+
+## DEC-073 — Piano Android 0.4.0
+
+Il 13 dicembre 2026 il Product Owner ha approvato il [piano Android 0.4.0](releases/android/0.4.0/piano.md) con «Approvo il piano». Incluse CR-028, CR-030 e CR-029 a priorità alta, CR-031 e CR-027 a priorità media. La CR-027 comprende guida, messaggi e diagnostica dove il destinatario è il NAS. Avvio dello sviluppo ancora da autorizzare.
+
+## DEC-074 — Avvio di Android 0.4.0
+
+Il 13 dicembre 2026 il Product Owner ha dichiarato «Autorizzo lo sviluppo del piano» per le CR-027–031 del [piano Android 0.4.0](releases/android/0.4.0/piano.md), approvato in DEC-073. Sviluppo sul ramo locale `release/android-0.4`, dalla base `28997b01b0936f78e375ee32cb12354214da809c` verificata anche su GitHub.
+
+## DEC-075 — Commit locale e installazione di prova di Android 0.4.0
+
+Il 13 dicembre 2026 il Product Owner ha confermato il commit locale della candidata su `release/android-0.4` e autorizzato l’aggiornamento in-place sul Galaxy S23 Ultra, con conservazione dei dati dell’app. L’APK autorizzato è Android 0.4.0, codice versione 7, con SHA-256 `de83b4ac5a4a7e9f8e5af815349b94f0e1b4a7e811dda98023bd08a525b88234`. La seconda revisione ha chiuso i tre rilievi. [Rapporto di collaudo](releases/android/0.4.0/collaudo.md#seconda-revisione-indipendente-del-13-dicembre-2026)

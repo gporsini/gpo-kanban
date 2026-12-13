@@ -1,8 +1,10 @@
 # GPO Kanban Android
 
-L'app per uso personale apre una board Markdown alla volta. Seleziona **To Do**, **In Progress** o **Done** per cambiare colonna. Puoi assegnare un colore a tutta la scheda e modificare le voci della checklist nel dialogo dell’attività. Usa **↑** e **↓** per riordinare le attività nella colonna, oppure **Sposta in…** per cambiare colonna.
+L’app apre una board Markdown alla volta. Seleziona **To Do**, **In Progress** o **Done** per vedere la relativa colonna. Usa **↑** e **↓** per riordinare le attività nella colonna e **←** o **→** per spostarle in fondo alla colonna adiacente.
 
-Android salva la bozza sul telefono dopo una breve pausa dalle modifiche. **Menu → Salva bozza** mette la bozza in coda per il coordinatore quando hai finito di modificarla. Syncthing trasferisce la bozza e il coordinatore aggiorna la board originale quando la versione di partenza coincide.
+Tocca **Sottoattività** per comprimere o espandere la checklist di una scheda. Il comando mostra il numero di voci, anche quando la checklist è vuota. Da **Modifica** puoi cambiare il colore della scheda e le voci della checklist. Da **Elimina…**, controlla il titolo dell’attività e conferma con **Elimina**, oppure scegli **Annulla**.
+
+Android salva la bozza sul telefono dopo una breve pausa dalle modifiche. Al termine, **Menu → Salva bozza** mette la bozza in coda per il NAS, comprese le eliminazioni confermate. Syncthing trasferisce la bozza e il coordinatore sul NAS aggiorna la board originale quando la versione di partenza coincide. **Aggiorna esito** controlla la risposta e la replica. Per associare cartelle su deepviolet, segui la [guida utente](../docs/guida-utente.md#ricevere-le-bozze-android).
 
 ## Compilazione su Fedora
 
@@ -18,9 +20,9 @@ L'APK debug per il collaudo è in `android/app/build/outputs/apk/debug/app-debug
 
 Da **Menu → Info → Leggi la licenza** puoi consultare offline la GNU General Public License, versione 3 (GPL-3.0-only), di GPO Kanban Android. L’APK include la licenza dell’app e gli avvisi di licenza delle librerie distribuite in `assets/licenses/`. Aggiornare gli avvisi se cambiano le dipendenze in `:app:dependencies --configuration debugRuntimeClasspath`.
 
-## Cartelle per la prova
+## Cartelle per la prova con il coordinatore locale
 
-Creare due cartelle dedicate su Fedora. Nel comando seguente, i nomi si riferiscono a cartelle nuove nella directory corrente. Usare [la board d'esempio](../examples/preparazione-prove.md).
+Per una prova isolata del coordinatore su Fedora, creare due cartelle dedicate. Nel comando seguente, i nomi si riferiscono a cartelle nuove nella directory corrente. Usare [la board d'esempio](../examples/preparazione-prove.md).
 
 ```bash
 mkdir kanban-prova-board kanban-prova-scambio
@@ -40,17 +42,23 @@ Usare GPO Kanban dal medesimo clone per modificare direttamente le board su Fedo
 
 ## Collaudo su telefono
 
-1. Attendere la sincronizzazione iniziale. Nell’app selezionare **Board** e **Scambio** da **Menu → Configurazione…**. Da **Menu → Apri…**, aprire `prototipo-kanban.md` e attivare la modalità aereo.
-2. Creare un’attività, modificarne titolo e descrizione e spostarla con **Sposta in…**. Cambiare anche una spunta. Attendere lo stato di bozza salvata, chiudere l’app e riaprirla ancora offline. Verificare che la bozza sia recuperata e ancora modificabile. Premere **Menu → Salva bozza** per metterla in coda.
-3. Riattivare la connessione e attendere che Syncthing replichi board ed esito. **Aggiorna esito** controlla subito entrambi. Verificare su Fedora le modifiche allo stesso file. Modificare la stessa board da Fedora e verificare che la modifica ritorni al telefono alla riapertura del file.
-4. Ripetere una modifica offline e cambiare la stessa board su Fedora prima di riconnettere il telefono. Verificare che **Salva bozza con nome…** esporti la versione Android nella cartella di scambio e che la board Fedora resti intatta.
-5. Sospendere la replica delle board sul telefono lasciando attiva la cartella di scambio. Inviare una bozza e attendere l’esito di Fedora. Con la replica ancora sospesa, usare **Salva bozza con nome…**, confrontare la copia esportata con la bozza e verificare che si possa aprire un’altra board. Riattivare la replica al termine.
-6. Su una copia di prova al limite di 4 MiB, aumentare la lunghezza di un titolo. Verificare che il dialogo mostri il limite e conservi il testo inserito, così da poterlo accorciare e salvare.
+Usare una board dedicata in una coppia [associata sul NAS](../docs/guida-utente.md#ricevere-le-bozze-android) e replicata sul telefono e su Fedora. Le cartelle di prova del coordinatore locale descritte sopra servono per un collaudo separato.
+
+1. Attendere la sincronizzazione iniziale. Nell’app selezionare **Board** e **Scambio** da **Menu → Configurazione…**. Da **Menu → Apri…**, aprire la board di prova e attivare la modalità aereo.
+2. Creare un’attività con descrizione, colore e checklist. Riordinarla con **↑** e **↓** e spostarla con **←** e **→**. Su due schede, una con checklist vuota e una con voci, comprimere e riespandere ogni checklist e controllare che l’altra scheda conservi il proprio stato. Verificare che testi e spunte siano integri, poi cambiare una spunta per la prova di salvataggio.
+3. Aprire **Elimina…** su un’attività, verificare il titolo e annullare. Ripetere e confermare l’eliminazione. Attendere il salvataggio locale e riaprire l’app offline. Verificare la bozza recuperata e usare **Menu → Salva bozza** per metterla in coda.
+4. Riattivare la connessione e attendere che Syncthing replichi la board e l’esito del NAS. **Aggiorna esito** controlla entrambi. Riaprire la board su Android e Fedora e verificare che l’attività eliminata sia assente e che le altre siano integre. Modificare la stessa board da Fedora e verificare che la modifica ritorni al telefono alla riapertura del file.
+5. Attendere che Android e Fedora abbiano la stessa versione della board. Mettere Android offline, eliminare una scheda e usare **Menu → Salva bozza**. Attendere **Bozza salvata. In attesa dell’esito del NAS.** Su Fedora modificare la stessa board e attendere **Bozza applicata dal NAS**. Solo allora riconnettere Android e usare **Aggiorna esito**. Verificare il messaggio di conflitto riferito al NAS. Usare **Salva bozza con nome…** e controllare che la copia in Scambio contenga l’eliminazione, mentre la board sul NAS conservi la modifica Fedora.
+6. Sospendere la replica delle board sul telefono lasciando attiva la cartella Scambio. Inviare una bozza e attendere l’esito del NAS. Con la replica ancora sospesa, usare **Salva bozza con nome…**, confrontare la copia esportata con la bozza e verificare che si possa aprire un’altra board. Riattivare la replica al termine.
+7. Su una copia di prova al limite di 4 MiB, aumentare la lunghezza di un titolo. Verificare che il dialogo mostri il limite e conservi il testo inserito, così da poterlo accorciare e salvare.
 
 ## Recupero
 
 Per scartare modifiche locali e rileggere il file, usa **Menu → Abbandona modifiche e rileggi…** e conferma. Se l’app ha conservato copie di recupero precedenti, **Esporta recupero precedente** compare accanto allo stato della board.
 
-L’app conserva una bozza in coda alla volta. Attendere l’esito di Fedora e la replica prima di riprendere la modifica. Se l'app viene chiusa durante la pubblicazione, **Aggiorna esito** riprende la stessa richiesta. Su Fedora, un registro locale permette di recuperare una scrittura interrotta prima del salvataggio successivo. Il limite è 4 MiB per board.
+L’app conserva una bozza in coda alla volta. Il limite è 4 MiB per board.
 
-Syncthing trasferisce separatamente la board e l’esito. Dopo la conferma di Fedora, puoi attendere la replica oppure usare **Salva bozza con nome…** per conservare una copia e tornare alle board. Se la replica cambia prima dell’invio di una bozza in modifica, l’app sospende il salvataggio e propone lo stesso comando. Se la scrittura locale fallisce, l’app la ritenta mentre resta aperta.
+- Se la bozza è salvata solo sul telefono, controlla che Scambio sia disponibile e associata a Board. Riprova con **Menu → Salva bozza**.
+- Se la bozza è già in coda, controlla Scambio e usa **Aggiorna esito**. Il comando riprende la stessa richiesta anche dopo la riapertura dell’app.
+
+Syncthing trasferisce separatamente la board e l’esito. Se arriva prima l’esito, puoi attendere la replica oppure usare **Salva bozza con nome…** per conservare una copia e tornare alle board. Quando arriva anche la replica, l’app mostra **Il NAS ha applicato la bozza di Prova.md.** con il nome effettivo della board. Se la board cambia prima o dopo l’invio, usa **Salva bozza con nome…** per conservare la tua versione. Se la scrittura locale fallisce, l’app la ritenta mentre resta aperta.

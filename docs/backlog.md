@@ -2,7 +2,9 @@
 
 Le CR-015 e CR-016 sono incluse in [Fedora 0.6.0](https://github.com/gporsini/gpo-kanban/releases/tag/v0.6.0). Le CR-014, CR-017 e CR-018 sono incluse in [Android 0.2.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.2.0).
 
-Aggiornato il 12 dicembre 2026. CR-028–031 Android registrate come aperte in [DEC-072](registro-decisioni.md#dec-072--registrazione-di-quattro-cr-android). [Fedora 0.7.0 accettata in L4](releases/0.7.0/piano.md).
+Aggiornato il 13 dicembre 2026. CR-027–031 in collaudo per [Android 0.4.0](releases/android/0.4.0/piano.md). Piano approvato in DEC-073, sviluppo autorizzato in DEC-074. [Verifiche preliminari](releases/android/0.4.0/collaudo.md).
+
+La [seconda revisione indipendente di Android 0.4.0](releases/android/0.4.0/collaudo.md#seconda-revisione-indipendente-del-13-dicembre-2026) ha chiuso i tre rilievi sulla checklist vuota (CR-031), sul recupero prima dell’accodamento (CR-027) e sulla prova del conflitto (CR-029).
 
 Le CR-019–022 sono incluse nella release [Android 0.3.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.3.0), con piano approvato in [DEC-066](registro-decisioni.md#dec-066--approvazione-del-piano-android-030) e avvio autorizzato in [DEC-067](registro-decisioni.md#dec-067--avvio-di-android-030). Candidata `7e1acf0520086a9a792b8b4accc4f104ff490fde` sul ramo `release/android-0.3`. [Accettazione L4, DEC-070](registro-decisioni.md#dec-070--accettazione-funzionale-di-android-030).
 
@@ -42,11 +44,11 @@ Le CR-004 e CR-012 sono state accettate in L4 sulla candidata 0.4.0 il 7 dicembr
 | CR-024 | Fedora — Salvare da più PC tramite il coordinatore sul NAS | Dopo la CR-023 | RILASCIATA | 0.7.0 | CR-023, salvataggio delle board Fedora e protocollo delle bozze |
 | CR-025 | Fedora — Adeguare il menu Strumenti al coordinatore sul NAS | Dopo la CR-023 | RILASCIATA | 0.7.0 | CR-023 e inizializzazione delle cartelle (CR-016) |
 | CR-026 | NAS — Gestire più coppie Board e Scambio con un solo coordinatore | Dopo CR-025 | RILASCIATA | 0.7.0 | CR-023, CR-024, CR-025 e Syncthing |
-| CR-027 | Android e coordinatore — Indicare il NAS come destinatario delle bozze | Da definire | APERTA | Da assegnare | CR-019 e CR-023 |
-| CR-028 | Android — Rendere più evidenti le frecce di spostamento | Da definire | APERTA | Da assegnare | Riordino nella colonna (CR-022) e spostamento tra colonne (CR-030) |
-| CR-029 | Android — Eliminare un’attività | Da definire | APERTA | Da assegnare | Gestione delle attività Android (CR-007) |
-| CR-030 | Android — Spostare le attività con frecce tra colonne | Da definire | APERTA | Da assegnare | Spostamento tra colonne Android (CR-007); distinto dal riordino nella stessa colonna (CR-022) |
-| CR-031 | Android — Comprimere ed espandere le sottoattività | Da definire | APERTA | Da assegnare | Checklist Android (CR-018) |
+| CR-027 | Android e coordinatore — Indicare il NAS come destinatario delle bozze | Media | IN COLLAUDO | [Android 0.4.0](releases/android/0.4.0/piano.md) | CR-019 e CR-023 |
+| CR-028 | Android — Rendere più evidenti le frecce di spostamento | Alta | IN COLLAUDO | [Android 0.4.0](releases/android/0.4.0/piano.md) | Riordino nella colonna (CR-022) e spostamento tra colonne (CR-030) |
+| CR-029 | Android — Eliminare un’attività | Alta | IN COLLAUDO | [Android 0.4.0](releases/android/0.4.0/piano.md) | Gestione delle attività Android (CR-007) |
+| CR-030 | Android — Spostare le attività con frecce tra colonne | Alta | IN COLLAUDO | [Android 0.4.0](releases/android/0.4.0/piano.md) | Spostamento tra colonne Android (CR-007); distinto dal riordino nella stessa colonna (CR-022) |
+| CR-031 | Android — Comprimere ed espandere le sottoattività | Media | IN COLLAUDO | [Android 0.4.0](releases/android/0.4.0/piano.md) | Checklist Android (CR-018) |
 
 ## CR-001 — Inserimento rapido nella colonna
 

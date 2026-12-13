@@ -1,8 +1,10 @@
 # Stato progetto — GPO Kanban
 
-Aggiornato il 12 dicembre 2026.
+Aggiornato il 13 dicembre 2026.
 
 ## Situazione
+
+- 13 dicembre 2026 — Sviluppo delle CR-027–031 di Android 0.4.0 autorizzato in [DEC-074](registro-decisioni.md#dec-074--avvio-di-android-040). Modifiche implementate nel ramo locale `release/android-0.4`, ancora nel working tree. Disponibile l’APK preliminare 0.4.0, codice versione 7, con firma verificata. Superati 19 test Kotlin, 60 test Fedora offscreen e 60 in un compositore Wayland isolato. La prova in isolamento ha verificato applicazione della bozza, replica simulata e conflitto con una modifica Fedora. Restano da autorizzare il commit della candidata e l’installazione di prova sul Galaxy S23 Ultra per L2 e L3. [Collaudo](releases/android/0.4.0/collaudo.md)
 
 
 - 12 dicembre 2026 — Registrate in [DEC-072](registro-decisioni.md#dec-072--registrazione-di-quattro-cr-android) le CR Android 028–031: frecce verticali e orizzontali più evidenti con lo stesso spessore, eliminazione delle attività, spostamento tra colonne con frecce orizzontali e checklist comprimibili. Sono aperte e senza release assegnata. CR-030 resta distinta dal riordino nella stessa colonna della CR-022. Prossimo passo: analizzare il backlog Android e proporre un piano; il piano e l’avvio non sono approvati.
@@ -41,7 +43,9 @@ Aggiornato il 12 dicembre 2026.
 
 ## Piano e autorizzazioni
 
-- [Android 0.3.0](releases/android/0.3.0/piano.md). Piano approvato per le CR-019–022 in [DEC-066](registro-decisioni.md#dec-066--approvazione-del-piano-android-030). Avvio autorizzato in [DEC-067](registro-decisioni.md#dec-067--avvio-di-android-030). La CR-027 resta aperta per una pianificazione separata.
+- [Android 0.4.0](releases/android/0.4.0/piano.md) approvato in [DEC-073](registro-decisioni.md#dec-073--piano-android-040). Avvio autorizzato in [DEC-074](registro-decisioni.md#dec-074--avvio-di-android-040).
+
+- [Android 0.3.0](releases/android/0.3.0/piano.md). Piano approvato per le CR-019–022 in [DEC-066](registro-decisioni.md#dec-066--approvazione-del-piano-android-030). Avvio autorizzato in [DEC-067](registro-decisioni.md#dec-067--avvio-di-android-030). La CR-027 è stata successivamente assegnata ad Android 0.4.0.
 
 - [Fedora 0.7.0](releases/0.7.0/piano.md). CR-023–026 rilasciate. Pubblicazione e installazione personale registrate in [DEC-064](registro-decisioni.md#dec-064--pubblicazione-fedora-070) e [DEC-065](registro-decisioni.md#dec-065--installazione-personale-fedora-070).
 
@@ -75,6 +79,8 @@ Aggiornato il 12 dicembre 2026.
 Ulteriori comandi contestuali e ripristino della sessione restano da assegnare. La CR-007 segue il [piano Android 0.1.0](releases/android/0.1.0/piano.md). I contenuti della 1.0.0 restano una proposta.
 
 ## Verifiche e prossimo passo
+
+- **Android 0.4.0.** La [seconda revisione indipendente](releases/android/0.4.0/collaudo.md#seconda-revisione-indipendente-del-13-dicembre-2026) ha chiuso tutti e tre i rilievi sul working tree di `release/android-0.4`, base `28997b01b0936f78e375ee32cb12354214da809c`. Superati 19 test Kotlin, 60 Fedora offscreen, quattro prove sul modello Android e la prova di conflitto con replica simulata. Verificate firma e [impronta dell’APK preliminare](releases/android/0.4.0/collaudo.md#correzioni-dopo-la-revisione). Restano da autorizzare il commit della candidata e l’installazione di prova sul telefono.
 
 - **Android 0.3.0.** CR-019–022 accettate in L4 il 12 dicembre 2026 in [DEC-070](registro-decisioni.md#dec-070--accettazione-funzionale-di-android-030) sulla candidata `7e1acf0520086a9a792b8b4accc4f104ff490fde`, ramo locale `release/android-0.3`, base `3ae3720f77bdf31020cc5281a544449ab173afdd`. Recepiti i tre rilievi documentali della revisione indipendente del piano. Assemblato dall’archivio del commit l’APK di prova `0.3.0`, codice `6`, con il certificato della 0.2.0 e SHA-256 `ee0a9bd7003bff7412a1da33ab9ffeaad65b70f674554b31dd575c9d0f594bdc`. Superati 16 test Kotlin e 60 test Fedora offscreen. Verificati localmente l’applicazione della bozza riordinata e il conflitto con replica simulata. Aggiornamento dalla 0.2.0 alla candidata eseguito sul telefono dopo autorizzazione esplicita, con preferenze conservate e APK installato verificato. Su una coppia dedicata in deepviolet verificati il riordino offline, la replica di ritorno e la conservazione delle versioni in conflitto, sia prima sia dopo l’accodamento. Sul telefono verificati menu, licenza senza rete, colori, frecce e recuperi, compreso il caso di ricevuta in attesa della replica. Il passaggio dalla 0.2.0 con bozza già presente resta non eseguito perché il telefono non ne aveva prima dell’aggiornamento. Pubblicazione verificata in [DEC-071](registro-decisioni.md#dec-071--autorizzazione-alla-pubblicazione-di-android-030). [Verifiche preliminari](releases/android/0.3.0/collaudo.md)
 

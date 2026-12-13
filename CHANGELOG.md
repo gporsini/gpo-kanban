@@ -1,5 +1,12 @@
 # Changelog
 
+## Android 0.4.0 — 2026-12-13
+
+- Usa frecce più leggibili per riordinare le attività e spostarle tra colonne adiacenti.
+- Comprimi o espandi la checklist di ogni scheda, anche se vuota.
+- Elimina un’attività dopo aver confermato il titolo e salva l’eliminazione tramite bozza.
+- I messaggi identificano il NAS come destinatario e indicano come recuperare una bozza prima e dopo l’accodamento.
+
 ## Android 0.3.0 — 2026-12-12
 
 - Riunisce i comandi in un solo menu e mantiene accessibili i recuperi delle bozze.

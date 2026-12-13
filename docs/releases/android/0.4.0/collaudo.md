@@ -1,24 +1,24 @@
 # Collaudo Android 0.4.0
 
-13 dicembre 2026. Sviluppo autorizzato in [DEC-074](../../../registro-decisioni.md#dec-074--avvio-di-android-040). Verifiche preliminari sul working tree di `release/android-0.4`, dalla base `28997b01b0936f78e375ee32cb12354214da809c`. Lo SHA della base identifica il commit di partenza. Lo SHA della candidata sarà acquisito dopo il commit.
+13 dicembre 2026. Candidata applicativa `7d94fad8bcce5fe230c4a480c991a263a8a57212` sul ramo locale `release/android-0.4`, dalla base `28997b01b0936f78e375ee32cb12354214da809c`. Sviluppo autorizzato in [DEC-074](../../../registro-decisioni.md#dec-074--avvio-di-android-040). Le verifiche preliminari sono state svolte sul working tree. Il diff applicativo del commit ha la stessa impronta del diff verificato nella seconda revisione.
 
 Ambiente di prova Fedora Workstation 45, Python 3.15.2, PySide6 6.12.1, JDK 17, Gradle 8.13, Android SDK 36, Build Tools 35.0.0, Kotlin 2.2.21 con Compose. Dipendenze Android risolte dalle configurazioni del progetto.
 
 | Livello | Esito | Evidenza |
 |---|---|---|
 | L1 | OK, verifiche preliminari | `:app:testDebugUnitTest` e `:app:assembleDebug` completati. Superati 19 test Kotlin, 60 test Fedora offscreen e 60 con Mutter/Wayland su monitor virtuale isolato. |
-| L2 | OK in isolamento. Prova fisica non eseguita | Il modello Kotlin compilato ha prodotto una bozza su una board CRLF. Il coordinatore NAS eseguito in una directory temporanea ha elaborato la richiesta secondo il protocollo esistente. La replica è stata simulata copiando i file in sequenza. Restano la prova con Syncthing sul NAS e la riapertura dallo stesso file sui dispositivi reali. |
-| L3 | Non eseguito | Restano la prova interattiva sul Galaxy S23 Ultra e il riscontro su Fedora GNOME/Wayland. |
-| L4 | Non eseguito | Da acquisire dal Product Owner sulla candidata identificata dallo SHA e dall’impronta dell’APK. |
+| L2 | OK in isolamento. Non eseguito su deepviolet per DEC-076 | Il modello Kotlin compilato ha prodotto una bozza su una board CRLF. Il coordinatore eseguito in una directory temporanea ha elaborato la richiesta secondo il protocollo esistente. La replica è stata simulata copiando i file in sequenza. |
+| L3 | Non eseguito come prova completa | L’avvio sul Galaxy S23 Ultra è stato verificato al termine dell’installazione. Manca un esito per la prova interattiva pianificata e il riscontro Fedora GNOME/Wayland. |
+| L4 | Accettata dal Product Owner | [DEC-077](../../../registro-decisioni.md#dec-077--accettazione-funzionale-di-android-040), con le prove su NAS reale saltate in DEC-076. |
 
 La sessione GNOME corrente non ha attivato le finestre richieste da 24 test Qt. Gli stessi test sono stati ripetuti con successo in un compositore Wayland isolato. La prova automatica resta distinta dal riscontro interattivo L3.
 
-| CR | Verifiche eseguite | Verifiche residue |
+| CR | Verifiche eseguite | Verifiche prive di esito |
 |---|---|---|
-| CR-027 | Revisione dei testi in guida, menu, messaggi e coordinatore. Ricevuta alterata riconosciuta dal coordinatore con diagnostica riferita al NAS. Eseguiti in isolamento i casi di attesa, esito prima della replica, ritorno della board e conflitto. | Riscontro dei messaggi sul telefono, compreso l’errore di invio, e corrispondenza con la guida. |
+| CR-027 | Revisione dei testi in guida, menu, messaggi e coordinatore. Ricevuta alterata riconosciuta dal coordinatore con diagnostica riferita al NAS. Eseguiti in isolamento i casi di attesa, esito prima della replica, ritorno della board e conflitto. | Riscontro interattivo di guida e messaggi. Saltate le prove dipendenti dal NAS reale. |
 | CR-028 | Verificati nel codice disegno comune e area di tocco di 48 dp, con comandi verticali disabilitati ai limiti del riordino. Test Kotlin di riordino, comprese schede omonime. | Leggibilità, contrasto e azionabilità sul telefono. |
-| CR-029 | Test di eliminazione di una scheda con dati e titolo condiviso da un’altra scheda. Sul coordinatore in isolamento la bozza ha eliminato solo la scheda richiesta. In conflitto sono rimaste entrambe le versioni. | Conferma, annullamento e salvataggio dall’app su una board di prova reale. |
-| CR-030 | Test di transito di una sola attività tra tre colonne. In isolamento Fedora ha riaperto la board con la scheda in coda alla colonna di destinazione e con colore, scadenza, descrizione, checklist e spunte integri. | Comandi visibili e comportamento ai bordi sul telefono e riapertura dopo la replica reale. |
+| CR-029 | Test di eliminazione di una scheda con dati e titolo condiviso da un’altra scheda. Sul coordinatore in isolamento la bozza ha eliminato solo la scheda richiesta. In conflitto sono rimaste entrambe le versioni. | Conferma, annullamento e recupero locale sul telefono. Saltati salvataggio e conflitto con replica reale. |
+| CR-030 | Test di transito di una sola attività tra tre colonne. In isolamento Fedora ha riaperto la board con la scheda in coda alla colonna di destinazione e con colore, scadenza, descrizione, checklist e spunte integri. | Comandi visibili e comportamento ai bordi sul telefono. Saltata la riapertura dopo la replica reale. |
 | CR-031 | Test di identità delle schede durante riordino, modifica, spostamento, eliminazione e creazione, anche con titoli duplicati. Stato visivo gestito separatamente dai dati della bozza. | Prova interattiva con checklist vuote, singole e multiple su più schede e riapertura della board. |
 
 APK preliminare prima della revisione, versione 0.4.0, codice versione 7, identificativo `io.github.gporsini.gpokanban.prototype`. SHA-256 `709531fb4a0c27b85b7ab4a36298a2fda0be1697c0341d820ba5cc00ab04a002`. Firma verificata con `apksigner`. Certificato debug SHA-256 `07340cf85d766e3ae57d0d290ae63b52caa587acbef574dbee1a6609ba779e0e`, coincidente con quello della 0.3.0.
@@ -55,4 +55,16 @@ Ripetuti con successo i 19 test Kotlin e i 60 test Fedora offscreen. Entrambe le
 | P2 · CR-027 | Messaggi e [guida al recupero](../../../../android/README.md#recupero) distinguono **Salva bozza** da **Aggiorna esito**. Con Scambio indisponibile prima dell’accodamento, la copia locale si recupera ricreando il modello e manca una richiesta pendente. Dopo l’accodamento, ricreando il modello e ripetendo il controllo, identificativo e contenuto della richiesta rimangono invariati. |
 | P3 · CR-029 | Il [passo 5](../../../../android/README.md#collaudo-su-telefono) separa la prova NAS da quella locale. Partendo dalla stessa base, il coordinatore isolato ha confermato la modifica Fedora prima di ricevere la richiesta di eliminazione generata da Android simulato. Ricevuta di conflitto associata alla richiesta corretta, versione Fedora e bozza Android integre. |
 
-Superati 19 test Kotlin del progetto, 60 test Fedora offscreen e 4 prove sul modello con Robolectric 4.15.1 e API 34. Le quattro prove sono state eseguite solo nella copia temporanea. La replica è stata simulata. Restano da verificare sui dispositivi reali la sincronizzazione, l’esportazione da Android e l’interfaccia, inclusa l’accessibilità. L4 resta da acquisire sulla candidata identificata da SHA e impronta APK.
+Superati 19 test Kotlin del progetto, 60 test Fedora offscreen e 4 prove sul modello con Robolectric 4.15.1 e API 34. Le quattro prove sono state eseguite nella copia temporanea. La replica è stata simulata. Al momento della revisione restavano da verificare sui dispositivi reali la sincronizzazione, l’esportazione da Android e l’interfaccia, inclusa l’accessibilità.
+
+## Installazione di prova sul telefono
+
+Ricompilati i sorgenti estratti dal commit `7d94fad8bcce5fe230c4a480c991a263a8a57212`. Superati 19 test Kotlin e 60 test Fedora offscreen. Le 115 voci dell’APK ricompilato hanno lo stesso contenuto dell’APK autorizzato.
+
+Aggiornamento autorizzato in [DEC-075](../../../registro-decisioni.md#dec-075--commit-locale-e-installazione-di-prova-di-android-040). Sul Galaxy S23 Ultra (SM-S918B, Android 17) è stata verificata la firma dell’APK 0.3.0 già installato, codice versione 6. ADB ha aggiornato in-place alla 0.4.0, codice versione 7, con esito positivo. L’APK installato coincide con quello autorizzato, SHA-256 `de83b4ac5a4a7e9f8e5af815349b94f0e1b4a7e811dda98023bd08a525b88234`.
+
+L’identità dell’app per Android e l’impronta delle preferenze coincidono prima e dopo l’aggiornamento. I file di bozza e di recupero erano assenti in entrambe le verifiche. La schermata principale si è avviata con esito positivo in ADB. Il collaudo dell’aggiornamento con bozze preesistenti non è stato eseguito.
+
+## Accettazione funzionale L4
+
+Il Product Owner ha espresso l’accettazione funzionale il 13 dicembre 2026 in [DEC-077](../../../registro-decisioni.md#dec-077--accettazione-funzionale-di-android-040) per le CR-027–031. Candidata `7d94fad8bcce5fe230c4a480c991a263a8a57212` su `release/android-0.4`, APK 0.4.0 installato sul Galaxy S23 Ultra, codice versione 7, SHA-256 `de83b4ac5a4a7e9f8e5af815349b94f0e1b4a7e811dda98023bd08a525b88234`. Il collaudo su deepviolet è stato saltato in [DEC-076](../../../registro-decisioni.md#dec-076--prove-sul-nas-reale-per-android-040). Pubblicazione autorizzata in [DEC-078](../../../registro-decisioni.md#dec-078--pubblicazione-di-android-040).

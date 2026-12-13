@@ -355,3 +355,15 @@ Il 13 dicembre 2026 il Product Owner ha dichiarato «Autorizzo lo sviluppo del p
 ## DEC-075 — Commit locale e installazione di prova di Android 0.4.0
 
 Il 13 dicembre 2026 il Product Owner ha confermato il commit locale della candidata su `release/android-0.4` e autorizzato l’aggiornamento in-place sul Galaxy S23 Ultra, con conservazione dei dati dell’app. L’APK autorizzato è Android 0.4.0, codice versione 7, con SHA-256 `de83b4ac5a4a7e9f8e5af815349b94f0e1b4a7e811dda98023bd08a525b88234`. La seconda revisione ha chiuso i tre rilievi. [Rapporto di collaudo](releases/android/0.4.0/collaudo.md#seconda-revisione-indipendente-del-13-dicembre-2026)
+
+## DEC-076 — Prove sul NAS reale per Android 0.4.0
+
+Il 13 dicembre 2026 il Product Owner ha indicato «Saltiamo le prove NAS» per Android 0.4.0. Il collaudo di integrazione su deepviolet con Syncthing è registrato come non eseguito. Le prove con replica simulata conservano il loro esito e il relativo perimetro. [Rapporto di collaudo](releases/android/0.4.0/collaudo.md)
+
+## DEC-077 — Accettazione funzionale di Android 0.4.0
+
+Il 13 dicembre 2026 il Product Owner ha dichiarato «Esprimo l'accettazione funzionale» per la candidata Android 0.4.0 `7d94fad8bcce5fe230c4a480c991a263a8a57212`, ramo locale `release/android-0.4`, installata sul Galaxy S23 Ultra. Accettate in L4 le CR-027–031 nel perimetro di DEC-076. APK codice versione 7, SHA-256 `de83b4ac5a4a7e9f8e5af815349b94f0e1b4a7e811dda98023bd08a525b88234`. Il rapporto riporta separatamente l’esito di ciascun livello di collaudo. [Accettazione L4](releases/android/0.4.0/collaudo.md#accettazione-funzionale-l4)
+
+## DEC-078 — Pubblicazione di Android 0.4.0
+
+Il 13 dicembre 2026 il Product Owner ha richiesto «Consolida e pubblica» per la candidata accettata in DEC-077. Il mandato comprende consolidamento documentale, integrazione su `main`, tag `android-v0.4.0` e GitHub Release con lo stesso APK debug di codice versione 7 verificato sul Galaxy. Le prove sul NAS reale sono state saltate in DEC-076. Nel rapporto resta indicato che il collaudo interattivo L3 non ha un esito completo. [Rapporto di collaudo](releases/android/0.4.0/collaudo.md)

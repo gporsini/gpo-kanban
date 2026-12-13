@@ -16,7 +16,7 @@ Formato Markdown, protocollo di sincronizzazione e funzionamento del coordinator
 ## Collaudo e consegna
 
 - L1 — Test automatici e regressioni su spostamenti, checklist, eliminazione, bozze e messaggi.
-- L2 — Su board di prova verificare il percorso Android → NAS → Fedora e la replica di ritorno, inclusi conflitti e integrità del Markdown.
+- L2 — Percorso Android → NAS → Fedora, replica di ritorno, conflitti e integrità del Markdown verificati in isolamento. Prove su deepviolet saltate per [DEC-076](../../../registro-decisioni.md#dec-076--prove-sul-nas-reale-per-android-040).
 - L3 — Prova interattiva sul Galaxy S23 Ultra e riscontro su Fedora GNOME/Wayland. Controllare leggibilità, comandi ai bordi e corrispondenza con la guida.
 - L4 — Accettazione esplicita del Product Owner sulla candidata identificata da SHA e impronta APK.
 
@@ -25,5 +25,7 @@ Registrare ambiente, esiti ed evidenze per criterio nel rapporto di collaudo. Ri
 ## Stato dell’esecuzione
 
 Interventi implementati sul ramo locale. Commit applicativo e installazione di prova sul Galaxy S23 Ultra autorizzati in [DEC-075](../../../registro-decisioni.md#dec-075--commit-locale-e-installazione-di-prova-di-android-040). [Verifiche e impronta APK](collaudo.md) · [Note di rilascio](note-di-rilascio.md)
+
+Candidata `7d94fad8bcce5fe230c4a480c991a263a8a57212` installata sul Galaxy S23 Ultra con preferenze conservate e accettata in L4 dal Product Owner. La prova interattiva L3 non ha un esito completo registrato. Pubblicazione autorizzata in [DEC-078](../../../registro-decisioni.md#dec-078--pubblicazione-di-android-040). [Verbale d’installazione](collaudo.md#installazione-di-prova-sul-telefono) · [Accettazione L4](collaudo.md#accettazione-funzionale-l4)
 
 La [seconda revisione indipendente](collaudo.md#seconda-revisione-indipendente-del-13-dicembre-2026) ha chiuso i tre rilievi sulle CR-031, CR-027 e CR-029. Il [rapporto di collaudo](collaudo.md#correzioni-dopo-la-revisione) registra le verifiche ripetute e la nuova impronta dell’APK preliminare.

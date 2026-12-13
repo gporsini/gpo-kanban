@@ -367,3 +367,5 @@ Il 13 dicembre 2026 il Product Owner ha dichiarato «Esprimo l'accettazione funz
 ## DEC-078 — Pubblicazione di Android 0.4.0
 
 Il 13 dicembre 2026 il Product Owner ha richiesto «Consolida e pubblica» per la candidata accettata in DEC-077. Il mandato comprende consolidamento documentale, integrazione su `main`, tag `android-v0.4.0` e GitHub Release con lo stesso APK debug di codice versione 7 verificato sul Galaxy. Le prove sul NAS reale sono state saltate in DEC-076. Nel rapporto resta indicato che il collaudo interattivo L3 non ha un esito completo. [Rapporto di collaudo](releases/android/0.4.0/collaudo.md)
+
+Pubblicazione verificata il 13 dicembre 2026. Il tag remoto `android-v0.4.0` punta a `c5aee963a4a06900bb0a0a7f75eb468c71be041b`, integrato in `main` con fast-forward. La [GitHub Release Android 0.4.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.4.0) contiene l’APK accettato in DEC-077, con SHA-256 verificato dopo il download. I due archivi sorgente corrispondono al tag. Fedora 0.7.0 resta la release più recente del repository.

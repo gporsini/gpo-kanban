@@ -68,3 +68,9 @@ L’identità dell’app per Android e l’impronta delle preferenze coincidono 
 ## Accettazione funzionale L4
 
 Il Product Owner ha espresso l’accettazione funzionale il 13 dicembre 2026 in [DEC-077](../../../registro-decisioni.md#dec-077--accettazione-funzionale-di-android-040) per le CR-027–031. Candidata `7d94fad8bcce5fe230c4a480c991a263a8a57212` su `release/android-0.4`, APK 0.4.0 installato sul Galaxy S23 Ultra, codice versione 7, SHA-256 `de83b4ac5a4a7e9f8e5af815349b94f0e1b4a7e811dda98023bd08a525b88234`. Il collaudo su deepviolet è stato saltato in [DEC-076](../../../registro-decisioni.md#dec-076--prove-sul-nas-reale-per-android-040). Pubblicazione autorizzata in [DEC-078](../../../registro-decisioni.md#dec-078--pubblicazione-di-android-040).
+
+## Verifica della pubblicazione
+
+Pubblicata il 13 dicembre 2026 la [GitHub Release Android 0.4.0](https://github.com/gporsini/gpo-kanban/releases/tag/android-v0.4.0). Il tag remoto `android-v0.4.0` punta a `c5aee963a4a06900bb0a0a7f75eb468c71be041b` ed è integrato in `main`. Il commit di distribuzione aggiunge soltanto documentazione alla candidata accettata.
+
+Lo SHA-256 dell’APK scaricato dalla release coincide con quello di DEC-077. Gli archivi sorgente ZIP e tar.gz contengono gli stessi 88 file del tag. I 60 test Fedora offscreen sono passati dall’albero del tag. Su GitHub Fedora 0.7.0 resta la release più recente.
